@@ -1,0 +1,5 @@
+data/*.osm
+data/*.xml
+data/*.pbf
+data/*.bz2
+venv/

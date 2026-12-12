@@ -1,0 +1,9 @@
+torch
+numpy
+gymnasium
+traci
+sumolib
+osmium
+matplotlib
+pandas
+pyproj
