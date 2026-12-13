@@ -2,6 +2,7 @@ torch
 numpy
 gymnasium
 traci
+libsumo
 sumolib
 osmium
 matplotlib

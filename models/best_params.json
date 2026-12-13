@@ -1,0 +1,12 @@
+{
+  "wait_threshold_s": 10.0,
+  "wait_exponent": 2.0,
+  "switch_penalty": 0.3,
+  "lr": 0.001,
+  "gamma": 0.95,
+  "hidden_dims": [
+    256,
+    256
+  ],
+  "reward_scale": 0.0040118346000385325
+}

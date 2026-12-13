@@ -1,11 +1,11 @@
-"""Pętla treningowa Double DQN (SUMO bez GUI). Zapisuje log CSV, najlepszy model i wykres krzywej uczenia."""
+"""Pętla treningowa Double DQN (SUMO bez GUI). Najlepszy model wybierany jest na stałych scenariuszach walidacyjnych."""
 
 from __future__ import annotations
 
 import argparse
 import random
 import time
-from collections import deque
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import matplotlib
@@ -19,124 +19,157 @@ import matplotlib.pyplot as plt  # noqa: E402
 import config  # noqa: E402
 from agent import DQNAgent  # noqa: E402
 from environment import TrafficLightEnv  # noqa: E402
-from traffic_generator import generate_routes  # noqa: E402
-
-LOG_COLUMNS = ["episode", "seed", "period", "reward", "mean_wait", "mean_queue", "loss", "epsilon",
-               "switches", "arrived", "time_s"]
+from evaluate import SCORE_METRICS, baseline_policy, run_episode, score  # noqa: E402
+from traffic_generator import scenario, train_scenario  # noqa: E402
 
 
-def plot_training_curve(log_path: Path = config.TRAINING_LOG_PATH, out: Path = config.TRAINING_CURVE_PATH) -> None:
-    """Rysuje krzywą uczenia (nagroda, czas oczekiwania, kolejka, strata) na podstawie logu CSV."""
-    if not log_path.exists():
-        return
-    df = pd.read_csv(log_path)
-    if df.empty:
-        return
-    fig, axes = plt.subplots(2, 2, figsize=(12, 8))
-    for ax, (col, title) in zip(axes.ravel(), [("reward", "Nagroda całkowita"),
-                                               ("mean_wait", "Średni czas oczekiwania [s]"),
-                                               ("mean_queue", "Średnia długość kolejki [poj.]"),
-                                               ("loss", "Strata (Huber)")]):
-        ax.plot(df["episode"], df[col], alpha=0.35, label="epizod")
-        ax.plot(df["episode"], df[col].rolling(10, min_periods=1).mean(), label="średnia krocząca (10)")
-        ax.set_title(title)
-        ax.set_xlabel("Epizod")
-        ax.grid(alpha=0.3)
-        ax.legend()
-    fig.tight_layout()
-    out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out, dpi=130)
-    plt.close(fig)
+@dataclass
+class TrainingRun:
+    """Stan jednego treningu. Można go zapisać na dysk i później kontynuować (używa tego ``tune.py``)."""
+
+    params: config.Params
+    seed: int
+    reference: list[dict[str, float]]          # metryki programu SUMO na scenariuszach walidacyjnych
+    agent: DQNAgent
+    episode: int = 0
+    best_score: float = float("inf")
+    log: list[dict[str, float]] = field(default_factory=list)
+    best_metrics: dict[str, float] = field(default_factory=dict)
 
 
-def train(episodes: int, seed: int) -> None:
-    """Trenuje agenta przez ``episodes`` epizodów, każdy z innym losowym ruchem drogowym."""
-    config.ensure_dirs()
+def start_run(params: config.Params, seed: int) -> TrainingRun:
+    """Przygotowuje trening: mierzy program SUMO na walidacji i dobiera do niego skalę nagrody.
+
+    Skala sprawia, że niezależnie od wag typowa nagroda programu SUMO wynosi ok. -1 na krok, dzięki czemu
+    ten sam krok uczenia (LR) ma sens dla różnych zestawów wag.
+    """
+    reference = [run_episode(baseline_policy, params, s, p)[0] for s, p in config.VALIDATION_SCENARIOS]
+    params = replace(params, reward_scale=1.0 / float(np.mean([m["mean_cost"] for m in reference])))
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    rng = random.Random(seed)
+    probe = TrafficLightEnv(params)
+    agent = DQNAgent(probe.observation_space.shape[0], int(probe.action_space.n), params)
+    return TrainingRun(params, seed, reference, agent)
 
-    env = TrafficLightEnv(use_gui=False, agent_control=True)
-    agent = DQNAgent(env.observation_space.shape[0], int(env.action_space.n))
-    print(f"[train] Wymiar stanu: {agent.state_dim}, liczba akcji (faz zielonych): {agent.n_actions}, "
-          f"urządzenie: {agent.device}")
 
-    route_file = config.ROUTES_DIR / "train_current.rou.xml"
-    best_score = -float("inf")
-    recent: deque[float] = deque(maxlen=config.BEST_MODEL_WINDOW)
-    rows: list[dict[str, float]] = []
-    config.TRAINING_LOG_PATH.write_text(",".join(LOG_COLUMNS) + "\n", encoding="utf-8")
+def validate(run: TrainingRun) -> dict[str, float]:
+    """Sprawdza agenta (bez losowych akcji) na scenariuszach walidacyjnych. Zwraca średnie metryki i ocenę J.
 
+    Najgorszy scenariusz jest pomijany: pojedynczy zator zdarza się każdej polityce (także heurystyce i programowi
+    SUMO) i zaburzałby wybór modelu. Zator w dwóch scenariuszach obciąża już ocenę.
+    """
+    results = [run_episode(lambda env, state: run.agent.act(state, greedy=True), run.params, s, p)[0]
+               for s, p in config.VALIDATION_SCENARIOS]
+    scored = sorted(((score(m, ref), m) for m, ref in zip(results, run.reference)), key=lambda x: x[0])[:-1]
+    out = {k: float(np.mean([m[k] for _, m in scored])) for k in SCORE_METRICS}
+    out["J"] = float(np.mean([j for j, _ in scored]))
+    return out
+
+
+def train(run: TrainingRun, until_episode: int, model_path: Path, log_path: Path, name: str = "train",
+          verbose: bool = True) -> TrainingRun:
+    """Prowadzi trening do epizodu ``until_episode``; najlepszy model zapisuje w ``model_path``."""
+    agent = run.agent
+    env = TrafficLightEnv(run.params)
     try:
-        for ep in range(1, episodes + 1):
+        while run.episode < until_episode:
             t0 = time.time()
-            ep_seed = config.TRAIN_BASE_SEED + ep
-            if ep_seed == config.TEST_SEED:
-                ep_seed += 100_000
-            period = rng.uniform(*config.TRAIN_PERIOD_RANGE)
-            env.close()  # SUMO blokuje plik tras – zamknij przed nadpisaniem
-            generate_routes(ep_seed, period, output=route_file)
-
-            state, _ = env.reset(options={"route_file": route_file, "sumo_seed": ep_seed})
-            total_reward, losses, queues, done = 0.0, [], [], False
-            switches, info = 0, {}
+            run.episode += 1
+            traffic_seed, period = train_scenario(run.episode)
+            state, _ = env.reset(options={"route_file": scenario(traffic_seed, period),
+                                          "sumo_seed": traffic_seed + 10_000 * run.seed})
+            total, losses, switches, done = 0.0, [], 0, False
             while not done:
                 action = agent.act(state)
                 next_state, reward, terminated, truncated, info = env.step(action)
                 done = terminated or truncated
-                agent.remember(state, action, reward, next_state, terminated)
+                agent.remember(state, action, reward, next_state, terminated, info["dt"])
                 loss = agent.learn()
                 if loss is not None:
                     losses.append(loss)
                 state = next_state
-                total_reward += reward
-                queues.append(info["queue"])
+                total += reward
                 switches += int(info["switched"])
+            m = env.episode_metrics()
+            env.close()  # libsumo pozwala na jedną symulację naraz, a walidacja uruchamia własną
+            row = {"episode": run.episode, "seed": traffic_seed, "period": period, "reward": total,
+                   "mean_wait": m["mean_wait"], "max_wait": m["max_wait"], "mean_queue": m["mean_queue"],
+                   "loss": float(np.mean(losses)) if losses else float("nan"), "epsilon": agent.epsilon,
+                   "switches": switches}
 
-            row = {
-                "episode": ep, "seed": ep_seed, "period": round(period, 3), "reward": total_reward,
-                "mean_wait": env.mean_wait_episode, "mean_queue": float(np.mean(queues)),
-                "loss": float(np.mean(losses)) if losses else float("nan"), "epsilon": agent.epsilon,
-                "switches": switches, "arrived": info.get("arrived", 0), "time_s": time.time() - t0,
-            }
-            rows.append(row)
-            pd.DataFrame([row])[LOG_COLUMNS].to_csv(config.TRAINING_LOG_PATH, mode="a", header=False, index=False)
-
-            recent.append(total_reward)
-            score = float(np.mean(recent)) if ep >= config.BEST_MODEL_WINDOW else -float("inf")
             marker = ""
-            if score > best_score:
-                best_score = score
-                agent.save(config.BEST_MODEL_PATH)
-                marker = " [zapisano najlepszy model]"
-            agent.save(config.LAST_MODEL_PATH)
-            print(f"[train] Epizod {ep:>4}/{episodes} | nagroda {total_reward:9.2f} | "
-                  f"czas oczek. {row['mean_wait']:7.2f} s | kolejka {row['mean_queue']:6.2f} | "
-                  f"loss {row['loss']:.4f} | eps {agent.epsilon:.3f} | {row['time_s']:.0f} s{marker}")
-            if ep % 5 == 0:
-                plot_training_curve()
-    except KeyboardInterrupt:
-        print("[train] Przerwano przez użytkownika – zapisuję dotychczasowe wyniki.")
+            due = run.episode % config.VALIDATE_EVERY == 0 and run.episode >= config.VALIDATE_FROM
+            if due or run.episode == until_episode:
+                val = validate(run)
+                row.update({f"val_{k}": v for k, v in val.items()})
+                marker = f" | walidacja J={val['J']:.3f}, najdł. {val['max_wait']:.0f} s"
+                if val["J"] < run.best_score:
+                    run.best_score, run.best_metrics = val["J"], val
+                    agent.save(model_path)
+                    marker += " [zapisano najlepszy model]"
+            row["time_s"] = time.time() - t0
+            run.log.append(row)
+            pd.DataFrame(run.log).to_csv(log_path, index=False)
+            if verbose or marker:
+                print(f"[{name}] Epizod {run.episode:>4}/{until_episode} | nagroda {total:8.1f} | "
+                      f"czekanie śr. {m['mean_wait']:6.1f} s, najdł. {m['max_wait']:5.0f} s | "
+                      f"eps {agent.epsilon:.2f} | {row['time_s']:.0f} s{marker}", flush=True)
     finally:
         env.close()
-        if not config.BEST_MODEL_PATH.exists():
-            agent.save(config.BEST_MODEL_PATH)
-        plot_training_curve()
-        print(f"[train] Zakończono. Najlepszy model: {config.BEST_MODEL_PATH}, wykres: {config.TRAINING_CURVE_PATH}")
+    return run
+
+
+def plot_training_curve(log_path: Path = config.TRAINING_LOG_PATH, out: Path = config.TRAINING_CURVE_PATH) -> None:
+    """Rysuje przebieg uczenia: ocenę walidacyjną J, nagrodę, najdłuższe czekanie i stratę sieci."""
+    df = pd.read_csv(log_path)
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+    if "val_J" in df:
+        val = df.dropna(subset=["val_J"])
+        axes[0, 0].plot(val["episode"], val["val_J"], marker="o", ms=4, label="agent RL")
+        axes[0, 0].axhline(1.0, color="gray", ls="--", label="program SUMO")
+        axes[0, 0].legend()
+    axes[0, 0].set_title("Ocena J na walidacji (mniej = lepiej)")
+    for ax, (col, title) in zip(axes.ravel()[1:], [("reward", "Nagroda w epizodzie (zależy też od natężenia ruchu)"),
+                                                   ("max_wait", "Najdłuższe czekanie w epizodzie treningowym [s]"),
+                                                   ("loss", "Strata Hubera")]):
+        ax.plot(df["episode"], df[col], alpha=0.35, label="epizod")
+        ax.plot(df["episode"], df[col].rolling(10, min_periods=1).mean(), label="średnia krocząca (10)")
+        ax.set_title(title)
+        ax.legend()
+    for ax in axes.ravel():
+        ax.set_xlabel("Epizod")
+        ax.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(out, dpi=130)
+    plt.close(fig)
 
 
 def main() -> None:
     """Punkt wejścia CLI."""
     config.setup_console()
-    parser = argparse.ArgumentParser(description="Trening agenta Double DQN (SUMO + TraCI)")
+    torch.set_num_threads(1)  # sieć jest tak mała, że synchronizacja wielu wątków tylko spowalnia
+    parser = argparse.ArgumentParser(description="Trening agenta Double DQN (SUMO)")
     parser.add_argument("--episodes", type=int, default=config.DEFAULT_EPISODES)
-    parser.add_argument("--seed", type=int, default=0, help="ziarno inicjalizacji PyTorch/NumPy")
+    parser.add_argument("--seed", type=int, default=0, help="ziarno inicjalizacji sieci i losowych akcji")
+    parser.add_argument("--params", type=Path, default=config.BEST_PARAMS_PATH,
+                        help="plik JSON z wagami nagrody i hiperparametrami (domyślnie wynik tune.py)")
     parser.add_argument("--length", type=int, default=None, help="skrócony czas epizodu [s] (do testów)")
     args = parser.parse_args()
     if args.length:
         config.EPISODE_LENGTH_S = args.length
-    train(args.episodes, args.seed)
+    config.ensure_dirs()
+    params = config.load_params(args.params)
+    print(f"[train] Parametry: {params}")
+    run = start_run(params, args.seed)
+    try:
+        train(run, args.episodes, config.BEST_MODEL_PATH, config.TRAINING_LOG_PATH)
+    except KeyboardInterrupt:
+        print("[train] Przerwano przez użytkownika, zapisuję dotychczasowe wyniki.")
+    run.agent.save(config.LAST_MODEL_PATH)
+    if run.log:
+        plot_training_curve()
+    print(f"[train] Zakończono. Najlepsza ocena J = {run.best_score:.3f}, model: {config.BEST_MODEL_PATH}")
 
 
 if __name__ == "__main__":

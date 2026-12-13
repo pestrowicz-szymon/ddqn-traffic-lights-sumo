@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import os
+import random
 import subprocess
 import sys
 from pathlib import Path
@@ -48,6 +50,30 @@ def generate_routes(seed: int, period: float = 1.25, end_time: int = config.EPIS
         raise RuntimeError(f"randomTrips.py zakończył się błędem:\n{result.stdout}\n{result.stderr}")
     trips.unlink(missing_ok=True)
     return out
+
+
+def scenario(seed: int, period: float, length: int | None = None) -> Path:
+    """Zwraca plik tras z puli scenariuszy, generując go tylko za pierwszym razem.
+
+    Plik powstaje pod nazwą tymczasową i dopiero gotowy dostaje docelową, więc równoległe treningi
+    nigdy nie wczytają pliku zapisanego do połowy.
+    """
+    length = length or config.EPISODE_LENGTH_S
+    out = config.POOL_DIR / f"s{seed}_p{period:.2f}_t{length}.rou.xml"
+    if not out.exists():
+        tmp = config.POOL_DIR / f"tmp{os.getpid()}_{out.name}"
+        generate_routes(seed, period, end_time=length, output=tmp)
+        try:
+            tmp.replace(out)
+        except PermissionError:  # inny proces zdążył utworzyć ten sam plik i już go czyta
+            tmp.unlink(missing_ok=True)
+    return out
+
+
+def train_scenario(episode: int) -> tuple[int, float]:
+    """Zwraca ``(ziarno, period)`` epizodu treningowego. Ten sam numer epizodu = zawsze ten sam ruch."""
+    seed = config.TRAIN_BASE_SEED + episode
+    return seed, round(random.Random(seed).uniform(*config.TRAIN_PERIOD_RANGE), 2)
 
 
 def main() -> None:

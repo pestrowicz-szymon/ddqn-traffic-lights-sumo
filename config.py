@@ -7,7 +7,9 @@ import math
 import os
 import shutil
 import sys
+from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import Any
 
 # ---------------------------------------------------------------------------
 # Ścieżki
@@ -17,16 +19,21 @@ DATA_DIR: Path = BASE_DIR / "data"
 MODELS_DIR: Path = BASE_DIR / "models"
 RESULTS_DIR: Path = BASE_DIR / "results"
 ROUTES_DIR: Path = DATA_DIR / "routes"
+POOL_DIR: Path = ROUTES_DIR / "pula"          # gotowe scenariusze ruchu (wspólne dla wszystkich treningów)
+TUNING_DIR: Path = RESULTS_DIR / "strojenie"  # wyniki automatycznego szukania wag (tune.py)
+LEGACY_MODEL_PATH: Path = BASE_DIR / "archiwum" / "v1_nagroda_liniowa" / "models" / "best_model.pt"
 
 OSM_EXTRACT_PATH: Path = DATA_DIR / "plac_grunwaldzki.osm"
 NET_PATH: Path = DATA_DIR / "plac_grunwaldzki.net.xml"
 MAIN_TLS_PATH: Path = DATA_DIR / "main_tls.json"
 
+BEST_PARAMS_PATH: Path = MODELS_DIR / "best_params.json"
 BEST_MODEL_PATH: Path = MODELS_DIR / "best_model.pt"
 LAST_MODEL_PATH: Path = MODELS_DIR / "last_model.pt"
 TRAINING_LOG_PATH: Path = RESULTS_DIR / "training_log.csv"
 TRAINING_CURVE_PATH: Path = RESULTS_DIR / "training_curve.png"
 EVAL_PLOT_PATH: Path = RESULTS_DIR / "evaluation_comparison.png"
+EVAL_TABLE_PATH: Path = RESULTS_DIR / "evaluation.csv"
 
 # ---------------------------------------------------------------------------
 # Geometria obszaru (Plac Grunwaldzki, Wrocław)
@@ -55,38 +62,74 @@ EPISODE_LENGTH_S: int = 3600       # czas trwania epizodu [s]
 DELTA_TIME_S: int = 5              # krok decyzyjny agenta [s]
 YELLOW_TIME_S: int = 3             # czas fazy żółtej [s]
 MIN_GREEN_TIME_S: int = 10         # minimalny czas trwania fazy zielonej [s]
+MAX_RED_S: int = 90                # wlot ze stojącymi autami musi po tym czasie dostać zielone (reguła bezpieczeństwa) [s]
 MAX_GREEN_NORM_S: float = 60.0     # normalizacja czasu trwania zielonego do [0, 1]
 VEHICLE_LENGTH_M: float = 7.5      # długość + odstęp pojazdu (do normalizacji kolejki)
-WAIT_NORM_S: float = 300.0         # normalizacja skumulowanego czasu oczekiwania na pasie
 
-TEST_SEED: int = 9999              # ziarno scenariusza testowego (nieużywane w treningu)
-TEST_PERIOD: float = 1.0           # gęstość ruchu w scenariuszu testowym (trudny)
-TRAIN_PERIOD_RANGE: tuple[float, float] = (1.0, 1.5)
+# Strefa obserwacji: same pasy wlotowe bywają bardzo krótkie (9 i 14 m), dlatego agent widzi też auta
+# na odcinkach prowadzących do skrzyżowania, do tej odległości od linii zatrzymania.
+ZONE_LENGTH_M: float = 150.0
+STOP_SPEED_MPS: float = 0.1        # poniżej tej prędkości auto uznajemy za stojące
+QUEUE_NORM: float = 40.0           # normalizacja liczby aut na jednym wlocie (w całej strefie)
+WAIT_CAP_S: float = 150.0          # limit czasu czekania jednego auta w koszcie (zator nie zalewa pamięci ogromnymi karami)
 
-# Wagi funkcji nagrody: r = -REWARD_SCALE * (w_q * kolejka + w_w * czas_oczekiwania + w_s * zmiana_fazy)
-REWARD_W_QUEUE: float = 1.0
-REWARD_W_WAIT: float = 0.05
-REWARD_W_SWITCH: float = 5.0
-REWARD_SCALE: float = 0.01
+# Scenariusze ruchu. "period" = co ile sekund pojawia się nowe auto (mniejsza wartość = większy ruch).
+# Przy period=1.0 korkuje się cała sieć, więc główne skrzyżowanie prawie nie wpływa na wynik.
+TRAIN_PERIOD_RANGE: tuple[float, float] = (1.4, 2.5)
+TRAIN_BASE_SEED: int = 1000
+# Walidacja pomija period < 1.5: na granicy zakorkowania ten sam agent na tym samym ruchu dostaje wyniki różniące
+# się nawet 7 razy, więc taki sprawdzian mierzyłby szczęście, a nie jakość sterowania.
+VALIDATION_SCENARIOS: tuple[tuple[int, float], ...] = ((7002, 1.5), (7003, 1.5), (7006, 1.5),
+                                                       (7005, 1.75), (7007, 1.75), (7004, 2.0))
+TEST_SEEDS: tuple[int, ...] = tuple(range(9101, 9111))        # nieużywane w treningu, szukaniu wag ani doborze MAX_RED_S
+TEST_PERIODS: tuple[float, ...] = (1.5, 2.5, 1.0)             # główny, lekki, przeciążenie
+TEST_SEED: int = 9999              # scenariusz pokazowy w GUI
+TEST_PERIOD: float = 1.5
 
 # ---------------------------------------------------------------------------
-# Hiperparametry Double DQN
+# Nagroda i hiperparametry Double DQN (zestaw strojony przez tune.py)
 # ---------------------------------------------------------------------------
-LR: float = 5e-4
-GAMMA: float = 0.95
+
+
+@dataclass(frozen=True)
+class Params:
+    """Wagi nagrody i hiperparametry jednego treningu. Zapisywane razem z modelem.
+
+    Koszt jednego auta w każdej sekundzie: ``1 + (min(czas_czekania, WAIT_CAP_S) / wait_threshold_s) ** wait_exponent``.
+    Wykładnik > 1 sprawia, że jedno auto czekające bardzo długo waży więcej niż wiele aut czekających krótko.
+    """
+
+    wait_threshold_s: float = 20.0   # po tylu sekundach czekania auto kosztuje dwa razy tyle co świeżo przybyłe
+    wait_exponent: float = 2.0       # jak szybko rośnie kara za długie czekanie (1 = liniowo)
+    switch_penalty: float = 0.1      # kara za zmianę fazy (1 = typowy koszt 5 s przy programie stałoczasowym)
+    lr: float = 5e-4
+    gamma: float = 0.95              # dyskonto na 5 s symulacji
+    hidden_dims: tuple[int, ...] = (128, 128)
+    reward_scale: float = 1.0        # wyznaczana automatycznie w train.py (koszt programu stałoczasowego -> 1)
+
+    def to_dict(self) -> dict[str, Any]:
+        """Zwraca parametry jako słownik gotowy do zapisu w JSON."""
+        return {**asdict(self), "hidden_dims": list(self.hidden_dims)}
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> Params:
+        """Odtwarza parametry ze słownika."""
+        return cls(**{**d, "hidden_dims": tuple(d["hidden_dims"])})
+
+
 BATCH_SIZE: int = 64
 BUFFER_SIZE: int = 50_000
 MIN_BUFFER_SIZE: int = 1_000       # liczba próbek przed rozpoczęciem uczenia
 EPSILON_START: float = 1.0
 EPSILON_END: float = 0.05
-EPSILON_DECAY: float = 0.99996     # mnożnik epsilon po każdym kroku środowiska
+EPSILON_DECAY: float = 0.9997      # mnożnik epsilon po każdej decyzji (0.05 po ok. 10 tys. decyzji, ~25 epizodów)
 TARGET_UPDATE_FREQ: int = 500      # co ile kroków uczenia synchronizować sieć docelową
-HIDDEN_DIMS: tuple[int, ...] = (128, 128)
 GRAD_CLIP: float = 10.0
+AVERAGING_RATE: float = 0.0005     # tempo uśredniania wag sieci używanej do sterowania (ok. 5 ostatnich epizodów)
 
 DEFAULT_EPISODES: int = 200
-TRAIN_BASE_SEED: int = 1000
-BEST_MODEL_WINDOW: int = 5         # okno średniej kroczącej do wyboru najlepszego modelu
+VALIDATE_EVERY: int = 10           # co ile epizodów sprawdzać agenta na scenariuszach walidacyjnych
+VALIDATE_FROM: int = 20            # wcześniej agent powoduje zatory, a sprawdzian trwa długo i nic nie wnosi
 
 
 # ---------------------------------------------------------------------------
@@ -107,7 +150,7 @@ def setup_console() -> None:
 
 def ensure_dirs() -> None:
     """Tworzy katalogi wynikowe, jeśli nie istnieją."""
-    for d in (DATA_DIR, MODELS_DIR, RESULTS_DIR, ROUTES_DIR):
+    for d in (DATA_DIR, MODELS_DIR, RESULTS_DIR, ROUTES_DIR, POOL_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
 
@@ -158,3 +201,8 @@ def load_main_tls_id() -> str:
     if not MAIN_TLS_PATH.exists():
         raise FileNotFoundError(f"Brak pliku {MAIN_TLS_PATH} – uruchom najpierw `python prepare_map.py`.")
     return str(json.loads(MAIN_TLS_PATH.read_text(encoding="utf-8"))["tls_id"])
+
+
+def load_params(path: Path = BEST_PARAMS_PATH) -> Params:
+    """Wczytuje parametry znalezione przez ``tune.py`` (lub domyślne, gdy pliku jeszcze nie ma)."""
+    return Params.from_dict(json.loads(path.read_text(encoding="utf-8"))) if path.exists() else Params()
