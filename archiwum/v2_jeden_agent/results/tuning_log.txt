@@ -1,0 +1,680 @@
+[tune] Przygotowuję 206 scenariuszy ruchu...
+
+[tune] Runda 1: 48 treningów do 60 epizodów, 8 naraz
+[k06] Epizod   20/60 | nagroda   -408.3 | czekanie śr.   27.3 s, najdł.   127 s | eps 0.13 | 29 s | walidacja J=0.780, najdł. 120 s [zapisano najlepszy model]
+[k00] Epizod   20/60 | nagroda   -467.7 | czekanie śr.   27.6 s, najdł.   135 s | eps 0.13 | 29 s | walidacja J=0.861, najdł. 144 s [zapisano najlepszy model]
+[k07] Epizod   20/60 | nagroda   -565.2 | czekanie śr.   28.5 s, najdł.   166 s | eps 0.12 | 29 s | walidacja J=0.881, najdł. 145 s [zapisano najlepszy model]
+[k05] Epizod   20/60 | nagroda   -660.6 | czekanie śr.   31.5 s, najdł.   137 s | eps 0.12 | 29 s | walidacja J=0.939, najdł. 171 s [zapisano najlepszy model]
+[k03] Epizod   20/60 | nagroda   -618.2 | czekanie śr.   30.0 s, najdł.   264 s | eps 0.12 | 29 s | walidacja J=0.903, najdł. 163 s [zapisano najlepszy model]
+[k02] Epizod   20/60 | nagroda   -577.1 | czekanie śr.   29.8 s, najdł.   145 s | eps 0.12 | 43 s | walidacja J=3.095, najdł. 585 s [zapisano najlepszy model]
+[k01] Epizod   20/60 | nagroda   -309.6 | czekanie śr.   29.7 s, najdł.   129 s | eps 0.13 | 42 s | walidacja J=5.986, najdł. 1151 s [zapisano najlepszy model]
+[k04] Epizod   20/60 | nagroda -10706.1 | czekanie śr.  149.4 s, najdł.  2268 s | eps 0.09 | 48 s | walidacja J=11.731, najdł. 3062 s [zapisano najlepszy model]
+[k06] Epizod   30/60 | nagroda   -174.3 | czekanie śr.   22.0 s, najdł.   116 s | eps 0.05 | 27 s | walidacja J=0.699, najdł. 100 s [zapisano najlepszy model]
+[k07] Epizod   30/60 | nagroda   -222.5 | czekanie śr.   20.5 s, najdł.   111 s | eps 0.05 | 27 s | walidacja J=0.750, najdł. 116 s [zapisano najlepszy model]
+[k00] Epizod   30/60 | nagroda   -214.8 | czekanie śr.   23.6 s, najdł.   123 s | eps 0.05 | 28 s | walidacja J=0.720, najdł. 107 s [zapisano najlepszy model]
+[k05] Epizod   30/60 | nagroda   -298.8 | czekanie śr.   22.0 s, najdł.   102 s | eps 0.05 | 29 s | walidacja J=0.763, najdł. 122 s [zapisano najlepszy model]
+[k03] Epizod   30/60 | nagroda   -277.5 | czekanie śr.   21.7 s, najdł.   119 s | eps 0.05 | 27 s | walidacja J=0.772, najdł. 119 s [zapisano najlepszy model]
+[k02] Epizod   30/60 | nagroda   -279.3 | czekanie śr.   25.8 s, najdł.   130 s | eps 0.05 | 27 s | walidacja J=0.757, najdł. 113 s [zapisano najlepszy model]
+[k01] Epizod   30/60 | nagroda   -140.9 | czekanie śr.   24.9 s, najdł.   139 s | eps 0.05 | 28 s | walidacja J=0.726, najdł. 104 s [zapisano najlepszy model]
+[k04] Epizod   30/60 | nagroda   -277.5 | czekanie śr.   26.2 s, najdł.   128 s | eps 0.05 | 28 s | walidacja J=0.865, najdł. 149 s [zapisano najlepszy model]
+[k07] Epizod   40/60 | nagroda   -366.7 | czekanie śr.   23.4 s, najdł.   117 s | eps 0.05 | 28 s | walidacja J=0.737, najdł. 119 s [zapisano najlepszy model]
+[k06] Epizod   40/60 | nagroda   -288.7 | czekanie śr.   24.5 s, najdł.   101 s | eps 0.05 | 28 s | walidacja J=0.687, najdł. 101 s [zapisano najlepszy model]
+[k00] Epizod   40/60 | nagroda   -273.2 | czekanie śr.   23.1 s, najdł.   115 s | eps 0.05 | 28 s | walidacja J=0.695, najdł. 96 s [zapisano najlepszy model]
+[k05] Epizod   40/60 | nagroda   -442.7 | czekanie śr.   24.5 s, najdł.   133 s | eps 0.05 | 28 s | walidacja J=0.736, najdł. 117 s [zapisano najlepszy model]
+[k03] Epizod   40/60 | nagroda   -451.9 | czekanie śr.   25.6 s, najdł.   128 s | eps 0.05 | 28 s | walidacja J=0.770, najdł. 126 s [zapisano najlepszy model]
+[k02] Epizod   40/60 | nagroda   -379.3 | czekanie śr.   25.7 s, najdł.   106 s | eps 0.05 | 28 s | walidacja J=0.755, najdł. 120 s [zapisano najlepszy model]
+[k01] Epizod   40/60 | nagroda   -226.7 | czekanie śr.   28.5 s, najdł.   116 s | eps 0.05 | 29 s | walidacja J=0.727, najdł. 103 s
+[k04] Epizod   40/60 | nagroda   -382.6 | czekanie śr.   25.9 s, najdł.   132 s | eps 0.05 | 29 s | walidacja J=0.764, najdł. 115 s [zapisano najlepszy model]
+[k07] Epizod   50/60 | nagroda   -360.6 | czekanie śr.   23.2 s, najdł.   139 s | eps 0.05 | 28 s | walidacja J=0.697, najdł. 104 s [zapisano najlepszy model]
+[k06] Epizod   50/60 | nagroda   -274.0 | czekanie śr.   23.4 s, najdł.   115 s | eps 0.05 | 28 s | walidacja J=0.694, najdł. 99 s
+[k00] Epizod   50/60 | nagroda   -253.9 | czekanie śr.   22.7 s, najdł.   105 s | eps 0.05 | 28 s | walidacja J=0.704, najdł. 97 s
+[k05] Epizod   50/60 | nagroda   -415.4 | czekanie śr.   23.0 s, najdł.   114 s | eps 0.05 | 28 s | walidacja J=0.734, najdł. 113 s [zapisano najlepszy model]
+[k03] Epizod   50/60 | nagroda   -425.5 | czekanie śr.   24.6 s, najdł.   113 s | eps 0.05 | 29 s | walidacja J=0.776, najdł. 129 s
+[k02] Epizod   50/60 | nagroda   -330.0 | czekanie śr.   23.8 s, najdł.   115 s | eps 0.05 | 28 s | walidacja J=0.710, najdł. 101 s [zapisano najlepszy model]
+[k01] Epizod   50/60 | nagroda   -197.8 | czekanie śr.   26.6 s, najdł.   120 s | eps 0.05 | 28 s | walidacja J=0.721, najdł. 98 s [zapisano najlepszy model]
+[k04] Epizod   50/60 | nagroda   -363.6 | czekanie śr.   24.7 s, najdł.   148 s | eps 0.05 | 28 s | walidacja J=0.746, najdł. 111 s [zapisano najlepszy model]
+[k07] Epizod   60/60 | nagroda   -360.3 | czekanie śr.   22.3 s, najdł.   117 s | eps 0.05 | 28 s | walidacja J=0.703, najdł. 108 s
+[tune] 1/48 (7 min) k07: ocena 0.712, najlepsza J 0.697, najdłuższe czekanie 104 s
+[k06] Epizod   60/60 | nagroda   -272.4 | czekanie śr.   22.4 s, najdł.   147 s | eps 0.05 | 28 s | walidacja J=0.683, najdł. 98 s [zapisano najlepszy model]
+[tune] 2/48 (7 min) k06: ocena 0.688, najlepsza J 0.683, najdłuższe czekanie 98 s
+[k00] Epizod   60/60 | nagroda   -272.4 | czekanie śr.   22.4 s, najdł.    89 s | eps 0.05 | 28 s | walidacja J=0.676, najdł. 94 s [zapisano najlepszy model]
+[tune] 3/48 (7 min) k00: ocena 0.691, najlepsza J 0.676, najdłuższe czekanie 94 s
+[k05] Epizod   60/60 | nagroda   -438.2 | czekanie śr.   23.3 s, najdł.   118 s | eps 0.05 | 29 s | walidacja J=0.720, najdł. 114 s [zapisano najlepszy model]
+[tune] 4/48 (7 min) k05: ocena 0.730, najlepsza J 0.720, najdłuższe czekanie 114 s
+[k03] Epizod   60/60 | nagroda   -462.8 | czekanie śr.   24.9 s, najdł.   183 s | eps 0.05 | 29 s | walidacja J=0.765, najdł. 131 s [zapisano najlepszy model]
+[tune] 5/48 (7 min) k03: ocena 0.769, najlepsza J 0.765, najdłuższe czekanie 131 s
+[k02] Epizod   60/60 | nagroda   -407.2 | czekanie śr.   25.8 s, najdł.   129 s | eps 0.05 | 29 s | walidacja J=0.712, najdł. 105 s
+[tune] 6/48 (7 min) k02: ocena 0.726, najlepsza J 0.710, najdłuższe czekanie 101 s
+[k01] Epizod   60/60 | nagroda   -226.5 | czekanie śr.   26.7 s, najdł.   101 s | eps 0.05 | 29 s | walidacja J=0.734, najdł. 103 s
+[tune] 7/48 (7 min) k01: ocena 0.724, najlepsza J 0.721, najdłuższe czekanie 98 s
+[k04] Epizod   60/60 | nagroda   -379.2 | czekanie śr.   24.1 s, najdł.   129 s | eps 0.05 | 29 s | walidacja J=0.733, najdł. 113 s [zapisano najlepszy model]
+[tune] 8/48 (7 min) k04: ocena 0.748, najlepsza J 0.733, najdłuższe czekanie 113 s
+[k08] Epizod   20/60 | nagroda   -591.3 | czekanie śr.   32.2 s, najdł.   147 s | eps 0.13 | 29 s | walidacja J=0.852, najdł. 134 s [zapisano najlepszy model]
+[k10] Epizod   20/60 | nagroda   -525.4 | czekanie śr.   27.2 s, najdł.   158 s | eps 0.13 | 29 s | walidacja J=0.964, najdł. 177 s [zapisano najlepszy model]
+[k11] Epizod   20/60 | nagroda   -537.3 | czekanie śr.   29.0 s, najdł.   147 s | eps 0.13 | 29 s | walidacja J=0.841, najdł. 128 s [zapisano najlepszy model]
+[k13] Epizod   20/60 | nagroda  -1393.2 | czekanie śr.   38.6 s, najdł.   502 s | eps 0.12 | 29 s | walidacja J=0.923, najdł. 156 s [zapisano najlepszy model]
+[k12] Epizod   20/60 | nagroda   -665.9 | czekanie śr.   29.9 s, najdł.   216 s | eps 0.12 | 29 s | walidacja J=0.856, najdł. 157 s [zapisano najlepszy model]
+[k09] Epizod   20/60 | nagroda -32818.3 | czekanie śr.  204.7 s, najdł.  2340 s | eps 0.09 | 57 s | walidacja J=15.025, najdł. 3184 s [zapisano najlepszy model]
+[k15] Epizod   20/60 | nagroda   -498.7 | czekanie śr.   28.8 s, najdł.   135 s | eps 0.13 | 29 s | walidacja J=0.821, najdł. 129 s [zapisano najlepszy model]
+[k14] Epizod   20/60 | nagroda   -488.9 | czekanie śr.   25.8 s, najdł.   157 s | eps 0.11 | 57 s | walidacja J=13.651, najdł. 2871 s [zapisano najlepszy model]
+[k08] Epizod   30/60 | nagroda   -437.4 | czekanie śr.   32.1 s, najdł.   156 s | eps 0.05 | 27 s | walidacja J=0.745, najdł. 104 s [zapisano najlepszy model]
+[k10] Epizod   30/60 | nagroda   -276.0 | czekanie śr.   24.7 s, najdł.   116 s | eps 0.05 | 27 s | walidacja J=0.766, najdł. 123 s [zapisano najlepszy model]
+[k11] Epizod   30/60 | nagroda   -229.9 | czekanie śr.   25.6 s, najdł.   111 s | eps 0.05 | 27 s | walidacja J=0.791, najdł. 119 s [zapisano najlepszy model]
+[k13] Epizod   30/60 | nagroda   -349.3 | czekanie śr.   27.7 s, najdł.   135 s | eps 0.05 | 27 s | walidacja J=0.773, najdł. 123 s [zapisano najlepszy model]
+[k12] Epizod   30/60 | nagroda   -300.2 | czekanie śr.   22.7 s, najdł.   144 s | eps 0.05 | 27 s | walidacja J=0.770, najdł. 130 s [zapisano najlepszy model]
+[k15] Epizod   30/60 | nagroda   -242.4 | czekanie śr.   26.0 s, najdł.   120 s | eps 0.05 | 27 s | walidacja J=0.760, najdł. 118 s [zapisano najlepszy model]
+[k14] Epizod   30/60 | nagroda   -244.8 | czekanie śr.   23.4 s, najdł.   134 s | eps 0.05 | 27 s | walidacja J=0.770, najdł. 114 s [zapisano najlepszy model]
+[k08] Epizod   40/60 | nagroda   -322.3 | czekanie śr.   26.3 s, najdł.   102 s | eps 0.05 | 28 s | walidacja J=0.672, najdł. 89 s [zapisano najlepszy model]
+[k10] Epizod   40/60 | nagroda   -355.1 | czekanie śr.   23.7 s, najdł.   118 s | eps 0.05 | 27 s | walidacja J=0.734, najdł. 113 s [zapisano najlepszy model]
+[k11] Epizod   40/60 | nagroda   -404.6 | czekanie śr.   28.9 s, najdł.   123 s | eps 0.05 | 28 s | walidacja J=0.762, najdł. 119 s [zapisano najlepszy model]
+[k13] Epizod   40/60 | nagroda   -471.4 | czekanie śr.   25.8 s, najdł.   123 s | eps 0.05 | 28 s | walidacja J=0.746, najdł. 111 s [zapisano najlepszy model]
+[k12] Epizod   40/60 | nagroda   -459.9 | czekanie śr.   24.2 s, najdł.   160 s | eps 0.05 | 28 s | walidacja J=0.833, najdł. 166 s
+[k09] Epizod   30/60 | nagroda -36314.9 | czekanie śr.  378.9 s, najdł.  3016 s | eps 0.05 | 41 s | walidacja J=7.744, najdł. 2223 s [zapisano najlepszy model]
+[k15] Epizod   40/60 | nagroda   -287.8 | czekanie śr.   24.4 s, najdł.   108 s | eps 0.05 | 28 s | walidacja J=0.699, najdł. 95 s [zapisano najlepszy model]
+[k08] Epizod   50/60 | nagroda   -278.5 | czekanie śr.   23.9 s, najdł.    97 s | eps 0.05 | 27 s | walidacja J=0.690, najdł. 97 s
+[k14] Epizod   40/60 | nagroda   -363.3 | czekanie śr.   24.2 s, najdł.   121 s | eps 0.05 | 27 s | walidacja J=0.736, najdł. 117 s [zapisano najlepszy model]
+[k10] Epizod   50/60 | nagroda   -326.2 | czekanie śr.   22.7 s, najdł.   125 s | eps 0.05 | 27 s | walidacja J=0.718, najdł. 107 s [zapisano najlepszy model]
+[k11] Epizod   50/60 | nagroda   -311.5 | czekanie śr.   25.6 s, najdł.   135 s | eps 0.05 | 27 s | walidacja J=0.740, najdł. 118 s [zapisano najlepszy model]
+[k13] Epizod   50/60 | nagroda   -429.6 | czekanie śr.   23.8 s, najdł.   128 s | eps 0.05 | 27 s | walidacja J=0.751, najdł. 117 s
+[k12] Epizod   50/60 | nagroda   -390.8 | czekanie śr.   20.8 s, najdł.   113 s | eps 0.05 | 27 s | walidacja J=0.749, najdł. 123 s [zapisano najlepszy model]
+[k14] Epizod   50/60 | nagroda   -295.9 | czekanie śr.   21.6 s, najdł.   112 s | eps 0.05 | 27 s | walidacja J=0.743, najdł. 116 s
+[k15] Epizod   50/60 | nagroda   -280.1 | czekanie śr.   25.1 s, najdł.    90 s | eps 0.05 | 27 s | walidacja J=0.687, najdł. 98 s [zapisano najlepszy model]
+[k08] Epizod   60/60 | nagroda   -298.8 | czekanie śr.   23.5 s, najdł.    97 s | eps 0.05 | 27 s | walidacja J=0.671, najdł. 92 s [zapisano najlepszy model]
+[tune] 9/48 (13 min) k08: ocena 0.678, najlepsza J 0.671, najdłuższe czekanie 92 s
+[k10] Epizod   60/60 | nagroda   -350.4 | czekanie śr.   23.3 s, najdł.   106 s | eps 0.05 | 27 s | walidacja J=0.693, najdł. 102 s [zapisano najlepszy model]
+[tune] 10/48 (13 min) k10: ocena 0.715, najlepsza J 0.693, najdłuższe czekanie 102 s
+[k09] Epizod   40/60 | nagroda -43747.3 | czekanie śr.  315.8 s, najdł.  2128 s | eps 0.05 | 43 s | walidacja J=9.094, najdł. 2634 s
+[k11] Epizod   60/60 | nagroda   -341.1 | czekanie śr.   26.9 s, najdł.   112 s | eps 0.05 | 28 s | walidacja J=0.709, najdł. 99 s [zapisano najlepszy model]
+[tune] 11/48 (13 min) k11: ocena 0.737, najlepsza J 0.709, najdłuższe czekanie 99 s
+[k13] Epizod   60/60 | nagroda   -454.2 | czekanie śr.   23.7 s, najdł.   148 s | eps 0.05 | 28 s | walidacja J=0.713, najdł. 105 s [zapisano najlepszy model]
+[tune] 12/48 (14 min) k13: ocena 0.737, najlepsza J 0.713, najdłuższe czekanie 105 s
+[k12] Epizod   60/60 | nagroda   -459.3 | czekanie śr.   23.6 s, najdł.   155 s | eps 0.05 | 28 s | walidacja J=0.765, najdł. 127 s
+[tune] 13/48 (14 min) k12: ocena 0.762, najlepsza J 0.749, najdłuższe czekanie 123 s
+[k14] Epizod   60/60 | nagroda   -353.3 | czekanie śr.   22.9 s, najdł.   144 s | eps 0.05 | 28 s | walidacja J=0.717, najdł. 108 s [zapisano najlepszy model]
+[tune] 14/48 (14 min) k14: ocena 0.732, najlepsza J 0.717, najdłuższe czekanie 108 s
+[k15] Epizod   60/60 | nagroda   -303.2 | czekanie śr.   23.1 s, najdł.   114 s | eps 0.05 | 29 s | walidacja J=0.718, najdł. 100 s
+[tune] 15/48 (14 min) k15: ocena 0.701, najlepsza J 0.687, najdłuższe czekanie 98 s
+[k09] Epizod   50/60 | nagroda -20615.0 | czekanie śr.  155.7 s, najdł.  2094 s | eps 0.05 | 48 s | walidacja J=12.890, najdł. 3203 s
+[k16] Epizod   20/60 | nagroda   -519.5 | czekanie śr.   28.4 s, najdł.   172 s | eps 0.13 | 29 s | walidacja J=0.836, najdł. 142 s [zapisano najlepszy model]
+[k17] Epizod   20/60 | nagroda   -582.1 | czekanie śr.   33.0 s, najdł.   150 s | eps 0.13 | 29 s | walidacja J=0.919, najdł. 145 s [zapisano najlepszy model]
+[k18] Epizod   20/60 | nagroda   -624.5 | czekanie śr.   33.3 s, najdł.   148 s | eps 0.12 | 29 s | walidacja J=0.834, najdł. 122 s [zapisano najlepszy model]
+[k19] Epizod   20/60 | nagroda   -581.5 | czekanie śr.   30.7 s, najdł.   132 s | eps 0.12 | 28 s | walidacja J=0.858, najdł. 137 s [zapisano najlepszy model]
+[k20] Epizod   20/60 | nagroda   -476.6 | czekanie śr.   29.4 s, najdł.   151 s | eps 0.13 | 29 s | walidacja J=0.851, najdł. 136 s [zapisano najlepszy model]
+[k21] Epizod   20/60 | nagroda   -615.1 | czekanie śr.   29.5 s, najdł.   212 s | eps 0.12 | 28 s | walidacja J=1.001, najdł. 204 s [zapisano najlepszy model]
+[k17] Epizod   30/60 | nagroda   -252.6 | czekanie śr.   25.6 s, najdł.   113 s | eps 0.05 | 27 s | walidacja J=0.773, najdł. 112 s [zapisano najlepszy model]
+[k16] Epizod   30/60 | nagroda   -191.3 | czekanie śr.   23.6 s, najdł.   101 s | eps 0.05 | 27 s | walidacja J=0.731, najdł. 111 s [zapisano najlepszy model]
+[k09] Epizod   60/60 | nagroda -22808.9 | czekanie śr.  157.6 s, najdł.  3070 s | eps 0.05 | 46 s | walidacja J=11.190, najdł. 3162 s
+[tune] 16/48 (17 min) k09: ocena 9.343, najlepsza J 7.744, najdłuższe czekanie 2223 s
+[k18] Epizod   30/60 | nagroda   -254.6 | czekanie śr.   26.1 s, najdł.   122 s | eps 0.05 | 27 s | walidacja J=0.726, najdł. 100 s [zapisano najlepszy model]
+[k22] Epizod   20/60 | nagroda   -479.0 | czekanie śr.   24.5 s, najdł.   130 s | eps 0.11 | 46 s | walidacja J=11.100, najdł. 2807 s [zapisano najlepszy model]
+[k19] Epizod   30/60 | nagroda   -276.0 | czekanie śr.   25.4 s, najdł.   122 s | eps 0.05 | 31 s | walidacja J=0.754, najdł. 109 s [zapisano najlepszy model]
+[k20] Epizod   30/60 | nagroda   -203.2 | czekanie śr.   24.4 s, najdł.   106 s | eps 0.05 | 29 s | walidacja J=0.749, najdł. 109 s [zapisano najlepszy model]
+[k21] Epizod   30/60 | nagroda   -233.1 | czekanie śr.   20.6 s, najdł.   111 s | eps 0.05 | 29 s | walidacja J=0.765, najdł. 130 s [zapisano najlepszy model]
+[k17] Epizod   40/60 | nagroda   -416.1 | czekanie śr.   28.0 s, najdł.   118 s | eps 0.05 | 29 s | walidacja J=0.741, najdł. 104 s [zapisano najlepszy model]
+[k16] Epizod   40/60 | nagroda   -260.9 | czekanie śr.   23.4 s, najdł.   116 s | eps 0.05 | 29 s | walidacja J=0.713, najdł. 110 s [zapisano najlepszy model]
+[k22] Epizod   30/60 | nagroda   -257.3 | czekanie śr.   23.3 s, najdł.   135 s | eps 0.05 | 27 s | walidacja J=0.779, najdł. 122 s [zapisano najlepszy model]
+[k18] Epizod   40/60 | nagroda   -377.4 | czekanie śr.   26.8 s, najdł.   117 s | eps 0.05 | 28 s | walidacja J=0.725, najdł. 102 s [zapisano najlepszy model]
+[k19] Epizod   40/60 | nagroda   -383.0 | czekanie śr.   25.0 s, najdł.   116 s | eps 0.05 | 27 s | walidacja J=0.736, najdł. 116 s [zapisano najlepszy model]
+[k20] Epizod   40/60 | nagroda   -310.6 | czekanie śr.   26.5 s, najdł.   116 s | eps 0.05 | 28 s | walidacja J=0.722, najdł. 104 s [zapisano najlepszy model]
+[k21] Epizod   40/60 | nagroda   -901.3 | czekanie śr.   38.5 s, najdł.   492 s | eps 0.05 | 28 s | walidacja J=0.729, najdł. 116 s [zapisano najlepszy model]
+[k17] Epizod   50/60 | nagroda   -350.3 | czekanie śr.   26.9 s, najdł.    96 s | eps 0.05 | 27 s | walidacja J=0.704, najdł. 97 s [zapisano najlepszy model]
+[k16] Epizod   50/60 | nagroda   -225.3 | czekanie śr.   21.1 s, najdł.    96 s | eps 0.05 | 28 s | walidacja J=0.715, najdł. 114 s
+[k22] Epizod   40/60 | nagroda   -389.9 | czekanie śr.   23.9 s, najdł.   144 s | eps 0.05 | 27 s | walidacja J=0.744, najdł. 123 s [zapisano najlepszy model]
+[k18] Epizod   50/60 | nagroda   -328.8 | czekanie śr.   25.6 s, najdł.   111 s | eps 0.05 | 28 s | walidacja J=0.698, najdł. 94 s [zapisano najlepszy model]
+[k19] Epizod   50/60 | nagroda   -342.4 | czekanie śr.   23.3 s, najdł.   103 s | eps 0.05 | 27 s | walidacja J=0.715, najdł. 107 s [zapisano najlepszy model]
+[k20] Epizod   50/60 | nagroda   -274.6 | czekanie śr.   24.7 s, najdł.    97 s | eps 0.05 | 28 s | walidacja J=0.705, najdł. 101 s [zapisano najlepszy model]
+[k23] Epizod   20/60 | nagroda  -8123.9 | czekanie śr.  173.9 s, najdł.  1792 s | eps 0.10 | 44 s | walidacja J=10.355, najdł. 2517 s [zapisano najlepszy model]
+[k21] Epizod   50/60 | nagroda   -342.2 | czekanie śr.   21.0 s, najdł.   122 s | eps 0.05 | 32 s | walidacja J=0.745, najdł. 123 s
+[k17] Epizod   60/60 | nagroda   -368.5 | czekanie śr.   26.7 s, najdł.   112 s | eps 0.05 | 28 s | walidacja J=0.701, najdł. 97 s [zapisano najlepszy model]
+[tune] 17/48 (20 min) k17: ocena 0.715, najlepsza J 0.701, najdłuższe czekanie 97 s
+[k16] Epizod   60/60 | nagroda   -267.2 | czekanie śr.   22.5 s, najdł.    99 s | eps 0.05 | 28 s | walidacja J=0.694, najdł. 106 s [zapisano najlepszy model]
+[tune] 18/48 (20 min) k16: ocena 0.708, najlepsza J 0.694, najdłuższe czekanie 106 s
+[k22] Epizod   50/60 | nagroda   -336.9 | czekanie śr.   21.5 s, najdł.   108 s | eps 0.05 | 27 s | walidacja J=0.744, najdł. 120 s
+[k18] Epizod   60/60 | nagroda   -347.2 | czekanie śr.   24.2 s, najdł.   126 s | eps 0.05 | 28 s | walidacja J=0.686, najdł. 97 s [zapisano najlepszy model]
+[tune] 19/48 (20 min) k18: ocena 0.703, najlepsza J 0.686, najdłuższe czekanie 97 s
+[k19] Epizod   60/60 | nagroda   -390.4 | czekanie śr.   25.1 s, najdł.   105 s | eps 0.05 | 28 s | walidacja J=0.727, najdł. 112 s
+[tune] 20/48 (20 min) k19: ocena 0.726, najlepsza J 0.715, najdłuższe czekanie 107 s
+[k23] Epizod   30/60 | nagroda   -225.4 | czekanie śr.   22.6 s, najdł.   135 s | eps 0.05 | 27 s | walidacja J=0.758, najdł. 115 s [zapisano najlepszy model]
+[k20] Epizod   60/60 | nagroda   -298.4 | czekanie śr.   24.0 s, najdł.   111 s | eps 0.05 | 28 s | walidacja J=0.699, najdł. 100 s [zapisano najlepszy model]
+[tune] 21/48 (20 min) k20: ocena 0.709, najlepsza J 0.699, najdłuższe czekanie 100 s
+[k21] Epizod   60/60 | nagroda   -374.8 | czekanie śr.   21.8 s, najdł.   142 s | eps 0.05 | 27 s | walidacja J=0.734, najdł. 123 s
+[tune] 22/48 (21 min) k21: ocena 0.736, najlepsza J 0.729, najdłuższe czekanie 116 s
+[k22] Epizod   60/60 | nagroda   -390.4 | czekanie śr.   22.9 s, najdł.   134 s | eps 0.05 | 28 s | walidacja J=0.756, najdł. 134 s
+[tune] 23/48 (21 min) k22: ocena 0.748, najlepsza J 0.744, najdłuższe czekanie 123 s
+[k23] Epizod   40/60 | nagroda   -363.4 | czekanie śr.   24.2 s, najdł.   136 s | eps 0.05 | 27 s | walidacja J=0.774, najdł. 131 s
+[k24] Epizod   20/60 | nagroda   -655.9 | czekanie śr.   29.0 s, najdł.   196 s | eps 0.10 | 35 s | walidacja J=6.193, najdł. 1925 s [zapisano najlepszy model]
+[k26] Epizod   20/60 | nagroda   -526.1 | czekanie śr.   29.4 s, najdł.   142 s | eps 0.13 | 28 s | walidacja J=0.745, najdł. 116 s [zapisano najlepszy model]
+[k23] Epizod   50/60 | nagroda   -357.3 | czekanie śr.   24.3 s, najdł.   171 s | eps 0.05 | 27 s | walidacja J=0.763, najdł. 125 s
+[k25] Epizod   20/60 | nagroda   -502.7 | czekanie śr.   27.2 s, najdł.   196 s | eps 0.10 | 41 s | walidacja J=6.574, najdł. 1748 s [zapisano najlepszy model]
+[k28] Epizod   20/60 | nagroda   -546.7 | czekanie śr.   28.5 s, najdł.   116 s | eps 0.12 | 31 s | walidacja J=1.128, najdł. 253 s [zapisano najlepszy model]
+[k27] Epizod   20/60 | nagroda   -575.8 | czekanie śr.   28.4 s, najdł.   151 s | eps 0.12 | 43 s | walidacja J=4.943, najdł. 995 s [zapisano najlepszy model]
+[k29] Epizod   20/60 | nagroda   -587.8 | czekanie śr.   33.1 s, najdł.   130 s | eps 0.13 | 28 s | walidacja J=0.779, najdł. 115 s [zapisano najlepszy model]
+[k24] Epizod   30/60 | nagroda   -364.1 | czekanie śr.   24.8 s, najdł.   169 s | eps 0.05 | 27 s | walidacja J=0.881, najdł. 160 s [zapisano najlepszy model]
+[k30] Epizod   20/60 | nagroda   -509.2 | czekanie śr.   28.5 s, najdł.   132 s | eps 0.12 | 29 s | walidacja J=0.861, najdł. 146 s [zapisano najlepszy model]
+[k26] Epizod   30/60 | nagroda   -227.4 | czekanie śr.   23.2 s, najdł.   132 s | eps 0.05 | 28 s | walidacja J=0.726, najdł. 109 s [zapisano najlepszy model]
+[k25] Epizod   30/60 | nagroda   -320.4 | czekanie śr.   28.8 s, najdł.   133 s | eps 0.05 | 27 s | walidacja J=0.820, najdł. 129 s [zapisano najlepszy model]
+[k23] Epizod   60/60 | nagroda   -326.5 | czekanie śr.   21.7 s, najdł.   105 s | eps 0.05 | 28 s | walidacja J=0.750, najdł. 123 s [zapisano najlepszy model]
+[tune] 24/48 (24 min) k23: ocena 0.757, najlepsza J 0.750, najdłuższe czekanie 123 s
+[k28] Epizod   30/60 | nagroda   -255.7 | czekanie śr.   22.2 s, najdł.   118 s | eps 0.05 | 27 s | walidacja J=0.755, najdł. 117 s [zapisano najlepszy model]
+[k27] Epizod   30/60 | nagroda   -276.9 | czekanie śr.   23.5 s, najdł.   115 s | eps 0.05 | 27 s | walidacja J=0.764, najdł. 122 s [zapisano najlepszy model]
+[k29] Epizod   30/60 | nagroda   -228.0 | czekanie śr.   25.7 s, najdł.   108 s | eps 0.05 | 29 s | walidacja J=0.746, najdł. 106 s [zapisano najlepszy model]
+[k24] Epizod   40/60 | nagroda   -527.1 | czekanie śr.   25.8 s, najdł.   159 s | eps 0.05 | 27 s | walidacja J=0.810, najdł. 141 s [zapisano najlepszy model]
+[k30] Epizod   30/60 | nagroda   -221.1 | czekanie śr.   22.4 s, najdł.    88 s | eps 0.05 | 26 s | walidacja J=0.753, najdł. 120 s [zapisano najlepszy model]
+[k25] Epizod   40/60 | nagroda   -390.0 | czekanie śr.   25.2 s, najdł.   121 s | eps 0.05 | 27 s | walidacja J=0.779, najdł. 122 s [zapisano najlepszy model]
+[k26] Epizod   40/60 | nagroda   -317.4 | czekanie śr.   22.4 s, najdł.   134 s | eps 0.05 | 27 s | walidacja J=0.719, najdł. 117 s [zapisano najlepszy model]
+[k27] Epizod   40/60 | nagroda   -391.4 | czekanie śr.   22.6 s, najdł.   136 s | eps 0.05 | 28 s | walidacja J=0.748, najdł. 123 s [zapisano najlepszy model]
+[k28] Epizod   40/60 | nagroda   -423.3 | czekanie śr.   25.5 s, najdł.   126 s | eps 0.05 | 28 s | walidacja J=0.726, najdł. 108 s [zapisano najlepszy model]
+[k29] Epizod   40/60 | nagroda   -313.2 | czekanie śr.   24.5 s, najdł.   116 s | eps 0.05 | 28 s | walidacja J=0.709, najdł. 99 s [zapisano najlepszy model]
+[k24] Epizod   50/60 | nagroda   -445.8 | czekanie śr.   21.4 s, najdł.   158 s | eps 0.05 | 27 s | walidacja J=0.809, najdł. 145 s [zapisano najlepszy model]
+[k30] Epizod   40/60 | nagroda   -381.1 | czekanie śr.   24.0 s, najdł.   129 s | eps 0.05 | 27 s | walidacja J=0.713, najdł. 107 s [zapisano najlepszy model]
+[k25] Epizod   50/60 | nagroda   -354.9 | czekanie śr.   23.8 s, najdł.   117 s | eps 0.05 | 27 s | walidacja J=0.760, najdł. 116 s [zapisano najlepszy model]
+[k26] Epizod   50/60 | nagroda   -305.5 | czekanie śr.   22.8 s, najdł.   111 s | eps 0.05 | 27 s | walidacja J=0.707, najdł. 107 s [zapisano najlepszy model]
+[k27] Epizod   50/60 | nagroda   -319.8 | czekanie śr.   19.0 s, najdł.   101 s | eps 0.05 | 27 s | walidacja J=0.737, najdł. 118 s [zapisano najlepszy model]
+[k28] Epizod   50/60 | nagroda   -337.6 | czekanie śr.   20.0 s, najdł.   116 s | eps 0.05 | 27 s | walidacja J=0.720, najdł. 108 s [zapisano najlepszy model]
+[k31] Epizod   20/60 | nagroda   -620.1 | czekanie śr.   30.8 s, najdł.   228 s | eps 0.11 | 55 s | walidacja J=10.705, najdł. 1833 s [zapisano najlepszy model]
+[k29] Epizod   50/60 | nagroda   -306.9 | czekanie śr.   24.8 s, najdł.   125 s | eps 0.05 | 28 s | walidacja J=0.686, najdł. 93 s [zapisano najlepszy model]
+[k24] Epizod   60/60 | nagroda   -473.6 | czekanie śr.   21.7 s, najdł.   201 s | eps 0.05 | 27 s | walidacja J=0.769, najdł. 133 s [zapisano najlepszy model]
+[tune] 25/48 (26 min) k24: ocena 0.796, najlepsza J 0.769, najdłuższe czekanie 133 s
+[k30] Epizod   50/60 | nagroda   -314.9 | czekanie śr.   21.9 s, najdł.   120 s | eps 0.05 | 28 s | walidacja J=0.719, najdł. 110 s
+[k25] Epizod   60/60 | nagroda   -340.0 | czekanie śr.   21.9 s, najdł.   112 s | eps 0.05 | 27 s | walidacja J=0.728, najdł. 112 s [zapisano najlepszy model]
+[tune] 26/48 (27 min) k25: ocena 0.756, najlepsza J 0.728, najdłuższe czekanie 112 s
+[k26] Epizod   60/60 | nagroda   -322.7 | czekanie śr.   22.6 s, najdł.   121 s | eps 0.05 | 28 s | walidacja J=0.707, najdł. 111 s [zapisano najlepszy model]
+[tune] 27/48 (27 min) k26: ocena 0.711, najlepsza J 0.707, najdłuższe czekanie 111 s
+[k27] Epizod   60/60 | nagroda   -398.7 | czekanie śr.   22.4 s, najdł.   124 s | eps 0.05 | 27 s | walidacja J=0.738, najdł. 123 s
+[tune] 28/48 (27 min) k27: ocena 0.741, najlepsza J 0.737, najdłuższe czekanie 118 s
+[k28] Epizod   60/60 | nagroda   -383.8 | czekanie śr.   22.5 s, najdł.   110 s | eps 0.05 | 28 s | walidacja J=0.694, najdł. 100 s [zapisano najlepszy model]
+[tune] 29/48 (27 min) k28: ocena 0.713, najlepsza J 0.694, najdłuższe czekanie 100 s
+[k31] Epizod   30/60 | nagroda   -318.7 | czekanie śr.   27.6 s, najdł.   133 s | eps 0.05 | 26 s | walidacja J=0.770, najdł. 114 s [zapisano najlepszy model]
+[k29] Epizod   60/60 | nagroda   -296.6 | czekanie śr.   23.1 s, najdł.   107 s | eps 0.05 | 28 s | walidacja J=0.688, najdł. 92 s
+[tune] 30/48 (27 min) k29: ocena 0.694, najlepsza J 0.686, najdłuższe czekanie 93 s
+[k30] Epizod   60/60 | nagroda   -349.4 | czekanie śr.   23.0 s, najdł.   109 s | eps 0.05 | 27 s | walidacja J=0.719, najdł. 115 s
+[tune] 31/48 (28 min) k30: ocena 0.717, najlepsza J 0.713, najdłuższe czekanie 107 s
+[k31] Epizod   40/60 | nagroda   -430.3 | czekanie śr.   24.9 s, najdł.   113 s | eps 0.05 | 32 s | walidacja J=0.802, najdł. 126 s
+[k33] Epizod   20/60 | nagroda   -605.6 | czekanie śr.   30.6 s, najdł.   163 s | eps 0.12 | 29 s | walidacja J=0.942, najdł. 180 s [zapisano najlepszy model]
+[k34] Epizod   20/60 | nagroda   -649.3 | czekanie śr.   32.0 s, najdł.   167 s | eps 0.12 | 29 s | walidacja J=0.839, najdł. 142 s [zapisano najlepszy model]
+[k35] Epizod   20/60 | nagroda   -554.8 | czekanie śr.   26.2 s, najdł.   143 s | eps 0.12 | 29 s | walidacja J=0.979, najdł. 202 s [zapisano najlepszy model]
+[k36] Epizod   20/60 | nagroda   -605.4 | czekanie śr.   28.3 s, najdł.   170 s | eps 0.12 | 35 s | walidacja J=3.251, najdł. 807 s [zapisano najlepszy model]
+[k32] Epizod   20/60 | nagroda   -469.4 | czekanie śr.   28.3 s, najdł.   146 s | eps 0.11 | 59 s | walidacja J=11.208, najdł. 1849 s [zapisano najlepszy model]
+[k31] Epizod   50/60 | nagroda   -397.0 | czekanie śr.   23.4 s, najdł.   121 s | eps 0.05 | 27 s | walidacja J=0.776, najdł. 123 s
+[k37] Epizod   20/60 | nagroda   -433.1 | czekanie śr.   27.0 s, najdł.   112 s | eps 0.12 | 28 s | walidacja J=0.781, najdł. 120 s [zapisano najlepszy model]
+[k38] Epizod   20/60 | nagroda   -454.4 | czekanie śr.   27.7 s, najdł.   137 s | eps 0.13 | 28 s | walidacja J=0.741, najdł. 112 s [zapisano najlepszy model]
+[k33] Epizod   30/60 | nagroda   -294.0 | czekanie śr.   25.7 s, najdł.   164 s | eps 0.05 | 27 s | walidacja J=0.824, najdł. 142 s [zapisano najlepszy model]
+[k34] Epizod   30/60 | nagroda   -266.7 | czekanie śr.   23.8 s, najdł.   116 s | eps 0.05 | 27 s | walidacja J=0.769, najdł. 122 s [zapisano najlepszy model]
+[k35] Epizod   30/60 | nagroda   -308.2 | czekanie śr.   24.0 s, najdł.   130 s | eps 0.05 | 27 s | walidacja J=0.776, najdł. 134 s [zapisano najlepszy model]
+[k36] Epizod   30/60 | nagroda   -274.5 | czekanie śr.   21.2 s, najdł.   100 s | eps 0.05 | 26 s | walidacja J=0.782, najdł. 131 s [zapisano najlepszy model]
+[k32] Epizod   30/60 | nagroda   -143.0 | czekanie śr.   21.2 s, najdł.   112 s | eps 0.05 | 27 s | walidacja J=0.777, najdł. 127 s [zapisano najlepszy model]
+[k31] Epizod   60/60 | nagroda   -384.6 | czekanie śr.   21.8 s, najdł.   123 s | eps 0.05 | 28 s | walidacja J=0.735, najdł. 115 s [zapisano najlepszy model]
+[tune] 32/48 (31 min) k31: ocena 0.760, najlepsza J 0.735, najdłuższe czekanie 115 s
+[k37] Epizod   30/60 | nagroda   -246.8 | czekanie śr.   26.3 s, najdł.   137 s | eps 0.05 | 27 s | walidacja J=0.743, najdł. 109 s [zapisano najlepszy model]
+[k38] Epizod   30/60 | nagroda   -225.0 | czekanie śr.   24.3 s, najdł.    97 s | eps 0.05 | 27 s | walidacja J=0.737, najdł. 116 s [zapisano najlepszy model]
+[k33] Epizod   40/60 | nagroda   -410.6 | czekanie śr.   24.0 s, najdł.   135 s | eps 0.05 | 28 s | walidacja J=0.766, najdł. 123 s [zapisano najlepszy model]
+[k34] Epizod   40/60 | nagroda   -425.1 | czekanie śr.   25.4 s, najdł.   161 s | eps 0.05 | 27 s | walidacja J=0.726, najdł. 113 s [zapisano najlepszy model]
+[k35] Epizod   40/60 | nagroda   -416.7 | czekanie śr.   24.1 s, najdł.   135 s | eps 0.05 | 28 s | walidacja J=0.709, najdł. 111 s [zapisano najlepszy model]
+[k36] Epizod   40/60 | nagroda   -414.8 | czekanie śr.   21.9 s, najdł.   120 s | eps 0.05 | 28 s | walidacja J=0.752, najdł. 124 s [zapisano najlepszy model]
+[k32] Epizod   40/60 | nagroda   -229.2 | czekanie śr.   24.0 s, najdł.   104 s | eps 0.05 | 28 s | walidacja J=0.713, najdł. 106 s [zapisano najlepszy model]
+[k37] Epizod   40/60 | nagroda  -1723.1 | czekanie śr.   42.2 s, najdł.   489 s | eps 0.05 | 28 s | walidacja J=0.695, najdł. 103 s [zapisano najlepszy model]
+[k38] Epizod   40/60 | nagroda   -314.3 | czekanie śr.   26.2 s, najdł.   129 s | eps 0.05 | 28 s | walidacja J=0.689, najdł. 101 s [zapisano najlepszy model]
+[k33] Epizod   50/60 | nagroda   -353.4 | czekanie śr.   21.5 s, najdł.   148 s | eps 0.05 | 27 s | walidacja J=0.734, najdł. 120 s [zapisano najlepszy model]
+[k34] Epizod   50/60 | nagroda   -361.0 | czekanie śr.   22.1 s, najdł.   134 s | eps 0.05 | 28 s | walidacja J=0.718, najdł. 110 s [zapisano najlepszy model]
+[k35] Epizod   50/60 | nagroda   -353.0 | czekanie śr.   20.3 s, najdł.   116 s | eps 0.05 | 27 s | walidacja J=0.741, najdł. 116 s
+[k36] Epizod   50/60 | nagroda   -389.8 | czekanie śr.   20.8 s, najdł.   141 s | eps 0.05 | 27 s | walidacja J=0.755, najdł. 127 s
+[k32] Epizod   50/60 | nagroda   -199.4 | czekanie śr.   22.3 s, najdł.   130 s | eps 0.05 | 28 s | walidacja J=0.744, najdł. 113 s
+[k39] Epizod   20/60 | nagroda   -600.2 | czekanie śr.   31.2 s, najdł.   185 s | eps 0.12 | 29 s | walidacja J=1.068, najdł. 207 s [zapisano najlepszy model]
+[k37] Epizod   50/60 | nagroda   -272.6 | czekanie śr.   22.9 s, najdł.   131 s | eps 0.05 | 27 s | walidacja J=0.701, najdł. 105 s
+[k38] Epizod   50/60 | nagroda   -262.8 | czekanie śr.   24.0 s, najdł.   112 s | eps 0.05 | 27 s | walidacja J=0.688, najdł. 100 s [zapisano najlepszy model]
+[k33] Epizod   60/60 | nagroda   -434.6 | czekanie śr.   25.3 s, najdł.   142 s | eps 0.05 | 27 s | walidacja J=0.756, najdł. 126 s
+[tune] 33/48 (33 min) k33: ocena 0.752, najlepsza J 0.734, najdłuższe czekanie 120 s
+[k34] Epizod   60/60 | nagroda   -401.5 | czekanie śr.   24.0 s, najdł.   105 s | eps 0.05 | 28 s | walidacja J=0.721, najdł. 110 s
+[tune] 34/48 (33 min) k34: ocena 0.722, najlepsza J 0.718, najdłuższe czekanie 110 s
+[k35] Epizod   60/60 | nagroda   -409.2 | czekanie śr.   22.7 s, najdł.   128 s | eps 0.05 | 28 s | walidacja J=0.742, najdł. 119 s
+[tune] 35/48 (33 min) k35: ocena 0.731, najlepsza J 0.709, najdłuższe czekanie 111 s
+[k36] Epizod   60/60 | nagroda   -469.0 | czekanie śr.   24.6 s, najdł.   153 s | eps 0.05 | 28 s | walidacja J=0.734, najdł. 114 s [zapisano najlepszy model]
+[tune] 36/48 (34 min) k36: ocena 0.747, najlepsza J 0.734, najdłuższe czekanie 114 s
+[k32] Epizod   60/60 | nagroda   -222.7 | czekanie śr.   22.8 s, najdł.   113 s | eps 0.05 | 29 s | walidacja J=0.734, najdł. 109 s
+[tune] 37/48 (34 min) k32: ocena 0.730, najlepsza J 0.713, najdłuższe czekanie 106 s
+[k39] Epizod   30/60 | nagroda   -342.8 | czekanie śr.   29.2 s, najdł.   224 s | eps 0.05 | 27 s | walidacja J=0.768, najdł. 125 s [zapisano najlepszy model]
+[k37] Epizod   60/60 | nagroda   -314.0 | czekanie śr.   23.5 s, najdł.   110 s | eps 0.05 | 28 s | walidacja J=0.682, najdł. 101 s [zapisano najlepszy model]
+[tune] 38/48 (34 min) k37: ocena 0.693, najlepsza J 0.682, najdłuższe czekanie 101 s
+[k38] Epizod   60/60 | nagroda   -262.6 | czekanie śr.   22.2 s, najdł.   110 s | eps 0.05 | 27 s | walidacja J=0.671, najdł. 94 s [zapisano najlepszy model]
+[tune] 39/48 (34 min) k38: ocena 0.683, najlepsza J 0.671, najdłuższe czekanie 94 s
+[k39] Epizod   40/60 | nagroda   -326.9 | czekanie śr.   21.9 s, najdł.    95 s | eps 0.05 | 28 s | walidacja J=0.730, najdł. 116 s [zapisano najlepszy model]
+[k40] Epizod   20/60 | nagroda   -620.9 | czekanie śr.   31.5 s, najdł.   157 s | eps 0.12 | 28 s | walidacja J=0.885, najdł. 166 s [zapisano najlepszy model]
+[k41] Epizod   20/60 | nagroda   -603.4 | czekanie śr.   33.2 s, najdł.   144 s | eps 0.13 | 29 s | walidacja J=0.864, najdł. 143 s [zapisano najlepszy model]
+[k42] Epizod   20/60 | nagroda   -656.0 | czekanie śr.   29.8 s, najdł.   167 s | eps 0.11 | 28 s | walidacja J=0.806, najdł. 128 s [zapisano najlepszy model]
+[k43] Epizod   20/60 | nagroda   -620.6 | czekanie śr.   30.3 s, najdł.   180 s | eps 0.11 | 28 s | walidacja J=0.982, najdł. 195 s [zapisano najlepszy model]
+[k44] Epizod   20/60 | nagroda   -691.9 | czekanie śr.   30.0 s, najdł.   220 s | eps 0.11 | 29 s | walidacja J=1.106, najdł. 227 s [zapisano najlepszy model]
+[k39] Epizod   50/60 | nagroda   -286.1 | czekanie śr.   19.6 s, najdł.   133 s | eps 0.05 | 27 s | walidacja J=0.725, najdł. 114 s [zapisano najlepszy model]
+[k45] Epizod   20/60 | nagroda   -446.9 | czekanie śr.   28.3 s, najdł.   172 s | eps 0.13 | 28 s | walidacja J=0.825, najdł. 134 s [zapisano najlepszy model]
+[k40] Epizod   30/60 | nagroda   -256.1 | czekanie śr.   23.9 s, najdł.   143 s | eps 0.05 | 26 s | walidacja J=0.741, najdł. 116 s [zapisano najlepszy model]
+[k41] Epizod   30/60 | nagroda   -270.8 | czekanie śr.   29.1 s, najdł.   141 s | eps 0.05 | 27 s | walidacja J=0.744, najdł. 106 s [zapisano najlepszy model]
+[k43] Epizod   30/60 | nagroda   -273.5 | czekanie śr.   22.8 s, najdł.   124 s | eps 0.05 | 26 s | walidacja J=0.782, najdł. 134 s [zapisano najlepszy model]
+[k42] Epizod   30/60 | nagroda   -341.2 | czekanie śr.   24.3 s, najdł.   152 s | eps 0.05 | 27 s | walidacja J=0.784, najdł. 130 s [zapisano najlepszy model]
+[k46] Epizod   20/60 | nagroda   -571.2 | czekanie śr.   28.5 s, najdł.   182 s | eps 0.11 | 55 s | walidacja J=8.323, najdł. 1337 s [zapisano najlepszy model]
+[k39] Epizod   60/60 | nagroda   -347.9 | czekanie śr.   22.5 s, najdł.   120 s | eps 0.05 | 28 s | walidacja J=0.709, najdł. 115 s [zapisano najlepszy model]
+[tune] 40/48 (37 min) k39: ocena 0.721, najlepsza J 0.709, najdłuższe czekanie 115 s
+[k44] Epizod   30/60 | nagroda   -405.3 | czekanie śr.   29.3 s, najdł.   201 s | eps 0.05 | 27 s | walidacja J=0.807, najdł. 132 s [zapisano najlepszy model]
+[k45] Epizod   30/60 | nagroda   -196.5 | czekanie śr.   24.6 s, najdł.   112 s | eps 0.05 | 27 s | walidacja J=0.715, najdł. 100 s [zapisano najlepszy model]
+[k40] Epizod   40/60 | nagroda   -389.8 | czekanie śr.   26.1 s, najdł.   119 s | eps 0.05 | 27 s | walidacja J=0.730, najdł. 118 s [zapisano najlepszy model]
+[k43] Epizod   40/60 | nagroda   -436.3 | czekanie śr.   24.8 s, najdł.   148 s | eps 0.05 | 27 s | walidacja J=0.747, najdł. 117 s [zapisano najlepszy model]
+[k41] Epizod   40/60 | nagroda   -304.7 | czekanie śr.   24.7 s, najdł.   112 s | eps 0.05 | 28 s | walidacja J=0.706, najdł. 101 s [zapisano najlepszy model]
+[k42] Epizod   40/60 | nagroda   -458.4 | czekanie śr.   23.1 s, najdł.   115 s | eps 0.05 | 28 s | walidacja J=0.744, najdł. 119 s [zapisano najlepszy model]
+[k46] Epizod   30/60 | nagroda   -238.1 | czekanie śr.   20.5 s, najdł.   128 s | eps 0.05 | 26 s | walidacja J=0.760, najdł. 128 s [zapisano najlepszy model]
+[k44] Epizod   40/60 | nagroda   -500.0 | czekanie śr.   26.1 s, najdł.   215 s | eps 0.05 | 28 s | walidacja J=0.794, najdł. 139 s [zapisano najlepszy model]
+[k45] Epizod   40/60 | nagroda   -258.0 | czekanie śr.   22.5 s, najdł.   126 s | eps 0.05 | 29 s | walidacja J=0.699, najdł. 102 s [zapisano najlepszy model]
+[k40] Epizod   50/60 | nagroda   -338.3 | czekanie śr.   23.0 s, najdł.   122 s | eps 0.05 | 28 s | walidacja J=0.711, najdł. 107 s [zapisano najlepszy model]
+[k43] Epizod   50/60 | nagroda   -393.5 | czekanie śr.   22.8 s, najdł.   127 s | eps 0.05 | 28 s | walidacja J=0.747, najdł. 112 s
+[k41] Epizod   50/60 | nagroda   -337.6 | czekanie śr.   27.2 s, najdł.   116 s | eps 0.05 | 28 s | walidacja J=0.709, najdł. 107 s
+[k42] Epizod   50/60 | nagroda   -469.5 | czekanie śr.   24.5 s, najdł.   144 s | eps 0.05 | 27 s | walidacja J=0.723, najdł. 110 s [zapisano najlepszy model]
+[k46] Epizod   40/60 | nagroda   -393.2 | czekanie śr.   23.4 s, najdł.   128 s | eps 0.05 | 27 s | walidacja J=0.752, najdł. 124 s [zapisano najlepszy model]
+[k44] Epizod   50/60 | nagroda   -494.9 | czekanie śr.   25.9 s, najdł.   252 s | eps 0.05 | 27 s | walidacja J=0.739, najdł. 120 s [zapisano najlepszy model]
+[k47] Epizod   20/60 | nagroda   -630.2 | czekanie śr.   29.9 s, najdł.   154 s | eps 0.11 | 28 s | walidacja J=1.252, najdł. 285 s [zapisano najlepszy model]
+[k45] Epizod   50/60 | nagroda   -238.2 | czekanie śr.   21.9 s, najdł.   106 s | eps 0.05 | 27 s | walidacja J=0.732, najdł. 118 s
+[k40] Epizod   60/60 | nagroda   -377.1 | czekanie śr.   24.8 s, najdł.   103 s | eps 0.05 | 28 s | walidacja J=0.709, najdł. 113 s [zapisano najlepszy model]
+[tune] 41/48 (40 min) k40: ocena 0.717, najlepsza J 0.709, najdłuższe czekanie 113 s
+[k43] Epizod   60/60 | nagroda   -410.3 | czekanie śr.   22.1 s, najdł.   154 s | eps 0.05 | 27 s | walidacja J=0.758, najdł. 125 s
+[tune] 42/48 (40 min) k43: ocena 0.750, najlepsza J 0.747, najdłuższe czekanie 117 s
+[k46] Epizod   50/60 | nagroda   -375.7 | czekanie śr.   23.0 s, najdł.   161 s | eps 0.05 | 27 s | walidacja J=0.742, najdł. 120 s [zapisano najlepszy model]
+[k41] Epizod   60/60 | nagroda   -326.1 | czekanie śr.   26.5 s, najdł.   103 s | eps 0.05 | 28 s | walidacja J=0.693, najdł. 95 s [zapisano najlepszy model]
+[tune] 43/48 (40 min) k41: ocena 0.702, najlepsza J 0.693, najdłuższe czekanie 95 s
+[k42] Epizod   60/60 | nagroda   -473.0 | czekanie śr.   23.3 s, najdł.   115 s | eps 0.05 | 27 s | walidacja J=0.712, najdł. 109 s [zapisano najlepszy model]
+[tune] 44/48 (40 min) k42: ocena 0.726, najlepsza J 0.712, najdłuższe czekanie 109 s
+[k44] Epizod   60/60 | nagroda   -513.9 | czekanie śr.   25.8 s, najdł.   150 s | eps 0.05 | 26 s | walidacja J=0.740, najdł. 122 s
+[tune] 45/48 (40 min) k44: ocena 0.758, najlepsza J 0.739, najdłuższe czekanie 120 s
+[k47] Epizod   30/60 | nagroda   -319.0 | czekanie śr.   25.9 s, najdł.   165 s | eps 0.05 | 25 s | walidacja J=0.829, najdł. 143 s [zapisano najlepszy model]
+[k45] Epizod   60/60 | nagroda   -298.3 | czekanie śr.   23.1 s, najdł.   120 s | eps 0.05 | 25 s | walidacja J=0.690, najdł. 98 s [zapisano najlepszy model]
+[tune] 46/48 (41 min) k45: ocena 0.701, najlepsza J 0.690, najdłuższe czekanie 98 s
+[k46] Epizod   60/60 | nagroda   -381.5 | czekanie śr.   22.7 s, najdł.   107 s | eps 0.05 | 25 s | walidacja J=0.762, najdł. 126 s
+[tune] 47/48 (41 min) k46: ocena 0.751, najlepsza J 0.742, najdłuższe czekanie 120 s
+[k47] Epizod   40/60 | nagroda   -417.5 | czekanie śr.   23.0 s, najdł.   146 s | eps 0.05 | 24 s | walidacja J=0.778, najdł. 134 s [zapisano najlepszy model]
+[k47] Epizod   50/60 | nagroda   -462.5 | czekanie śr.   26.3 s, najdł.   153 s | eps 0.05 | 24 s | walidacja J=0.763, najdł. 121 s [zapisano najlepszy model]
+[k47] Epizod   60/60 | nagroda   -432.7 | czekanie śr.   22.9 s, najdł.   130 s | eps 0.05 | 24 s | walidacja J=0.775, najdł. 134 s
+[tune] 48/48 (43 min) k47: ocena 0.772, najlepsza J 0.763, najdłuższe czekanie 121 s
+
+[tune] Runda 2: 8 treningów do 150 epizodów, 8 naraz
+[k45] Epizod   70/150 | nagroda   -275.1 | czekanie śr.   24.0 s, najdł.   116 s | eps 0.05 | 26 s | walidacja J=0.707, najdł. 109 s
+[k00] Epizod   70/150 | nagroda   -278.6 | czekanie śr.   24.3 s, najdł.   114 s | eps 0.05 | 27 s | walidacja J=0.662, najdł. 90 s [zapisano najlepszy model]
+[k08] Epizod   70/150 | nagroda   -309.3 | czekanie śr.   25.6 s, najdł.   118 s | eps 0.05 | 26 s | walidacja J=0.694, najdł. 97 s
+[k06] Epizod   70/150 | nagroda   -235.1 | czekanie śr.   21.5 s, najdł.   119 s | eps 0.05 | 27 s | walidacja J=0.691, najdł. 98 s
+[k29] Epizod   70/150 | nagroda   -293.9 | czekanie śr.   24.8 s, najdł.   114 s | eps 0.05 | 27 s | walidacja J=0.692, najdł. 100 s
+[k38] Epizod   70/150 | nagroda   -269.0 | czekanie śr.   22.7 s, najdł.   108 s | eps 0.05 | 27 s | walidacja J=0.689, najdł. 96 s
+[k15] Epizod   70/150 | nagroda   -265.7 | czekanie śr.   24.4 s, najdł.    95 s | eps 0.05 | 27 s | walidacja J=0.695, najdł. 100 s
+[k37] Epizod   70/150 | nagroda   -265.0 | czekanie śr.   22.8 s, najdł.   127 s | eps 0.05 | 27 s | walidacja J=0.678, najdł. 96 s [zapisano najlepszy model]
+[k06] Epizod   80/150 | nagroda   -193.4 | czekanie śr.   23.0 s, najdł.   129 s | eps 0.05 | 26 s | walidacja J=0.675, najdł. 98 s [zapisano najlepszy model]
+[k00] Epizod   80/150 | nagroda   -164.2 | czekanie śr.   20.1 s, najdł.   106 s | eps 0.05 | 26 s | walidacja J=0.679, najdł. 96 s
+[k45] Epizod   80/150 | nagroda   -148.2 | czekanie śr.   19.0 s, najdł.    91 s | eps 0.05 | 26 s | walidacja J=0.711, najdł. 111 s
+[k08] Epizod   80/150 | nagroda   -193.2 | czekanie śr.   21.1 s, najdł.    93 s | eps 0.05 | 26 s | walidacja J=0.699, najdł. 98 s
+[k29] Epizod   80/150 | nagroda   -182.7 | czekanie śr.   20.7 s, najdł.    95 s | eps 0.05 | 26 s | walidacja J=0.672, najdł. 95 s [zapisano najlepszy model]
+[k38] Epizod   80/150 | nagroda   -185.4 | czekanie śr.   21.0 s, najdł.   109 s | eps 0.05 | 26 s | walidacja J=0.675, najdł. 92 s
+[k37] Epizod   80/150 | nagroda   -207.1 | czekanie śr.   23.2 s, najdł.   104 s | eps 0.05 | 26 s | walidacja J=0.694, najdł. 105 s
+[k15] Epizod   80/150 | nagroda   -197.0 | czekanie śr.   22.2 s, najdł.   104 s | eps 0.05 | 26 s | walidacja J=0.685, najdł. 95 s [zapisano najlepszy model]
+[k45] Epizod   90/150 | nagroda   -223.1 | czekanie śr.   21.3 s, najdł.   102 s | eps 0.05 | 27 s | walidacja J=0.678, najdł. 100 s [zapisano najlepszy model]
+[k06] Epizod   90/150 | nagroda   -242.3 | czekanie śr.   23.7 s, najdł.    86 s | eps 0.05 | 27 s | walidacja J=0.673, najdł. 92 s [zapisano najlepszy model]
+[k08] Epizod   90/150 | nagroda   -252.5 | czekanie śr.   23.2 s, najdł.    97 s | eps 0.05 | 27 s | walidacja J=0.689, najdł. 96 s
+[k00] Epizod   90/150 | nagroda   -232.0 | czekanie śr.   21.4 s, najdł.   101 s | eps 0.05 | 27 s | walidacja J=0.688, najdł. 104 s
+[k29] Epizod   90/150 | nagroda   -268.5 | czekanie śr.   23.8 s, najdł.   110 s | eps 0.05 | 27 s | walidacja J=0.677, najdł. 94 s
+[k38] Epizod   90/150 | nagroda   -252.0 | czekanie śr.   23.3 s, najdł.   103 s | eps 0.05 | 27 s | walidacja J=0.677, najdł. 91 s
+[k37] Epizod   90/150 | nagroda   -288.6 | czekanie śr.   25.3 s, najdł.   102 s | eps 0.05 | 27 s | walidacja J=0.685, najdł. 98 s
+[k15] Epizod   90/150 | nagroda   -258.9 | czekanie śr.   23.7 s, najdł.    91 s | eps 0.05 | 27 s | walidacja J=0.680, najdł. 89 s [zapisano najlepszy model]
+[k45] Epizod  100/150 | nagroda   -167.4 | czekanie śr.   21.3 s, najdł.   114 s | eps 0.05 | 26 s | walidacja J=0.688, najdł. 100 s
+[k00] Epizod  100/150 | nagroda   -198.6 | czekanie śr.   23.7 s, najdł.   101 s | eps 0.05 | 26 s | walidacja J=0.681, najdł. 100 s
+[k08] Epizod  100/150 | nagroda   -185.9 | czekanie śr.   22.1 s, najdł.    92 s | eps 0.05 | 26 s | walidacja J=0.680, najdł. 98 s
+[k06] Epizod  100/150 | nagroda   -154.0 | czekanie śr.   20.3 s, najdł.    84 s | eps 0.05 | 26 s | walidacja J=0.678, najdł. 92 s
+[k29] Epizod  100/150 | nagroda   -195.5 | czekanie śr.   23.0 s, najdł.    88 s | eps 0.05 | 26 s | walidacja J=0.692, najdł. 99 s
+[k37] Epizod  100/150 | nagroda   -176.4 | czekanie śr.   21.4 s, najdł.    85 s | eps 0.05 | 26 s | walidacja J=0.693, najdł. 105 s
+[k15] Epizod  100/150 | nagroda   -202.2 | czekanie śr.   22.9 s, najdł.    94 s | eps 0.05 | 26 s | walidacja J=0.671, najdł. 92 s [zapisano najlepszy model]
+[k38] Epizod  100/150 | nagroda   -209.7 | czekanie śr.   23.6 s, najdł.    90 s | eps 0.05 | 28 s | walidacja J=0.693, najdł. 99 s
+[k45] Epizod  110/150 | nagroda   -192.8 | czekanie śr.   19.7 s, najdł.   102 s | eps 0.05 | 27 s | walidacja J=0.677, najdł. 98 s [zapisano najlepszy model]
+[k06] Epizod  110/150 | nagroda   -217.5 | czekanie śr.   22.1 s, najdł.    98 s | eps 0.05 | 27 s | walidacja J=0.675, najdł. 97 s
+[k08] Epizod  110/150 | nagroda   -254.6 | czekanie śr.   23.9 s, najdł.    95 s | eps 0.05 | 27 s | walidacja J=0.685, najdł. 99 s
+[k00] Epizod  110/150 | nagroda   -248.6 | czekanie śr.   22.7 s, najdł.    91 s | eps 0.05 | 27 s | walidacja J=0.662, najdł. 93 s [zapisano najlepszy model]
+[k29] Epizod  110/150 | nagroda   -242.8 | czekanie śr.   22.4 s, najdł.   113 s | eps 0.05 | 27 s | walidacja J=0.671, najdł. 94 s [zapisano najlepszy model]
+[k37] Epizod  110/150 | nagroda   -245.7 | czekanie śr.   22.9 s, najdł.    99 s | eps 0.05 | 27 s | walidacja J=0.690, najdł. 102 s
+[k15] Epizod  110/150 | nagroda   -292.2 | czekanie śr.   24.7 s, najdł.   136 s | eps 0.05 | 27 s | walidacja J=0.695, najdł. 97 s
+[k38] Epizod  110/150 | nagroda   -237.4 | czekanie śr.   22.3 s, najdł.    91 s | eps 0.05 | 28 s | walidacja J=0.679, najdł. 93 s
+[k45] Epizod  120/150 | nagroda   -178.0 | czekanie śr.   20.9 s, najdł.   105 s | eps 0.05 | 26 s | walidacja J=0.685, najdł. 102 s
+[k06] Epizod  120/150 | nagroda   -202.7 | czekanie śr.   22.0 s, najdł.   132 s | eps 0.05 | 26 s | walidacja J=0.681, najdł. 99 s
+[k00] Epizod  120/150 | nagroda   -200.1 | czekanie śr.   21.9 s, najdł.    96 s | eps 0.05 | 27 s | walidacja J=0.670, najdł. 94 s
+[k08] Epizod  120/150 | nagroda   -207.3 | czekanie śr.   22.0 s, najdł.    95 s | eps 0.05 | 27 s | walidacja J=0.655, najdł. 85 s [zapisano najlepszy model]
+[k29] Epizod  120/150 | nagroda   -230.4 | czekanie śr.   24.6 s, najdł.    88 s | eps 0.05 | 27 s | walidacja J=0.674, najdł. 94 s
+[k15] Epizod  120/150 | nagroda   -242.1 | czekanie śr.   23.1 s, najdł.   120 s | eps 0.05 | 27 s | walidacja J=0.687, najdł. 92 s
+[k37] Epizod  120/150 | nagroda   -194.4 | czekanie śr.   21.0 s, najdł.    97 s | eps 0.05 | 27 s | walidacja J=0.677, najdł. 96 s [zapisano najlepszy model]
+[k38] Epizod  120/150 | nagroda   -211.6 | czekanie śr.   22.3 s, najdł.   105 s | eps 0.05 | 27 s | walidacja J=0.670, najdł. 94 s [zapisano najlepszy model]
+[k45] Epizod  130/150 | nagroda   -182.5 | czekanie śr.   20.1 s, najdł.   122 s | eps 0.05 | 26 s | walidacja J=0.686, najdł. 103 s
+[k06] Epizod  130/150 | nagroda   -191.0 | czekanie śr.   21.1 s, najdł.    99 s | eps 0.05 | 26 s | walidacja J=0.693, najdł. 101 s
+[k00] Epizod  130/150 | nagroda   -209.3 | czekanie śr.   21.2 s, najdł.    94 s | eps 0.05 | 27 s | walidacja J=0.691, najdł. 101 s
+[k08] Epizod  130/150 | nagroda   -220.6 | czekanie śr.   21.8 s, najdł.    95 s | eps 0.05 | 26 s | walidacja J=0.669, najdł. 96 s
+[k29] Epizod  130/150 | nagroda   -218.1 | czekanie śr.   21.7 s, najdł.    89 s | eps 0.05 | 26 s | walidacja J=0.679, najdł. 93 s
+[k15] Epizod  130/150 | nagroda   -239.7 | czekanie śr.   24.0 s, najdł.   103 s | eps 0.05 | 26 s | walidacja J=0.697, najdł. 102 s
+[k37] Epizod  130/150 | nagroda   -215.4 | czekanie śr.   22.0 s, najdł.    86 s | eps 0.05 | 27 s | walidacja J=0.682, najdł. 98 s
+[k38] Epizod  130/150 | nagroda   -225.2 | czekanie śr.   21.8 s, najdł.   113 s | eps 0.05 | 27 s | walidacja J=0.666, najdł. 91 s [zapisano najlepszy model]
+[k45] Epizod  140/150 | nagroda   -148.2 | czekanie śr.   19.4 s, najdł.   136 s | eps 0.05 | 26 s | walidacja J=0.687, najdł. 102 s
+[k06] Epizod  140/150 | nagroda   -169.4 | czekanie śr.   20.8 s, najdł.    93 s | eps 0.05 | 26 s | walidacja J=0.660, najdł. 90 s [zapisano najlepszy model]
+[k00] Epizod  140/150 | nagroda   -180.3 | czekanie śr.   20.6 s, najdł.   107 s | eps 0.05 | 26 s | walidacja J=0.669, najdł. 95 s
+[k08] Epizod  140/150 | nagroda   -175.4 | czekanie śr.   19.9 s, najdł.    94 s | eps 0.05 | 26 s | walidacja J=0.679, najdł. 97 s
+[k29] Epizod  140/150 | nagroda   -176.8 | czekanie śr.   20.1 s, najdł.    98 s | eps 0.05 | 26 s | walidacja J=0.686, najdł. 96 s
+[k37] Epizod  140/150 | nagroda   -199.2 | czekanie śr.   21.5 s, najdł.    98 s | eps 0.05 | 26 s | walidacja J=0.690, najdł. 101 s
+[k15] Epizod  140/150 | nagroda   -183.3 | czekanie śr.   21.1 s, najdł.    95 s | eps 0.05 | 26 s | walidacja J=0.682, najdł. 95 s
+[k38] Epizod  140/150 | nagroda   -185.1 | czekanie śr.   20.6 s, najdł.    95 s | eps 0.05 | 26 s | walidacja J=0.665, najdł. 94 s [zapisano najlepszy model]
+[k45] Epizod  150/150 | nagroda   -316.1 | czekanie śr.   24.0 s, najdł.   124 s | eps 0.05 | 28 s | walidacja J=0.689, najdł. 105 s
+[tune] 1/8 (9 min) k45: ocena 0.680, najlepsza J 0.677, najdłuższe czekanie 98 s
+[k06] Epizod  150/150 | nagroda   -332.4 | czekanie śr.   24.9 s, najdł.   123 s | eps 0.05 | 28 s | walidacja J=0.690, najdł. 96 s
+[tune] 2/8 (9 min) k06: ocena 0.669, najlepsza J 0.660, najdłuższe czekanie 90 s
+[k08] Epizod  150/150 | nagroda   -344.8 | czekanie śr.   24.8 s, najdł.    99 s | eps 0.05 | 28 s | walidacja J=0.668, najdł. 91 s
+[k00] Epizod  150/150 | nagroda   -331.1 | czekanie śr.   24.5 s, najdł.   110 s | eps 0.05 | 28 s | walidacja J=0.678, najdł. 96 s
+[tune] 3/8 (9 min) k08: ocena 0.664, najlepsza J 0.655, najdłuższe czekanie 85 s
+[tune] 4/8 (9 min) k00: ocena 0.664, najlepsza J 0.662, najdłuższe czekanie 93 s
+[k29] Epizod  150/150 | nagroda   -353.9 | czekanie śr.   25.6 s, najdł.    97 s | eps 0.05 | 27 s | walidacja J=0.671, najdł. 90 s [zapisano najlepszy model]
+[tune] 5/8 (10 min) k29: ocena 0.671, najlepsza J 0.671, najdłuższe czekanie 90 s
+[k37] Epizod  150/150 | nagroda   -383.8 | czekanie śr.   27.2 s, najdł.   123 s | eps 0.05 | 27 s | walidacja J=0.675, najdł. 95 s [zapisano najlepszy model]
+[k15] Epizod  150/150 | nagroda   -355.2 | czekanie śr.   25.4 s, najdł.   105 s | eps 0.05 | 26 s | walidacja J=0.675, najdł. 96 s
+[k38] Epizod  150/150 | nagroda   -332.4 | czekanie śr.   24.5 s, najdł.   112 s | eps 0.05 | 26 s | walidacja J=0.674, najdł. 99 s
+[tune] 6/8 (10 min) k37: ocena 0.677, najlepsza J 0.675, najdłuższe czekanie 95 s
+[tune] 7/8 (10 min) k15: ocena 0.675, najlepsza J 0.671, najdłuższe czekanie 92 s
+[tune] 8/8 (10 min) k38: ocena 0.667, najlepsza J 0.665, najdłuższe czekanie 94 s
+
+[tune] Runda 3: 15 treningów do 200 epizodów, 8 naraz
+[final_k08_s3] Epizod   20/200 | nagroda   -648.8 | czekanie śr.   33.4 s, najdł.   174 s | eps 0.12 | 27 s | walidacja J=0.846, najdł. 135 s [zapisano najlepszy model]
+[final_k08_s1] Epizod   20/200 | nagroda   -521.5 | czekanie śr.   31.6 s, najdł.   149 s | eps 0.13 | 28 s | walidacja J=0.878, najdł. 147 s [zapisano najlepszy model]
+[final_k08_s5] Epizod   20/200 | nagroda   -616.4 | czekanie śr.   32.9 s, najdł.   135 s | eps 0.13 | 27 s | walidacja J=0.791, najdł. 114 s [zapisano najlepszy model]
+[final_k00_s1] Epizod   20/200 | nagroda   -513.6 | czekanie śr.   29.6 s, najdł.   150 s | eps 0.13 | 27 s | walidacja J=0.839, najdł. 136 s [zapisano najlepszy model]
+[final_k00_s2] Epizod   20/200 | nagroda   -492.9 | czekanie śr.   30.7 s, najdł.   130 s | eps 0.12 | 27 s | walidacja J=0.865, najdł. 140 s [zapisano najlepszy model]
+[final_k00_s3] Epizod   20/200 | nagroda   -486.6 | czekanie śr.   28.9 s, najdł.   140 s | eps 0.13 | 27 s | walidacja J=0.863, najdł. 138 s [zapisano najlepszy model]
+[final_k08_s2] Epizod   20/200 | nagroda   -500.1 | czekanie śr.   30.4 s, najdł.   131 s | eps 0.12 | 27 s | walidacja J=0.847, najdł. 129 s [zapisano najlepszy model]
+[final_k08_s4] Epizod   20/200 | nagroda   -535.5 | czekanie śr.   30.5 s, najdł.   158 s | eps 0.12 | 29 s | walidacja J=0.872, najdł. 146 s [zapisano najlepszy model]
+[final_k00_s1] Epizod   30/200 | nagroda   -225.1 | czekanie śr.   24.4 s, najdł.   129 s | eps 0.05 | 26 s | walidacja J=0.729, najdł. 110 s [zapisano najlepszy model]
+[final_k08_s3] Epizod   30/200 | nagroda   -242.1 | czekanie śr.   28.3 s, najdł.   104 s | eps 0.05 | 26 s | walidacja J=0.731, najdł. 99 s [zapisano najlepszy model]
+[final_k08_s5] Epizod   30/200 | nagroda   -233.6 | czekanie śr.   27.8 s, najdł.   101 s | eps 0.05 | 26 s | walidacja J=0.736, najdł. 102 s [zapisano najlepszy model]
+[final_k00_s3] Epizod   30/200 | nagroda   -188.4 | czekanie śr.   23.1 s, najdł.    99 s | eps 0.05 | 26 s | walidacja J=0.763, najdł. 113 s [zapisano najlepszy model]
+[final_k08_s2] Epizod   30/200 | nagroda   -220.0 | czekanie śr.   25.5 s, najdł.   100 s | eps 0.05 | 26 s | walidacja J=0.730, najdł. 101 s [zapisano najlepszy model]
+[final_k08_s4] Epizod   30/200 | nagroda   -247.1 | czekanie śr.   26.4 s, najdł.   110 s | eps 0.05 | 26 s | walidacja J=0.781, najdł. 121 s [zapisano najlepszy model]
+[final_k00_s2] Epizod   30/200 | nagroda   -207.6 | czekanie śr.   23.7 s, najdł.   102 s | eps 0.05 | 26 s | walidacja J=0.725, najdł. 107 s [zapisano najlepszy model]
+[final_k08_s1] Epizod   30/200 | nagroda   -245.7 | czekanie śr.   28.0 s, najdł.   120 s | eps 0.05 | 34 s | walidacja J=0.734, najdł. 102 s [zapisano najlepszy model]
+[final_k00_s1] Epizod   40/200 | nagroda   -298.8 | czekanie śr.   24.2 s, najdł.   102 s | eps 0.05 | 27 s | walidacja J=0.706, najdł. 101 s [zapisano najlepszy model]
+[final_k08_s3] Epizod   40/200 | nagroda   -325.5 | czekanie śr.   26.6 s, najdł.   106 s | eps 0.05 | 27 s | walidacja J=0.702, najdł. 99 s [zapisano najlepszy model]
+[final_k00_s3] Epizod   40/200 | nagroda   -291.4 | czekanie śr.   24.0 s, najdł.   112 s | eps 0.05 | 27 s | walidacja J=0.702, najdł. 100 s [zapisano najlepszy model]
+[final_k08_s5] Epizod   40/200 | nagroda   -328.9 | czekanie śr.   27.3 s, najdł.    97 s | eps 0.05 | 27 s | walidacja J=0.702, najdł. 97 s [zapisano najlepszy model]
+[final_k08_s2] Epizod   40/200 | nagroda   -340.0 | czekanie śr.   27.4 s, najdł.   119 s | eps 0.05 | 27 s | walidacja J=0.709, najdł. 97 s [zapisano najlepszy model]
+[final_k08_s4] Epizod   40/200 | nagroda   -291.5 | czekanie śr.   23.7 s, najdł.   104 s | eps 0.05 | 26 s | walidacja J=0.700, najdł. 98 s [zapisano najlepszy model]
+[final_k00_s2] Epizod   40/200 | nagroda   -341.7 | czekanie śr.   26.6 s, najdł.   147 s | eps 0.05 | 27 s | walidacja J=0.714, najdł. 96 s [zapisano najlepszy model]
+[final_k08_s1] Epizod   40/200 | nagroda   -347.2 | czekanie śr.   27.3 s, najdł.   140 s | eps 0.05 | 27 s | walidacja J=0.715, najdł. 100 s [zapisano najlepszy model]
+[final_k00_s1] Epizod   50/200 | nagroda   -250.1 | czekanie śr.   21.3 s, najdł.   106 s | eps 0.05 | 26 s | walidacja J=0.687, najdł. 97 s [zapisano najlepszy model]
+[final_k08_s3] Epizod   50/200 | nagroda   -288.4 | czekanie śr.   24.3 s, najdł.   105 s | eps 0.05 | 26 s | walidacja J=0.702, najdł. 99 s [zapisano najlepszy model]
+[final_k00_s3] Epizod   50/200 | nagroda   -263.1 | czekanie śr.   23.1 s, najdł.   102 s | eps 0.05 | 26 s | walidacja J=0.677, najdł. 95 s [zapisano najlepszy model]
+[final_k08_s5] Epizod   50/200 | nagroda   -275.3 | czekanie śr.   23.2 s, najdł.   108 s | eps 0.05 | 26 s | walidacja J=0.704, najdł. 102 s
+[final_k08_s2] Epizod   50/200 | nagroda   -333.0 | czekanie śr.   26.4 s, najdł.   113 s | eps 0.05 | 26 s | walidacja J=0.687, najdł. 94 s [zapisano najlepszy model]
+[final_k08_s4] Epizod   50/200 | nagroda   -287.5 | czekanie śr.   24.3 s, najdł.   117 s | eps 0.05 | 27 s | walidacja J=0.694, najdł. 97 s [zapisano najlepszy model]
+[final_k00_s2] Epizod   50/200 | nagroda   -272.1 | czekanie śr.   23.2 s, najdł.   111 s | eps 0.05 | 27 s | walidacja J=0.717, najdł. 111 s
+[final_k08_s1] Epizod   50/200 | nagroda   -278.6 | czekanie śr.   22.6 s, najdł.   124 s | eps 0.05 | 27 s | walidacja J=0.695, najdł. 102 s [zapisano najlepszy model]
+[final_k08_s3] Epizod   60/200 | nagroda   -342.4 | czekanie śr.   25.0 s, najdł.   115 s | eps 0.05 | 27 s | walidacja J=0.692, najdł. 98 s [zapisano najlepszy model]
+[final_k00_s1] Epizod   60/200 | nagroda   -277.8 | czekanie śr.   23.0 s, najdł.    99 s | eps 0.05 | 27 s | walidacja J=0.679, najdł. 96 s [zapisano najlepszy model]
+[final_k08_s5] Epizod   60/200 | nagroda   -331.3 | czekanie śr.   24.4 s, najdł.   116 s | eps 0.05 | 27 s | walidacja J=0.685, najdł. 93 s [zapisano najlepszy model]
+[final_k00_s3] Epizod   60/200 | nagroda   -287.4 | czekanie śr.   22.9 s, najdł.   113 s | eps 0.05 | 27 s | walidacja J=0.697, najdł. 98 s
+[final_k08_s2] Epizod   60/200 | nagroda   -301.7 | czekanie śr.   23.2 s, najdł.   129 s | eps 0.05 | 27 s | walidacja J=0.706, najdł. 106 s
+[final_k08_s4] Epizod   60/200 | nagroda   -324.4 | czekanie śr.   24.5 s, najdł.   125 s | eps 0.05 | 27 s | walidacja J=0.678, najdł. 92 s [zapisano najlepszy model]
+[final_k00_s2] Epizod   60/200 | nagroda   -306.9 | czekanie śr.   24.4 s, najdł.   117 s | eps 0.05 | 27 s | walidacja J=0.695, najdł. 93 s [zapisano najlepszy model]
+[final_k08_s1] Epizod   60/200 | nagroda   -315.0 | czekanie śr.   24.9 s, najdł.   106 s | eps 0.05 | 27 s | walidacja J=0.716, najdł. 101 s
+[final_k08_s3] Epizod   70/200 | nagroda   -291.9 | czekanie śr.   25.4 s, najdł.   101 s | eps 0.05 | 27 s | walidacja J=0.692, najdł. 95 s [zapisano najlepszy model]
+[final_k08_s5] Epizod   70/200 | nagroda   -262.2 | czekanie śr.   22.5 s, najdł.   108 s | eps 0.05 | 27 s | walidacja J=0.675, najdł. 94 s [zapisano najlepszy model]
+[final_k00_s1] Epizod   70/200 | nagroda   -304.2 | czekanie śr.   25.5 s, najdł.   112 s | eps 0.05 | 27 s | walidacja J=0.703, najdł. 103 s
+[final_k00_s3] Epizod   70/200 | nagroda   -256.5 | czekanie śr.   23.2 s, najdł.    92 s | eps 0.05 | 27 s | walidacja J=0.707, najdł. 102 s
+[final_k08_s4] Epizod   70/200 | nagroda   -290.4 | czekanie śr.   24.5 s, najdł.    94 s | eps 0.05 | 26 s | walidacja J=0.694, najdł. 94 s
+[final_k08_s2] Epizod   70/200 | nagroda   -279.9 | czekanie śr.   25.1 s, najdł.   107 s | eps 0.05 | 27 s | walidacja J=0.677, najdł. 91 s [zapisano najlepszy model]
+[final_k00_s2] Epizod   70/200 | nagroda   -272.8 | czekanie śr.   24.2 s, najdł.   110 s | eps 0.05 | 27 s | walidacja J=0.684, najdł. 99 s [zapisano najlepszy model]
+[final_k08_s1] Epizod   70/200 | nagroda   -309.7 | czekanie śr.   26.4 s, najdł.   104 s | eps 0.05 | 27 s | walidacja J=0.692, najdł. 95 s [zapisano najlepszy model]
+[final_k08_s3] Epizod   80/200 | nagroda   -198.4 | czekanie śr.   21.8 s, najdł.    98 s | eps 0.05 | 26 s | walidacja J=0.677, najdł. 92 s [zapisano najlepszy model]
+[final_k00_s1] Epizod   80/200 | nagroda   -174.5 | czekanie śr.   20.0 s, najdł.    90 s | eps 0.05 | 26 s | walidacja J=0.672, najdł. 98 s [zapisano najlepszy model]
+[final_k08_s5] Epizod   80/200 | nagroda   -186.7 | czekanie śr.   21.2 s, najdł.    91 s | eps 0.05 | 26 s | walidacja J=0.689, najdł. 98 s
+[final_k00_s3] Epizod   80/200 | nagroda   -181.1 | czekanie śr.   21.1 s, najdł.    95 s | eps 0.05 | 26 s | walidacja J=0.686, najdł. 99 s
+[final_k08_s2] Epizod   80/200 | nagroda   -167.2 | czekanie śr.   19.3 s, najdł.    89 s | eps 0.05 | 26 s | walidacja J=0.681, najdł. 97 s
+[final_k08_s4] Epizod   80/200 | nagroda   -174.9 | czekanie śr.   20.3 s, najdł.    83 s | eps 0.05 | 26 s | walidacja J=0.693, najdł. 97 s
+[final_k00_s2] Epizod   80/200 | nagroda   -183.6 | czekanie śr.   20.9 s, najdł.    88 s | eps 0.05 | 27 s | walidacja J=0.681, najdł. 93 s [zapisano najlepszy model]
+[final_k08_s1] Epizod   80/200 | nagroda   -186.0 | czekanie śr.   21.0 s, najdł.    93 s | eps 0.05 | 27 s | walidacja J=0.686, najdł. 97 s [zapisano najlepszy model]
+[final_k08_s3] Epizod   90/200 | nagroda   -269.0 | czekanie śr.   23.7 s, najdł.   104 s | eps 0.05 | 27 s | walidacja J=0.694, najdł. 100 s
+[final_k08_s5] Epizod   90/200 | nagroda   -260.7 | czekanie śr.   22.8 s, najdł.    96 s | eps 0.05 | 27 s | walidacja J=0.685, najdł. 96 s
+[final_k00_s1] Epizod   90/200 | nagroda   -242.7 | czekanie śr.   20.6 s, najdł.   107 s | eps 0.05 | 27 s | walidacja J=0.665, najdł. 91 s [zapisano najlepszy model]
+[final_k08_s4] Epizod   90/200 | nagroda   -255.7 | czekanie śr.   23.7 s, najdł.    93 s | eps 0.05 | 26 s | walidacja J=0.674, najdł. 93 s [zapisano najlepszy model]
+[final_k00_s3] Epizod   90/200 | nagroda   -252.7 | czekanie śr.   23.6 s, najdł.   106 s | eps 0.05 | 27 s | walidacja J=0.672, najdł. 94 s [zapisano najlepszy model]
+[final_k08_s2] Epizod   90/200 | nagroda   -263.6 | czekanie śr.   23.7 s, najdł.    90 s | eps 0.05 | 27 s | walidacja J=0.699, najdł. 101 s
+[final_k00_s2] Epizod   90/200 | nagroda   -261.0 | czekanie śr.   23.4 s, najdł.   104 s | eps 0.05 | 27 s | walidacja J=0.671, najdł. 92 s [zapisano najlepszy model]
+[final_k08_s1] Epizod   90/200 | nagroda   -243.4 | czekanie śr.   21.6 s, najdł.    95 s | eps 0.05 | 27 s | walidacja J=0.690, najdł. 98 s
+[final_k08_s5] Epizod  100/200 | nagroda   -200.9 | czekanie śr.   23.8 s, najdł.    84 s | eps 0.05 | 26 s | walidacja J=0.667, najdł. 89 s [zapisano najlepszy model]
+[final_k00_s1] Epizod  100/200 | nagroda   -197.8 | czekanie śr.   23.0 s, najdł.    98 s | eps 0.05 | 27 s | walidacja J=0.679, najdł. 96 s
+[final_k08_s3] Epizod  100/200 | nagroda   -194.0 | czekanie śr.   22.8 s, najdł.    98 s | eps 0.05 | 26 s | walidacja J=0.699, najdł. 96 s
+[final_k00_s3] Epizod  100/200 | nagroda   -193.5 | czekanie śr.   22.2 s, najdł.   102 s | eps 0.05 | 26 s | walidacja J=0.685, najdł. 95 s
+[final_k08_s4] Epizod  100/200 | nagroda   -189.8 | czekanie śr.   23.1 s, najdł.   103 s | eps 0.05 | 26 s | walidacja J=0.672, najdł. 96 s [zapisano najlepszy model]
+[final_k08_s2] Epizod  100/200 | nagroda   -185.9 | czekanie śr.   22.5 s, najdł.    88 s | eps 0.05 | 26 s | walidacja J=0.679, najdł. 96 s
+[final_k00_s2] Epizod  100/200 | nagroda   -193.3 | czekanie śr.   22.4 s, najdł.   108 s | eps 0.05 | 26 s | walidacja J=0.680, najdł. 95 s
+[final_k08_s1] Epizod  100/200 | nagroda   -192.5 | czekanie śr.   22.5 s, najdł.    87 s | eps 0.05 | 26 s | walidacja J=0.664, najdł. 90 s [zapisano najlepszy model]
+[final_k00_s1] Epizod  110/200 | nagroda   -220.0 | czekanie śr.   21.0 s, najdł.    78 s | eps 0.05 | 26 s | walidacja J=0.676, najdł. 97 s
+[final_k08_s5] Epizod  110/200 | nagroda   -245.9 | czekanie śr.   22.8 s, najdł.    96 s | eps 0.05 | 27 s | walidacja J=0.676, najdł. 93 s
+[final_k00_s3] Epizod  110/200 | nagroda   -234.1 | czekanie śr.   22.4 s, najdł.    95 s | eps 0.05 | 27 s | walidacja J=0.688, najdł. 96 s
+[final_k08_s3] Epizod  110/200 | nagroda   -258.3 | czekanie śr.   24.7 s, najdł.    98 s | eps 0.05 | 27 s | walidacja J=0.681, najdł. 94 s
+[final_k08_s4] Epizod  110/200 | nagroda   -241.5 | czekanie śr.   22.6 s, najdł.    90 s | eps 0.05 | 26 s | walidacja J=0.678, najdł. 94 s
+[final_k08_s2] Epizod  110/200 | nagroda   -241.1 | czekanie śr.   22.2 s, najdł.   115 s | eps 0.05 | 27 s | walidacja J=0.670, najdł. 91 s [zapisano najlepszy model]
+[final_k00_s2] Epizod  110/200 | nagroda   -218.7 | czekanie śr.   21.1 s, najdł.   111 s | eps 0.05 | 28 s | walidacja J=0.683, najdł. 95 s
+[final_k08_s1] Epizod  110/200 | nagroda   -235.8 | czekanie śr.   21.8 s, najdł.   110 s | eps 0.05 | 26 s | walidacja J=0.665, najdł. 88 s
+[final_k00_s1] Epizod  120/200 | nagroda   -208.9 | czekanie śr.   22.5 s, najdł.    92 s | eps 0.05 | 26 s | walidacja J=0.674, najdł. 96 s
+[final_k08_s3] Epizod  120/200 | nagroda   -198.1 | czekanie śr.   21.0 s, najdł.    88 s | eps 0.05 | 26 s | walidacja J=0.664, najdł. 92 s [zapisano najlepszy model]
+[final_k00_s3] Epizod  120/200 | nagroda   -203.4 | czekanie śr.   22.2 s, najdł.    87 s | eps 0.05 | 26 s | walidacja J=0.686, najdł. 101 s
+[final_k08_s4] Epizod  120/200 | nagroda   -204.3 | czekanie śr.   22.0 s, najdł.    87 s | eps 0.05 | 26 s | walidacja J=0.672, najdł. 93 s
+[final_k08_s2] Epizod  120/200 | nagroda   -215.4 | czekanie śr.   22.5 s, najdł.    89 s | eps 0.05 | 26 s | walidacja J=0.694, najdł. 103 s
+[final_k08_s5] Epizod  120/200 | nagroda   -217.2 | czekanie śr.   22.7 s, najdł.    91 s | eps 0.05 | 27 s | walidacja J=0.675, najdł. 91 s
+[final_k08_s1] Epizod  120/200 | nagroda   -196.5 | czekanie śr.   20.8 s, najdł.    95 s | eps 0.05 | 26 s | walidacja J=0.690, najdł. 95 s
+[final_k00_s2] Epizod  120/200 | nagroda   -207.4 | czekanie śr.   22.8 s, najdł.    89 s | eps 0.05 | 26 s | walidacja J=0.677, najdł. 95 s
+[final_k00_s1] Epizod  130/200 | nagroda   -210.7 | czekanie śr.   21.6 s, najdł.    81 s | eps 0.05 | 26 s | walidacja J=0.672, najdł. 96 s
+[final_k08_s2] Epizod  130/200 | nagroda   -240.7 | czekanie śr.   21.9 s, najdł.    99 s | eps 0.05 | 26 s | walidacja J=0.683, najdł. 97 s
+[final_k08_s3] Epizod  130/200 | nagroda   -235.2 | czekanie śr.   23.6 s, najdł.    91 s | eps 0.05 | 26 s | walidacja J=0.668, najdł. 91 s
+[final_k00_s3] Epizod  130/200 | nagroda   -224.7 | czekanie śr.   21.7 s, najdł.    93 s | eps 0.05 | 26 s | walidacja J=0.670, najdł. 96 s [zapisano najlepszy model]
+[final_k08_s5] Epizod  130/200 | nagroda   -234.8 | czekanie śr.   22.6 s, najdł.    91 s | eps 0.05 | 26 s | walidacja J=0.680, najdł. 98 s
+[final_k08_s4] Epizod  130/200 | nagroda   -220.2 | czekanie śr.   21.2 s, najdł.    92 s | eps 0.05 | 26 s | walidacja J=0.682, najdł. 98 s
+[final_k08_s1] Epizod  130/200 | nagroda   -227.2 | czekanie śr.   22.2 s, najdł.    88 s | eps 0.05 | 26 s | walidacja J=0.674, najdł. 94 s
+[final_k00_s2] Epizod  130/200 | nagroda   -201.2 | czekanie śr.   20.7 s, najdł.    92 s | eps 0.05 | 26 s | walidacja J=0.680, najdł. 100 s
+[final_k00_s1] Epizod  140/200 | nagroda   -181.3 | czekanie śr.   20.8 s, najdł.   104 s | eps 0.05 | 26 s | walidacja J=0.661, najdł. 93 s [zapisano najlepszy model]
+[final_k08_s3] Epizod  140/200 | nagroda   -201.2 | czekanie śr.   22.4 s, najdł.   100 s | eps 0.05 | 26 s | walidacja J=0.680, najdł. 93 s
+[final_k00_s3] Epizod  140/200 | nagroda   -177.7 | czekanie śr.   21.0 s, najdł.   104 s | eps 0.05 | 26 s | walidacja J=0.680, najdł. 95 s
+[final_k08_s2] Epizod  140/200 | nagroda   -171.3 | czekanie śr.   20.1 s, najdł.    88 s | eps 0.05 | 26 s | walidacja J=0.680, najdł. 96 s
+[final_k08_s5] Epizod  140/200 | nagroda   -187.9 | czekanie śr.   21.4 s, najdł.    94 s | eps 0.05 | 25 s | walidacja J=0.664, najdł. 93 s [zapisano najlepszy model]
+[final_k08_s4] Epizod  140/200 | nagroda   -174.7 | czekanie śr.   20.3 s, najdł.    87 s | eps 0.05 | 25 s | walidacja J=0.663, najdł. 90 s [zapisano najlepszy model]
+[final_k08_s1] Epizod  140/200 | nagroda   -193.0 | czekanie śr.   21.8 s, najdł.    93 s | eps 0.05 | 26 s | walidacja J=0.690, najdł. 99 s
+[final_k00_s2] Epizod  140/200 | nagroda   -174.7 | czekanie śr.   20.8 s, najdł.   116 s | eps 0.05 | 26 s | walidacja J=0.690, najdł. 106 s
+[final_k00_s1] Epizod  150/200 | nagroda   -319.8 | czekanie śr.   24.3 s, najdł.   103 s | eps 0.05 | 28 s | walidacja J=0.665, najdł. 89 s
+[final_k08_s3] Epizod  150/200 | nagroda   -357.5 | czekanie śr.   26.2 s, najdł.   102 s | eps 0.05 | 27 s | walidacja J=0.658, najdł. 90 s [zapisano najlepszy model]
+[final_k08_s2] Epizod  150/200 | nagroda   -313.6 | czekanie śr.   22.9 s, najdł.    95 s | eps 0.05 | 27 s | walidacja J=0.656, najdł. 88 s [zapisano najlepszy model]
+[final_k08_s5] Epizod  150/200 | nagroda   -364.5 | czekanie śr.   27.2 s, najdł.   100 s | eps 0.05 | 28 s | walidacja J=0.665, najdł. 90 s
+[final_k00_s3] Epizod  150/200 | nagroda   -302.3 | czekanie śr.   23.8 s, najdł.   100 s | eps 0.05 | 27 s | walidacja J=0.688, najdł. 105 s
+[final_k08_s4] Epizod  150/200 | nagroda   -405.2 | czekanie śr.   25.3 s, najdł.   153 s | eps 0.05 | 28 s | walidacja J=0.668, najdł. 89 s
+[final_k08_s1] Epizod  150/200 | nagroda   -324.4 | czekanie śr.   24.1 s, najdł.    94 s | eps 0.05 | 28 s | walidacja J=0.665, najdł. 88 s
+[final_k00_s2] Epizod  150/200 | nagroda   -297.4 | czekanie śr.   23.0 s, najdł.   104 s | eps 0.05 | 27 s | walidacja J=0.661, najdł. 90 s [zapisano najlepszy model]
+[final_k00_s1] Epizod  160/200 | nagroda   -238.8 | czekanie śr.   22.1 s, najdł.    92 s | eps 0.05 | 27 s | walidacja J=0.667, najdł. 97 s
+[final_k08_s2] Epizod  160/200 | nagroda   -249.0 | czekanie śr.   22.0 s, najdł.    93 s | eps 0.05 | 27 s | walidacja J=0.680, najdł. 97 s
+[final_k08_s3] Epizod  160/200 | nagroda   -249.1 | czekanie śr.   21.8 s, najdł.    94 s | eps 0.05 | 27 s | walidacja J=0.671, najdł. 91 s
+[final_k00_s3] Epizod  160/200 | nagroda   -239.4 | czekanie śr.   22.4 s, najdł.    92 s | eps 0.05 | 27 s | walidacja J=0.673, najdł. 94 s
+[final_k08_s5] Epizod  160/200 | nagroda  -2019.5 | czekanie śr.   37.2 s, najdł.   499 s | eps 0.05 | 28 s | walidacja J=0.675, najdł. 93 s
+[final_k08_s4] Epizod  160/200 | nagroda   -238.5 | czekanie śr.   21.4 s, najdł.    91 s | eps 0.05 | 27 s | walidacja J=0.661, najdł. 88 s [zapisano najlepszy model]
+[final_k08_s1] Epizod  160/200 | nagroda   -251.5 | czekanie śr.   21.9 s, najdł.    91 s | eps 0.05 | 27 s | walidacja J=0.659, najdł. 90 s [zapisano najlepszy model]
+[final_k00_s2] Epizod  160/200 | nagroda   -227.2 | czekanie śr.   21.4 s, najdł.    99 s | eps 0.05 | 27 s | walidacja J=0.672, najdł. 94 s
+[final_k00_s1] Epizod  170/200 | nagroda   -365.6 | czekanie śr.   24.7 s, najdł.   111 s | eps 0.05 | 28 s | walidacja J=0.664, najdł. 94 s
+[final_k08_s3] Epizod  170/200 | nagroda   -402.6 | czekanie śr.   27.5 s, najdł.   120 s | eps 0.05 | 28 s | walidacja J=0.682, najdł. 99 s
+[final_k08_s2] Epizod  170/200 | nagroda   -412.4 | czekanie śr.   27.8 s, najdł.   109 s | eps 0.05 | 28 s | walidacja J=0.678, najdł. 93 s
+[final_k00_s3] Epizod  170/200 | nagroda   -369.9 | czekanie śr.   26.2 s, najdł.    96 s | eps 0.05 | 28 s | walidacja J=0.676, najdł. 97 s
+[final_k08_s5] Epizod  170/200 | nagroda   -387.9 | czekanie śr.   25.6 s, najdł.   108 s | eps 0.05 | 28 s | walidacja J=0.686, najdł. 93 s
+[final_k08_s4] Epizod  170/200 | nagroda   -442.5 | czekanie śr.   28.5 s, najdł.   113 s | eps 0.05 | 28 s | walidacja J=0.665, najdł. 93 s
+[final_k08_s1] Epizod  170/200 | nagroda   -396.9 | czekanie śr.   26.3 s, najdł.   111 s | eps 0.05 | 30 s | walidacja J=0.685, najdł. 94 s
+[final_k00_s2] Epizod  170/200 | nagroda   -400.8 | czekanie śr.   26.7 s, najdł.   123 s | eps 0.05 | 28 s | walidacja J=0.683, najdł. 102 s
+[final_k00_s1] Epizod  180/200 | nagroda   -228.4 | czekanie śr.   21.5 s, najdł.    87 s | eps 0.05 | 26 s | walidacja J=0.680, najdł. 97 s
+[final_k08_s3] Epizod  180/200 | nagroda   -248.2 | czekanie śr.   22.1 s, najdł.    86 s | eps 0.05 | 26 s | walidacja J=0.651, najdł. 90 s [zapisano najlepszy model]
+[final_k00_s3] Epizod  180/200 | nagroda   -230.1 | czekanie śr.   21.1 s, najdł.    92 s | eps 0.05 | 27 s | walidacja J=0.666, najdł. 88 s [zapisano najlepszy model]
+[final_k08_s2] Epizod  180/200 | nagroda   -282.5 | czekanie śr.   24.0 s, najdł.   106 s | eps 0.05 | 27 s | walidacja J=0.673, najdł. 93 s
+[final_k08_s5] Epizod  180/200 | nagroda   -252.2 | czekanie śr.   22.7 s, najdł.    91 s | eps 0.05 | 27 s | walidacja J=0.670, najdł. 94 s
+[final_k08_s4] Epizod  180/200 | nagroda   -266.6 | czekanie śr.   24.4 s, najdł.    87 s | eps 0.05 | 27 s | walidacja J=0.690, najdł. 91 s
+[final_k08_s1] Epizod  180/200 | nagroda   -239.4 | czekanie śr.   21.4 s, najdł.   115 s | eps 0.05 | 27 s | walidacja J=0.676, najdł. 88 s
+[final_k00_s2] Epizod  180/200 | nagroda   -240.2 | czekanie śr.   22.2 s, najdł.    91 s | eps 0.05 | 28 s | walidacja J=0.662, najdł. 92 s
+[final_k00_s1] Epizod  190/200 | nagroda   -203.3 | czekanie śr.   19.3 s, najdł.    94 s | eps 0.05 | 26 s | walidacja J=0.668, najdł. 98 s
+[final_k08_s3] Epizod  190/200 | nagroda   -218.0 | czekanie śr.   19.8 s, najdł.    89 s | eps 0.05 | 27 s | walidacja J=0.665, najdł. 91 s
+[final_k00_s3] Epizod  190/200 | nagroda   -234.1 | czekanie śr.   21.7 s, najdł.   123 s | eps 0.05 | 27 s | walidacja J=0.690, najdł. 95 s
+[final_k08_s5] Epizod  190/200 | nagroda   -229.8 | czekanie śr.   21.0 s, najdł.    85 s | eps 0.05 | 27 s | walidacja J=0.660, najdł. 91 s [zapisano najlepszy model]
+[final_k08_s2] Epizod  190/200 | nagroda   -224.6 | czekanie śr.   20.3 s, najdł.    83 s | eps 0.05 | 27 s | walidacja J=0.671, najdł. 94 s
+[final_k08_s4] Epizod  190/200 | nagroda   -241.2 | czekanie śr.   22.2 s, najdł.   112 s | eps 0.05 | 27 s | walidacja J=0.688, najdł. 97 s
+[final_k08_s1] Epizod  190/200 | nagroda   -232.4 | czekanie śr.   21.2 s, najdł.    83 s | eps 0.05 | 27 s | walidacja J=0.651, najdł. 88 s [zapisano najlepszy model]
+[final_k00_s2] Epizod  190/200 | nagroda   -230.7 | czekanie śr.   21.8 s, najdł.    92 s | eps 0.05 | 29 s | walidacja J=0.693, najdł. 98 s
+[final_k00_s1] Epizod  200/200 | nagroda   -147.2 | czekanie śr.   17.8 s, najdł.    78 s | eps 0.05 | 26 s | walidacja J=0.659, najdł. 92 s [zapisano najlepszy model]
+[tune] 1/15 (21 min) final_k00_s1: ocena 0.661, najlepsza J 0.659, najdłuższe czekanie 92 s
+[final_k08_s3] Epizod  200/200 | nagroda   -156.4 | czekanie śr.   18.9 s, najdł.    84 s | eps 0.05 | 26 s | walidacja J=0.675, najdł. 96 s
+[tune] 2/15 (21 min) final_k08_s3: ocena 0.658, najlepsza J 0.651, najdłuższe czekanie 90 s
+[final_k00_s3] Epizod  200/200 | nagroda   -154.3 | czekanie śr.   19.4 s, najdł.    86 s | eps 0.05 | 26 s | walidacja J=0.671, najdł. 92 s
+[final_k08_s5] Epizod  200/200 | nagroda   -167.0 | czekanie śr.   20.8 s, najdł.    90 s | eps 0.05 | 26 s | walidacja J=0.658, najdł. 92 s [zapisano najlepszy model]
+[tune] 3/15 (21 min) final_k00_s3: ocena 0.669, najlepsza J 0.666, najdłuższe czekanie 88 s
+[final_k08_s2] Epizod  200/200 | nagroda   -151.7 | czekanie śr.   18.3 s, najdł.   103 s | eps 0.05 | 26 s | walidacja J=0.674, najdł. 95 s
+[tune] 4/15 (21 min) final_k08_s5: ocena 0.661, najlepsza J 0.658, najdłuższe czekanie 92 s
+[tune] 5/15 (21 min) final_k08_s2: ocena 0.666, najlepsza J 0.656, najdłuższe czekanie 88 s
+[final_k08_s4] Epizod  200/200 | nagroda   -155.0 | czekanie śr.   19.0 s, najdł.    87 s | eps 0.05 | 29 s | walidacja J=0.670, najdł. 90 s
+[tune] 6/15 (21 min) final_k08_s4: ocena 0.663, najlepsza J 0.661, najdłuższe czekanie 88 s
+[final_k08_s1] Epizod  200/200 | nagroda   -157.8 | czekanie śr.   19.2 s, najdł.    77 s | eps 0.05 | 27 s | walidacja J=0.675, najdł. 95 s
+[tune] 7/15 (21 min) final_k08_s1: ocena 0.658, najlepsza J 0.651, najdłuższe czekanie 88 s
+[final_k00_s2] Epizod  200/200 | nagroda   -166.4 | czekanie śr.   20.1 s, najdł.    91 s | eps 0.05 | 27 s | walidacja J=0.658, najdł. 91 s [zapisano najlepszy model]
+[tune] 8/15 (21 min) final_k00_s2: ocena 0.660, najlepsza J 0.658, najdłuższe czekanie 91 s
+[final_k00_s4] Epizod   20/200 | nagroda   -440.2 | czekanie śr.   29.2 s, najdł.   130 s | eps 0.12 | 26 s | walidacja J=0.846, najdł. 133 s [zapisano najlepszy model]
+[final_k00_s5] Epizod   20/200 | nagroda   -471.5 | czekanie śr.   29.2 s, najdł.   123 s | eps 0.13 | 26 s | walidacja J=0.815, najdł. 132 s [zapisano najlepszy model]
+[final_k38_s1] Epizod   20/200 | nagroda   -474.5 | czekanie śr.   29.1 s, najdł.   128 s | eps 0.13 | 27 s | walidacja J=0.759, najdł. 117 s [zapisano najlepszy model]
+[final_k38_s2] Epizod   20/200 | nagroda   -558.1 | czekanie śr.   32.4 s, najdł.   143 s | eps 0.12 | 26 s | walidacja J=0.766, najdł. 112 s [zapisano najlepszy model]
+[final_k38_s3] Epizod   20/200 | nagroda   -525.0 | czekanie śr.   30.6 s, najdł.   140 s | eps 0.12 | 26 s | walidacja J=0.724, najdł. 105 s [zapisano najlepszy model]
+[final_k38_s4] Epizod   20/200 | nagroda   -555.0 | czekanie śr.   31.3 s, najdł.   137 s | eps 0.12 | 28 s | walidacja J=0.770, najdł. 117 s [zapisano najlepszy model]
+[final_k38_s5] Epizod   20/200 | nagroda   -457.3 | czekanie śr.   28.5 s, najdł.   139 s | eps 0.13 | 26 s | walidacja J=0.754, najdł. 118 s [zapisano najlepszy model]
+[final_k00_s4] Epizod   30/200 | nagroda   -201.1 | czekanie śr.   23.6 s, najdł.   109 s | eps 0.05 | 25 s | walidacja J=0.727, najdł. 104 s [zapisano najlepszy model]
+[final_k00_s5] Epizod   30/200 | nagroda   -213.5 | czekanie śr.   25.2 s, najdł.   102 s | eps 0.05 | 24 s | walidacja J=0.742, najdł. 112 s [zapisano najlepszy model]
+[final_k38_s1] Epizod   30/200 | nagroda   -276.5 | czekanie śr.   27.2 s, najdł.   129 s | eps 0.05 | 25 s | walidacja J=0.714, najdł. 101 s [zapisano najlepszy model]
+[final_k38_s2] Epizod   30/200 | nagroda   -216.4 | czekanie śr.   23.4 s, najdł.   111 s | eps 0.05 | 25 s | walidacja J=0.695, najdł. 94 s [zapisano najlepszy model]
+[final_k38_s3] Epizod   30/200 | nagroda   -229.2 | czekanie śr.   23.8 s, najdł.   133 s | eps 0.05 | 25 s | walidacja J=0.716, najdł. 103 s [zapisano najlepszy model]
+[final_k38_s4] Epizod   30/200 | nagroda   -220.6 | czekanie śr.   23.5 s, najdł.   104 s | eps 0.05 | 25 s | walidacja J=0.690, najdł. 95 s [zapisano najlepszy model]
+[final_k38_s5] Epizod   30/200 | nagroda   -215.0 | czekanie śr.   25.4 s, najdł.   106 s | eps 0.05 | 27 s | walidacja J=0.695, najdł. 96 s [zapisano najlepszy model]
+[final_k00_s4] Epizod   40/200 | nagroda   -304.3 | czekanie śr.   25.9 s, najdł.    98 s | eps 0.05 | 25 s | walidacja J=0.691, najdł. 97 s [zapisano najlepszy model]
+[final_k00_s5] Epizod   40/200 | nagroda   -275.3 | czekanie śr.   23.5 s, najdł.    86 s | eps 0.05 | 26 s | walidacja J=0.713, najdł. 105 s [zapisano najlepszy model]
+[final_k38_s2] Epizod   40/200 | nagroda   -295.9 | czekanie śr.   23.7 s, najdł.   109 s | eps 0.05 | 25 s | walidacja J=0.705, najdł. 98 s
+[final_k38_s1] Epizod   40/200 | nagroda   -351.2 | czekanie śr.   27.3 s, najdł.   109 s | eps 0.05 | 26 s | walidacja J=0.701, najdł. 100 s [zapisano najlepszy model]
+[final_k38_s3] Epizod   40/200 | nagroda   -274.7 | czekanie śr.   24.6 s, najdł.    91 s | eps 0.05 | 26 s | walidacja J=0.698, najdł. 95 s [zapisano najlepszy model]
+[final_k38_s4] Epizod   40/200 | nagroda   -298.3 | czekanie śr.   25.4 s, najdł.   100 s | eps 0.05 | 26 s | walidacja J=0.694, najdł. 98 s
+[final_k38_s5] Epizod   40/200 | nagroda   -274.7 | czekanie śr.   23.4 s, najdł.    95 s | eps 0.05 | 26 s | walidacja J=0.708, najdł. 102 s
+[final_k00_s4] Epizod   50/200 | nagroda   -280.8 | czekanie śr.   23.1 s, najdł.   144 s | eps 0.05 | 26 s | walidacja J=0.684, najdł. 95 s [zapisano najlepszy model]
+[final_k00_s5] Epizod   50/200 | nagroda   -251.1 | czekanie śr.   22.2 s, najdł.   124 s | eps 0.05 | 25 s | walidacja J=0.686, najdł. 98 s [zapisano najlepszy model]
+[final_k38_s2] Epizod   50/200 | nagroda   -297.3 | czekanie śr.   23.7 s, najdł.   131 s | eps 0.05 | 25 s | walidacja J=0.686, najdł. 96 s [zapisano najlepszy model]
+[final_k38_s1] Epizod   50/200 | nagroda   -254.6 | czekanie śr.   22.0 s, najdł.   110 s | eps 0.05 | 25 s | walidacja J=0.693, najdł. 99 s [zapisano najlepszy model]
+[final_k38_s3] Epizod   50/200 | nagroda   -273.6 | czekanie śr.   24.6 s, najdł.   110 s | eps 0.05 | 26 s | walidacja J=0.681, najdł. 93 s [zapisano najlepszy model]
+[final_k38_s4] Epizod   50/200 | nagroda   -320.8 | czekanie śr.   26.1 s, najdł.   108 s | eps 0.05 | 26 s | walidacja J=0.665, najdł. 93 s [zapisano najlepszy model]
+[final_k38_s5] Epizod   50/200 | nagroda   -245.9 | czekanie śr.   21.9 s, najdł.    96 s | eps 0.05 | 26 s | walidacja J=0.670, najdł. 89 s [zapisano najlepszy model]
+[final_k00_s4] Epizod   60/200 | nagroda   -283.6 | czekanie śr.   22.5 s, najdł.   110 s | eps 0.05 | 26 s | walidacja J=0.686, najdł. 100 s
+[final_k00_s5] Epizod   60/200 | nagroda   -264.5 | czekanie śr.   22.1 s, najdł.   103 s | eps 0.05 | 26 s | walidacja J=0.699, najdł. 107 s
+[final_k38_s2] Epizod   60/200 | nagroda   -296.2 | czekanie śr.   23.4 s, najdł.   107 s | eps 0.05 | 26 s | walidacja J=0.680, najdł. 100 s [zapisano najlepszy model]
+[final_k38_s1] Epizod   60/200 | nagroda   -266.8 | czekanie śr.   23.7 s, najdł.   107 s | eps 0.05 | 26 s | walidacja J=0.690, najdł. 94 s [zapisano najlepszy model]
+[final_k38_s3] Epizod   60/200 | nagroda   -279.2 | czekanie śr.   22.6 s, najdł.   111 s | eps 0.05 | 26 s | walidacja J=0.690, najdł. 98 s
+[final_k38_s4] Epizod   60/200 | nagroda   -278.2 | czekanie śr.   22.4 s, najdł.   110 s | eps 0.05 | 26 s | walidacja J=0.675, najdł. 96 s
+[final_k38_s5] Epizod   60/200 | nagroda   -298.6 | czekanie śr.   24.1 s, najdł.   106 s | eps 0.05 | 26 s | walidacja J=0.674, najdł. 88 s
+[final_k00_s4] Epizod   70/200 | nagroda   -276.9 | czekanie śr.   24.2 s, najdł.   113 s | eps 0.05 | 25 s | walidacja J=0.690, najdł. 104 s
+[final_k00_s5] Epizod   70/200 | nagroda   -268.5 | czekanie śr.   23.5 s, najdł.   103 s | eps 0.05 | 26 s | walidacja J=0.675, najdł. 95 s [zapisano najlepszy model]
+[final_k38_s2] Epizod   70/200 | nagroda   -296.3 | czekanie śr.   24.4 s, najdł.   112 s | eps 0.05 | 26 s | walidacja J=0.670, najdł. 94 s [zapisano najlepszy model]
+[final_k38_s1] Epizod   70/200 | nagroda   -290.3 | czekanie śr.   23.7 s, najdł.   122 s | eps 0.05 | 26 s | walidacja J=0.665, najdł. 94 s [zapisano najlepszy model]
+[final_k38_s3] Epizod   70/200 | nagroda   -279.8 | czekanie śr.   24.4 s, najdł.   112 s | eps 0.05 | 26 s | walidacja J=0.671, najdł. 95 s [zapisano najlepszy model]
+[final_k38_s4] Epizod   70/200 | nagroda   -251.7 | czekanie śr.   22.4 s, najdł.   103 s | eps 0.05 | 26 s | walidacja J=0.669, najdł. 95 s
+[final_k38_s5] Epizod   70/200 | nagroda   -261.4 | czekanie śr.   23.2 s, najdł.    96 s | eps 0.05 | 26 s | walidacja J=0.671, najdł. 88 s
+[final_k00_s4] Epizod   80/200 | nagroda   -169.9 | czekanie śr.   19.5 s, najdł.   100 s | eps 0.05 | 25 s | walidacja J=0.671, najdł. 90 s [zapisano najlepszy model]
+[final_k00_s5] Epizod   80/200 | nagroda   -164.9 | czekanie śr.   19.2 s, najdł.    95 s | eps 0.05 | 25 s | walidacja J=0.673, najdł. 97 s [zapisano najlepszy model]
+[final_k38_s2] Epizod   80/200 | nagroda   -211.1 | czekanie śr.   22.8 s, najdł.   114 s | eps 0.05 | 25 s | walidacja J=0.678, najdł. 94 s
+[final_k38_s1] Epizod   80/200 | nagroda   -197.0 | czekanie śr.   22.7 s, najdł.    93 s | eps 0.05 | 25 s | walidacja J=0.664, najdł. 93 s [zapisano najlepszy model]
+[final_k38_s3] Epizod   80/200 | nagroda   -200.4 | czekanie śr.   21.7 s, najdł.    96 s | eps 0.05 | 25 s | walidacja J=0.663, najdł. 94 s [zapisano najlepszy model]
+[final_k38_s4] Epizod   80/200 | nagroda   -175.1 | czekanie śr.   19.6 s, najdł.    94 s | eps 0.05 | 25 s | walidacja J=0.683, najdł. 95 s
+[final_k38_s5] Epizod   80/200 | nagroda   -198.3 | czekanie śr.   21.7 s, najdł.    95 s | eps 0.05 | 25 s | walidacja J=0.669, najdł. 89 s [zapisano najlepszy model]
+[final_k00_s4] Epizod   90/200 | nagroda   -245.2 | czekanie śr.   22.6 s, najdł.    96 s | eps 0.05 | 25 s | walidacja J=0.680, najdł. 93 s
+[final_k00_s5] Epizod   90/200 | nagroda   -234.2 | czekanie śr.   21.2 s, najdł.    99 s | eps 0.05 | 26 s | walidacja J=0.686, najdł. 90 s
+[final_k38_s2] Epizod   90/200 | nagroda   -227.1 | czekanie śr.   21.7 s, najdł.    99 s | eps 0.05 | 25 s | walidacja J=0.684, najdł. 103 s
+[final_k38_s1] Epizod   90/200 | nagroda   -240.0 | czekanie śr.   22.3 s, najdł.    92 s | eps 0.05 | 26 s | walidacja J=0.652, najdł. 86 s [zapisano najlepszy model]
+[final_k38_s3] Epizod   90/200 | nagroda   -225.2 | czekanie śr.   21.9 s, najdł.    86 s | eps 0.05 | 25 s | walidacja J=0.669, najdł. 95 s
+[final_k38_s4] Epizod   90/200 | nagroda   -301.8 | czekanie śr.   24.6 s, najdł.   120 s | eps 0.05 | 26 s | walidacja J=0.680, najdł. 98 s
+[final_k38_s5] Epizod   90/200 | nagroda   -252.2 | czekanie śr.   22.9 s, najdł.    92 s | eps 0.05 | 25 s | walidacja J=0.663, najdł. 91 s [zapisano najlepszy model]
+[final_k00_s4] Epizod  100/200 | nagroda   -178.6 | czekanie śr.   21.2 s, najdł.    89 s | eps 0.05 | 25 s | walidacja J=0.682, najdł. 96 s
+[final_k00_s5] Epizod  100/200 | nagroda   -167.5 | czekanie śr.   20.8 s, najdł.    84 s | eps 0.05 | 25 s | walidacja J=0.677, najdł. 89 s
+[final_k38_s2] Epizod  100/200 | nagroda   -197.0 | czekanie śr.   22.7 s, najdł.    82 s | eps 0.05 | 25 s | walidacja J=0.664, najdł. 91 s [zapisano najlepszy model]
+[final_k38_s1] Epizod  100/200 | nagroda   -200.5 | czekanie śr.   23.1 s, najdł.    86 s | eps 0.05 | 25 s | walidacja J=0.665, najdł. 91 s
+[final_k38_s3] Epizod  100/200 | nagroda   -188.0 | czekanie śr.   20.9 s, najdł.    99 s | eps 0.05 | 25 s | walidacja J=0.675, najdł. 97 s
+[final_k38_s4] Epizod  100/200 | nagroda   -192.8 | czekanie śr.   21.3 s, najdł.   108 s | eps 0.05 | 26 s | walidacja J=0.676, najdł. 92 s
+[final_k38_s5] Epizod  100/200 | nagroda   -180.8 | czekanie śr.   20.8 s, najdł.   100 s | eps 0.05 | 25 s | walidacja J=0.668, najdł. 96 s
+[final_k00_s4] Epizod  110/200 | nagroda   -221.3 | czekanie śr.   21.6 s, najdł.   100 s | eps 0.05 | 26 s | walidacja J=0.659, najdł. 88 s [zapisano najlepszy model]
+[final_k00_s5] Epizod  110/200 | nagroda   -224.2 | czekanie śr.   20.9 s, najdł.   103 s | eps 0.05 | 26 s | walidacja J=0.672, najdł. 97 s [zapisano najlepszy model]
+[final_k38_s2] Epizod  110/200 | nagroda   -237.3 | czekanie śr.   22.0 s, najdł.   104 s | eps 0.05 | 25 s | walidacja J=0.675, najdł. 91 s
+[final_k38_s1] Epizod  110/200 | nagroda   -243.4 | czekanie śr.   22.7 s, najdł.   109 s | eps 0.05 | 25 s | walidacja J=0.667, najdł. 92 s
+[final_k38_s3] Epizod  110/200 | nagroda   -234.2 | czekanie śr.   22.1 s, najdł.    91 s | eps 0.05 | 25 s | walidacja J=0.658, najdł. 91 s [zapisano najlepszy model]
+[final_k38_s4] Epizod  110/200 | nagroda   -230.9 | czekanie śr.   21.5 s, najdł.    96 s | eps 0.05 | 26 s | walidacja J=0.671, najdł. 94 s
+[final_k38_s5] Epizod  110/200 | nagroda   -306.8 | czekanie śr.   25.2 s, najdł.   114 s | eps 0.05 | 26 s | walidacja J=0.669, najdł. 91 s
+[final_k00_s4] Epizod  120/200 | nagroda   -206.4 | czekanie śr.   21.5 s, najdł.    87 s | eps 0.05 | 25 s | walidacja J=0.652, najdł. 92 s [zapisano najlepszy model]
+[final_k00_s5] Epizod  120/200 | nagroda   -205.6 | czekanie śr.   21.9 s, najdł.   115 s | eps 0.05 | 25 s | walidacja J=0.679, najdł. 95 s
+[final_k38_s2] Epizod  120/200 | nagroda   -211.8 | czekanie śr.   22.3 s, najdł.   109 s | eps 0.05 | 25 s | walidacja J=0.668, najdł. 95 s
+[final_k38_s1] Epizod  120/200 | nagroda   -224.4 | czekanie śr.   23.5 s, najdł.   122 s | eps 0.05 | 25 s | walidacja J=0.679, najdł. 92 s
+[final_k38_s3] Epizod  120/200 | nagroda   -217.0 | czekanie śr.   22.2 s, najdł.   109 s | eps 0.05 | 25 s | walidacja J=0.675, najdł. 99 s
+[final_k38_s4] Epizod  120/200 | nagroda   -197.5 | czekanie śr.   21.0 s, najdł.    87 s | eps 0.05 | 25 s | walidacja J=0.657, najdł. 92 s [zapisano najlepszy model]
+[final_k38_s5] Epizod  120/200 | nagroda   -198.9 | czekanie śr.   21.0 s, najdł.    84 s | eps 0.05 | 25 s | walidacja J=0.662, najdł. 92 s [zapisano najlepszy model]
+[final_k00_s4] Epizod  130/200 | nagroda   -213.9 | czekanie śr.   21.6 s, najdł.    95 s | eps 0.05 | 25 s | walidacja J=0.653, najdł. 90 s
+[final_k00_s5] Epizod  130/200 | nagroda   -200.7 | czekanie śr.   20.4 s, najdł.    88 s | eps 0.05 | 25 s | walidacja J=0.682, najdł. 99 s
+[final_k38_s2] Epizod  130/200 | nagroda   -241.7 | czekanie śr.   22.7 s, najdł.    90 s | eps 0.05 | 25 s | walidacja J=0.664, najdł. 96 s [zapisano najlepszy model]
+[final_k38_s1] Epizod  130/200 | nagroda   -214.4 | czekanie śr.   22.3 s, najdł.    83 s | eps 0.05 | 25 s | walidacja J=0.659, najdł. 87 s
+[final_k38_s3] Epizod  130/200 | nagroda   -235.2 | czekanie śr.   22.8 s, najdł.    96 s | eps 0.05 | 25 s | walidacja J=0.666, najdł. 92 s
+[final_k38_s4] Epizod  130/200 | nagroda   -218.6 | czekanie śr.   21.9 s, najdł.   109 s | eps 0.05 | 26 s | walidacja J=0.666, najdł. 86 s
+[final_k38_s5] Epizod  130/200 | nagroda   -224.8 | czekanie śr.   22.5 s, najdł.    85 s | eps 0.05 | 25 s | walidacja J=0.671, najdł. 94 s
+[final_k00_s4] Epizod  140/200 | nagroda   -178.4 | czekanie śr.   20.3 s, najdł.    91 s | eps 0.05 | 25 s | walidacja J=0.668, najdł. 94 s
+[final_k00_s5] Epizod  140/200 | nagroda   -170.9 | czekanie śr.   20.0 s, najdł.    91 s | eps 0.05 | 25 s | walidacja J=0.666, najdł. 92 s [zapisano najlepszy model]
+[final_k38_s2] Epizod  140/200 | nagroda   -191.3 | czekanie śr.   21.4 s, najdł.    88 s | eps 0.05 | 25 s | walidacja J=0.671, najdł. 93 s
+[final_k38_s1] Epizod  140/200 | nagroda   -171.5 | czekanie śr.   19.9 s, najdł.    79 s | eps 0.05 | 25 s | walidacja J=0.658, najdł. 93 s
+[final_k38_s3] Epizod  140/200 | nagroda   -197.8 | czekanie śr.   21.8 s, najdł.    93 s | eps 0.05 | 25 s | walidacja J=0.662, najdł. 90 s
+[final_k38_s4] Epizod  140/200 | nagroda   -188.9 | czekanie śr.   20.7 s, najdł.    99 s | eps 0.05 | 25 s | walidacja J=0.652, najdł. 91 s [zapisano najlepszy model]
+[final_k38_s5] Epizod  140/200 | nagroda   -182.7 | czekanie śr.   21.4 s, najdł.    77 s | eps 0.05 | 25 s | walidacja J=0.658, najdł. 92 s [zapisano najlepszy model]
+[final_k00_s4] Epizod  150/200 | nagroda   -346.2 | czekanie śr.   25.1 s, najdł.   124 s | eps 0.05 | 27 s | walidacja J=0.689, najdł. 100 s
+[final_k00_s5] Epizod  150/200 | nagroda   -330.7 | czekanie śr.   26.0 s, najdł.   103 s | eps 0.05 | 27 s | walidacja J=0.653, najdł. 93 s [zapisano najlepszy model]
+[final_k38_s2] Epizod  150/200 | nagroda   -327.4 | czekanie śr.   24.8 s, najdł.   106 s | eps 0.05 | 26 s | walidacja J=0.657, najdł. 91 s [zapisano najlepszy model]
+[final_k38_s1] Epizod  150/200 | nagroda   -355.1 | czekanie śr.   27.2 s, najdł.   106 s | eps 0.05 | 26 s | walidacja J=0.667, najdł. 97 s
+[final_k38_s3] Epizod  150/200 | nagroda   -309.6 | czekanie śr.   24.4 s, najdł.   111 s | eps 0.05 | 26 s | walidacja J=0.670, najdł. 96 s
+[final_k38_s4] Epizod  150/200 | nagroda   -311.3 | czekanie śr.   23.4 s, najdł.   141 s | eps 0.05 | 26 s | walidacja J=0.665, najdł. 91 s
+[final_k38_s5] Epizod  150/200 | nagroda   -341.8 | czekanie śr.   25.4 s, najdł.   109 s | eps 0.05 | 26 s | walidacja J=0.654, najdł. 89 s [zapisano najlepszy model]
+[final_k00_s4] Epizod  160/200 | nagroda   -217.5 | czekanie śr.   20.4 s, najdł.    87 s | eps 0.05 | 26 s | walidacja J=0.673, najdł. 97 s
+[final_k00_s5] Epizod  160/200 | nagroda   -240.2 | czekanie śr.   21.8 s, najdł.   102 s | eps 0.05 | 26 s | walidacja J=0.668, najdł. 98 s
+[final_k38_s2] Epizod  160/200 | nagroda   -238.7 | czekanie śr.   21.6 s, najdł.    95 s | eps 0.05 | 26 s | walidacja J=0.662, najdł. 88 s
+[final_k38_s1] Epizod  160/200 | nagroda   -239.5 | czekanie śr.   22.9 s, najdł.    91 s | eps 0.05 | 26 s | walidacja J=0.668, najdł. 90 s
+[final_k38_s3] Epizod  160/200 | nagroda   -231.6 | czekanie śr.   21.4 s, najdł.    94 s | eps 0.05 | 26 s | walidacja J=0.652, najdł. 90 s [zapisano najlepszy model]
+[final_k38_s4] Epizod  160/200 | nagroda   -225.0 | czekanie śr.   21.6 s, najdł.    84 s | eps 0.05 | 26 s | walidacja J=0.655, najdł. 91 s
+[final_k38_s5] Epizod  160/200 | nagroda   -217.4 | czekanie śr.   20.4 s, najdł.    88 s | eps 0.05 | 26 s | walidacja J=0.663, najdł. 94 s
+[final_k00_s4] Epizod  170/200 | nagroda   -392.7 | czekanie śr.   26.5 s, najdł.   122 s | eps 0.05 | 27 s | walidacja J=0.673, najdł. 98 s
+[final_k00_s5] Epizod  170/200 | nagroda   -388.5 | czekanie śr.   26.0 s, najdł.   105 s | eps 0.05 | 27 s | walidacja J=0.679, najdł. 93 s
+[final_k38_s2] Epizod  170/200 | nagroda   -351.6 | czekanie śr.   25.4 s, najdł.   107 s | eps 0.05 | 27 s | walidacja J=0.669, najdł. 93 s
+[final_k38_s1] Epizod  170/200 | nagroda   -367.1 | czekanie śr.   27.6 s, najdł.    98 s | eps 0.05 | 27 s | walidacja J=0.661, najdł. 88 s
+[final_k38_s3] Epizod  170/200 | nagroda   -378.2 | czekanie śr.   26.2 s, najdł.   119 s | eps 0.05 | 27 s | walidacja J=0.659, najdł. 92 s
+[final_k38_s4] Epizod  170/200 | nagroda   -346.8 | czekanie śr.   25.7 s, najdł.   101 s | eps 0.05 | 27 s | walidacja J=0.674, najdł. 94 s
+[final_k38_s5] Epizod  170/200 | nagroda   -402.5 | czekanie śr.   27.0 s, najdł.   114 s | eps 0.05 | 27 s | walidacja J=0.658, najdł. 90 s
+[final_k00_s4] Epizod  180/200 | nagroda   -245.9 | czekanie śr.   21.7 s, najdł.   106 s | eps 0.05 | 26 s | walidacja J=0.649, najdł. 87 s [zapisano najlepszy model]
+[final_k00_s5] Epizod  180/200 | nagroda   -243.7 | czekanie śr.   21.9 s, najdł.    96 s | eps 0.05 | 26 s | walidacja J=0.668, najdł. 95 s
+[final_k38_s2] Epizod  180/200 | nagroda   -236.0 | czekanie śr.   21.7 s, najdł.    88 s | eps 0.05 | 26 s | walidacja J=0.674, najdł. 95 s
+[final_k38_s1] Epizod  180/200 | nagroda   -243.1 | czekanie śr.   22.6 s, najdł.    99 s | eps 0.05 | 26 s | walidacja J=0.679, najdł. 100 s
+[final_k38_s3] Epizod  180/200 | nagroda   -218.0 | czekanie śr.   20.7 s, najdł.    86 s | eps 0.05 | 28 s | walidacja J=0.669, najdł. 94 s
+[final_k38_s5] Epizod  180/200 | nagroda   -224.9 | czekanie śr.   21.4 s, najdł.    91 s | eps 0.05 | 26 s | walidacja J=0.659, najdł. 89 s
+[final_k38_s4] Epizod  180/200 | nagroda   -239.9 | czekanie śr.   22.9 s, najdł.    91 s | eps 0.05 | 27 s | walidacja J=0.666, najdł. 86 s
+[final_k00_s4] Epizod  190/200 | nagroda   -221.8 | czekanie śr.   20.6 s, najdł.    94 s | eps 0.05 | 26 s | walidacja J=0.669, najdł. 98 s
+[final_k00_s5] Epizod  190/200 | nagroda   -220.5 | czekanie śr.   21.2 s, najdł.    97 s | eps 0.05 | 26 s | walidacja J=0.678, najdł. 98 s
+[final_k38_s2] Epizod  190/200 | nagroda   -219.0 | czekanie śr.   20.5 s, najdł.    96 s | eps 0.05 | 26 s | walidacja J=0.663, najdł. 93 s
+[final_k38_s1] Epizod  190/200 | nagroda   -220.0 | czekanie śr.   21.2 s, najdł.    96 s | eps 0.05 | 26 s | walidacja J=0.660, najdł. 87 s
+[final_k38_s3] Epizod  190/200 | nagroda   -230.5 | czekanie śr.   21.0 s, najdł.   103 s | eps 0.05 | 26 s | walidacja J=0.665, najdł. 95 s
+[final_k00_s4] Epizod  200/200 | nagroda   -155.7 | czekanie śr.   18.8 s, najdł.    79 s | eps 0.05 | 25 s | walidacja J=0.666, najdł. 97 s
+[tune] 9/15 (40 min) final_k00_s4: ocena 0.651, najlepsza J 0.649, najdłuższe czekanie 87 s
+[final_k38_s5] Epizod  190/200 | nagroda   -218.1 | czekanie śr.   20.0 s, najdł.    92 s | eps 0.05 | 26 s | walidacja J=0.665, najdł. 91 s
+[final_k38_s4] Epizod  190/200 | nagroda   -233.9 | czekanie śr.   21.6 s, najdł.    99 s | eps 0.05 | 27 s | walidacja J=0.676, najdł. 96 s
+[final_k00_s5] Epizod  200/200 | nagroda   -162.3 | czekanie śr.   19.6 s, najdł.    89 s | eps 0.05 | 25 s | walidacja J=0.673, najdł. 95 s
+[tune] 10/15 (40 min) final_k00_s5: ocena 0.662, najlepsza J 0.653, najdłuższe czekanie 93 s
+[final_k38_s2] Epizod  200/200 | nagroda   -166.8 | czekanie śr.   19.7 s, najdł.    87 s | eps 0.05 | 24 s | walidacja J=0.647, najdł. 89 s [zapisano najlepszy model]
+[tune] 11/15 (41 min) final_k38_s2: ocena 0.656, najlepsza J 0.647, najdłuższe czekanie 89 s
+[final_k38_s1] Epizod  200/200 | nagroda   -176.4 | czekanie śr.   19.6 s, najdł.    83 s | eps 0.05 | 24 s | walidacja J=0.658, najdł. 91 s
+[tune] 12/15 (41 min) final_k38_s1: ocena 0.656, najlepsza J 0.652, najdłuższe czekanie 86 s
+[final_k38_s3] Epizod  200/200 | nagroda   -163.9 | czekanie śr.   19.5 s, najdł.    71 s | eps 0.05 | 24 s | walidacja J=0.661, najdł. 91 s
+[tune] 13/15 (41 min) final_k38_s3: ocena 0.656, najlepsza J 0.652, najdłuższe czekanie 90 s
+[final_k38_s5] Epizod  200/200 | nagroda   -177.2 | czekanie śr.   21.4 s, najdł.    83 s | eps 0.05 | 24 s | walidacja J=0.670, najdł. 86 s
+[final_k38_s4] Epizod  200/200 | nagroda   -174.5 | czekanie śr.   20.9 s, najdł.    76 s | eps 0.05 | 24 s | walidacja J=0.669, najdł. 94 s
+[tune] 14/15 (41 min) final_k38_s5: ocena 0.657, najlepsza J 0.654, najdłuższe czekanie 89 s
+[tune] 15/15 (41 min) final_k38_s4: ocena 0.655, najlepsza J 0.652, najdłuższe czekanie 91 s
+[tune] Finalista k38: średnia ocena 0.656, ziarna [0.655, 0.656, 0.656, 0.656, 0.657]
+[tune] Finalista k00: średnia ocena 0.661, ziarna [0.651, 0.66, 0.661, 0.662, 0.669]
+[tune] Finalista k08: średnia ocena 0.661, ziarna [0.658, 0.658, 0.661, 0.663, 0.666]
+[tune] Wygrywa k38: {'wait_threshold_s': 10.0, 'wait_exponent': 2.0, 'switch_penalty': 0.3, 'lr': 0.001, 'gamma': 0.95, 'hidden_dims': [256, 256], 'reward_scale': 0.0040118346000385325}
+[tune] Koniec po 1.6 h. Model: C:\Users\szymo\Documents\Studia PWr\2_stopien\Semestr 9\SI\models\best_model.pt

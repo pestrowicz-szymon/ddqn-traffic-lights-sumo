@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import copy
 import random
-from collections import deque
+from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
-from typing import Deque, Sequence
 
 import numpy as np
 import torch
@@ -41,34 +41,38 @@ class ReplayBuffer:
     ``discount`` to dyskonto całego kroku: zależy od jego długości, a dla stanu końcowego wynosi 0.
     """
 
-    def __init__(self, capacity: int = config.BUFFER_SIZE) -> None:
-        self.buffer: Deque[tuple[np.ndarray, int, float, np.ndarray, float]] = deque(maxlen=capacity)
+    def __init__(self, state_dim: int, capacity: int = config.BUFFER_SIZE) -> None:
+        self.capacity, self.size, self.position = capacity, 0, 0
+        self.states = np.zeros((capacity, state_dim), dtype=np.float32)
+        self.next_states = np.zeros((capacity, state_dim), dtype=np.float32)
+        self.actions = np.zeros(capacity, dtype=np.int64)
+        self.rewards = np.zeros(capacity, dtype=np.float32)
+        self.discounts = np.zeros(capacity, dtype=np.float32)
 
     def push(self, state: np.ndarray, action: int, reward: float,
              next_state: np.ndarray, discount: float) -> None:
-        """Dodaje przejście do bufora."""
-        self.buffer.append((state, action, reward, next_state, discount))
+        """Dodaje przejście do bufora (najstarsze jest nadpisywane)."""
+        i = self.position
+        self.states[i], self.next_states[i] = state, next_state
+        self.actions[i], self.rewards[i], self.discounts[i] = action, reward, discount
+        self.position = (i + 1) % self.capacity
+        self.size = min(self.size + 1, self.capacity)
 
     def sample(self, batch_size: int, device: torch.device) -> tuple[torch.Tensor, ...]:
         """Losuje partię i zwraca tensory ``(s, a, r, s', dyskonto)``."""
-        batch = random.sample(self.buffer, batch_size)
-        s, a, r, s2, d = zip(*batch)
-        return (
-            torch.as_tensor(np.stack(s), dtype=torch.float32, device=device),
-            torch.as_tensor(a, dtype=torch.int64, device=device),
-            torch.as_tensor(r, dtype=torch.float32, device=device),
-            torch.as_tensor(np.stack(s2), dtype=torch.float32, device=device),
-            torch.as_tensor(d, dtype=torch.float32, device=device),
-        )
+        i = np.random.randint(0, self.size, batch_size)
+        return tuple(torch.from_numpy(x[i]).to(device)
+                     for x in (self.states, self.actions, self.rewards, self.next_states, self.discounts))
 
     def __len__(self) -> int:
-        return len(self.buffer)
+        return self.size
 
 
 class DQNAgent:
     """Agent Double DQN z polityką epsilon-greedy, stratą Hubera i twardą aktualizacją sieci docelowej."""
 
-    def __init__(self, state_dim: int, n_actions: int, params: config.Params | None = None) -> None:
+    def __init__(self, state_dim: int, n_actions: int, params: config.Params | None = None,
+                 buffer_size: int = config.BUFFER_SIZE) -> None:
         self.params = params or config.Params()
         self.state_dim = state_dim
         self.n_actions = n_actions
@@ -82,7 +86,7 @@ class DQNAgent:
         self.target_net.eval()
         self.avg_net = copy.deepcopy(self.q_net)  # średnia wag z ostatnich kroków: steruje stabilniej niż q_net
         self.optimizer = torch.optim.Adam(self.q_net.parameters(), lr=self.params.lr)
-        self.buffer = ReplayBuffer()
+        self.buffer = ReplayBuffer(state_dim, buffer_size)
         self.learn_steps = 0
 
     def act(self, state: np.ndarray, greedy: bool = False) -> int:
@@ -146,3 +150,38 @@ class DQNAgent:
             net.load_state_dict(ckpt["q_net"])
         agent.epsilon = 0.0
         return agent
+
+
+class NetworkAgents:
+    """Zespół agentów Double DQN: jedno skrzyżowanie = jedna sieć i jedna pamięć doświadczeń.
+
+    ``share`` to waga kosztu sąsiadów w nagrodzie: 0 = agenci niezależni, każdy dba tylko o swoje skrzyżowanie.
+    ``cooperative`` oznacza, że agenci widzą też nadjeżdżające auta i sytuację u sąsiadów.
+    """
+
+    def __init__(self, dims: list[tuple[int, int]], scales: list[float], params: config.Params,
+                 cooperative: bool, share: float, buffer_size: int = config.NET_BUFFER_SIZE) -> None:
+        self.params, self.cooperative, self.share = params, cooperative, share
+        self.agents = [DQNAgent(state_dim, n_actions, replace(params, reward_scale=scale), buffer_size)
+                       for (state_dim, n_actions), scale in zip(dims, scales)]
+
+    def save(self, path: Path) -> None:
+        """Zapisuje wszystkie sieci (uśrednione wagi) w jednym pliku."""
+        path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save({
+            "nets": [a.avg_net.state_dict() for a in self.agents],
+            "dims": [(a.state_dim, a.n_actions) for a in self.agents],
+            "scales": [a.params.reward_scale for a in self.agents],
+            "params": self.params.to_dict(), "cooperative": self.cooperative, "share": self.share,
+        }, path)
+
+    @classmethod
+    def load(cls, path: Path) -> NetworkAgents:
+        """Odtwarza gotowy do użycia zespół agentów."""
+        c = torch.load(path, map_location="cpu")
+        team = cls(c["dims"], c["scales"], config.Params.from_dict(c["params"]), c["cooperative"], c["share"], 1)
+        for agent, weights in zip(team.agents, c["nets"]):
+            agent.avg_net.load_state_dict(weights)
+            agent.q_net.load_state_dict(weights)
+            agent.epsilon = 0.0
+        return team

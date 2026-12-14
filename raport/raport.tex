@@ -1,0 +1,560 @@
+% Raport z dotychczasowych prac nad projektem.
+% Tabele (tabele/*.tex) i wykresy (rys/*.pdf) buduje skrypt: python raport/przygotuj.py
+% Kompilacja: tectonic raport.tex (sprawdzone). Preambuła ma też wariant dla pdfLaTeX, np. w Overleaf (niesprawdzony).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[polish]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\captionsetup[table]{position=top,skip=4pt}
+\renewcommand{\arraystretch}{1.08}
+\emergencystretch=1.5em
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\ind}{\mathbf{1}}
+% zwykłe \input przed \bottomrule kończy się błędem, dlatego wiersze tabel wczytuje polecenie pierwotne
+\makeatletter\newcommand{\wiersze}[1]{\@@input tabele/#1.tex }\makeatother
+\newcommand{\plik}[1]{\texttt{#1}}
+
+\title{\vspace{-1.2cm}Adaptacyjne sterowanie sygnalizacją świetlną\\na Placu Grunwaldzkim we Wrocławiu\\[4pt]
+  \large Raport z dotychczasowych prac}
+\author{Szymon Pestrowicz\\[2pt]\small Systemy Inteligentne, Politechnika Wrocławska}
+\date{\small 14 grudnia 2026}
+
+\begin{document}
+\maketitle
+
+\section*{W skrócie}
+Projekt uczy sieć neuronową sterowania światłami w symulatorze ruchu. Rozwijał się w czterech etapach: od jednego
+skrzyżowania z liniową karą za czekanie, przez nową funkcję kary i automatyczny dobór parametrów, potem przez 11 skrzyżowań
+sterowanych naraz, aż po ruch o natężeniu zależnym od klasy ulicy.
+
+\begin{itemize}
+  \item \textbf{Sterowanie reagujące na auta wyraźnie wygrywa ze stałym programem świateł.} W obecnej wersji, przy normalnym
+    ruchu, auto czeka podczas całej podróży średnio 48~s. Przy domyślnym programie SUMO czeka 251~s, a przy programie
+    dostrojonym do tego ruchu 162~s.
+  \item \textbf{Prosta heurystyka bez żadnego szkolenia osiąga 51~s}, czyli prawie tyle samo. Sieci neuronowe są od niej lepsze
+    przy większym ruchu, a gorsze przy lekkim.
+  \item \textbf{Wszystkie opisane tu szkolenia zajęły ok.~7,5~godziny} pracy ośmiordzeniowego procesora. Heurystyka działa od razu.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------------
+\section{Zadanie i metoda}
+
+\textbf{Obszar.} Mapa to wycinek o promieniu 750~m wokół Placu Grunwaldzkiego, wycięty lokalnie z danych OpenStreetMap i zamieniony
+na sieć drogową symulatora Eclipse SUMO~\cite{sumo}. Ma 425 odcinków ulic i 12 sygnalizacji (rys.~\ref{fig:mapa}).
+
+\textbf{Uczenie.} Agent to sieć neuronowa uczona metodą Double DQN~\cite{ddqn}, napisaną od zera w~PyTorch. Co kilka sekund dostaje opis
+skrzyżowania (stan), wybiera fazę zieloną (akcja) i otrzymuje karę za stojące auta (ujemna nagroda). Z~tych doświadczeń uczy się
+wybierać fazy, które w~dłuższym czasie dają najmniejszą karę. Jeden epizod treningu to godzina symulowanego ruchu.
+
+\textbf{Natężenie ruchu} opisuje parametr \texttt{period}: co ile sekund pojawia się nowe auto. Mniejsza wartość to większy ruch:
+2,5 oznacza 1440~aut/h, 1,5 to 2400, 1,2 to 3000, a~1,0 to 3600~aut/h na całej mapie.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.62\textwidth]{rys/mapa.pdf}
+  \caption{Wycinek mapy. W etapach 1--2 sterowane było tylko główne skrzyżowanie, od etapu~3 także 10 pozostałych. Jedna
+    sygnalizacja ma tylko jedną fazę, więc nie ma czym sterować.}
+  \label{fig:mapa}
+\end{figure}
+
+\textbf{Z czym porównywane są sieci neuronowe:}
+\begin{itemize}
+  \item \textbf{sterowanie losowe}: losowa faza przy każdej decyzji,
+  \item \textbf{program SUMO}: domyślny program stałoczasowy wygenerowany razem z mapą (na głównym skrzyżowaniu 5~faz po 15~s zielonego
+    i 3~s żółtego, czyli cykl 90~s),
+  \item \textbf{program dostrojony} (od etapu~4): stałoczasowy, z długościami zielonego wyliczonymi z~natężenia ruchu metodą
+    Webstera~\cite{webster},
+  \item \textbf{heurystyka}: ręcznie napisana reguła bez uczenia (ramka w~rozdziale~\ref{sec:etap3}).
+\end{itemize}
+
+\textbf{Ocena.} Najważniejsze miary to średni i najdłuższy czas czekania. Do wyboru modeli służy ocena~$J$: średni stosunek
+czterech miar (średnie czekanie, 95.~percentyl, najdłuższe czekanie, strata czasu) do wyniku programu SUMO na tym samym ruchu.
+$J=1$ oznacza wynik taki jak program SUMO, a~mniejsza wartość jest lepsza. Od etapu~2 każdy wynik testu to średnia z~10~scenariuszy ruchu
+nieużywanych w~treningu.
+
+% ---------------------------------------------------------------------------------------------------------------------------
+\section{Etap 1: jedno skrzyżowanie, losowy ruch i liniowa kara}
+
+Pierwsza wersja sterowała głównym skrzyżowaniem. Auta startowały w losowych miejscach mapy i~jechały do losowych celów, a~z~każdej ulicy
+na jej brzegu wjeżdżało ich mniej więcej tyle samo. Pozostałe światła działały na programie SUMO.
+
+\textbf{Stan} miał 72 liczby: kolejkę, czas czekania i prędkość na każdym pasie wlotowym, obecną fazę i czas jej trwania.
+\textbf{Kara} (ujemna nagroda) za krok 5~s rosła liniowo z~czasem czekania:
+\begin{equation}
+  r_t=-0{,}01\Big(1{,}0\sum_{l} q_l+0{,}05\sum_{l} W_l+5{,}0\cdot\ind[\text{zmiana fazy}]\Big),
+\end{equation}
+gdzie $q_l$ to liczba aut stojących na pasie~$l$, a~$W_l$ suma ich czasów czekania.
+
+\textbf{Wynik.} Trening 200 epizodów trwał 1~h~14~min. Na jedynym scenariuszu testowym agent skrócił kolejki na swoim skrzyżowaniu, ale
+w~całej sieci wypadł gorzej niż program SUMO (tab.~\ref{tab:etap1}).
+
+\begin{table}[H]
+  \centering\small
+  \caption{Etap 1: jeden scenariusz testowy, \texttt{period}~=~1,0.}
+  \label{tab:etap1}
+  \begin{tabular}{lrrr}
+    \toprule
+    Miara & Program SUMO & Agent RL & Zmiana \\
+    \midrule
+    Średni czas czekania w sieci [s] & 197,8 & 232,8 & o 17,7\% gorzej \\
+    Średnia strata czasu [s] & 246,7 & 289,1 & o 17,2\% gorzej \\
+    Średnia kolejka na głównym skrzyżowaniu & 33,0 & 26,6 & o 19,4\% lepiej \\
+    Najdłuższa kolejka na głównym skrzyżowaniu & 90 & 83 & o 7,8\% lepiej \\
+    Auta, które dojechały do celu & 2489 & 2435 & o 2,2\% gorzej \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Co było nie tak.} Dokładniejsze pomiary przed etapem~2 pokazały pięć przyczyn:
+\begin{enumerate}
+  \item \textbf{Źle dobrany test.} Przy \texttt{period}~=~1,0 stoi cała sieć, a~na głównym skrzyżowaniu jest tylko 7--10\% stojących aut. Przy
+    mniejszym ruchu ten sam agent był wyraźnie lepszy od programu SUMO (tab.~\ref{tab:etap2}).
+  \item \textbf{Liniowa kara.} W~składniku czekania jedno auto stojące 100~s ważyło tyle samo co 10~aut stojących po 10~s, więc agent nie miał
+    powodu, by przepuścić pojedyncze auto z~bocznej ulicy.
+  \item \textbf{Zbyt krótki zasięg widzenia.} Dwa wloty mają 9 i 14~m, więc agent widział na nich 1--2 auta na pas.
+  \item \textbf{Ignorowane decyzje.} Ok.~27\% decyzji zapadało przed końcem minimalnego zielonego, więc nie miało skutku.
+  \item \textbf{Przypadkowy wybór modelu.} Najlepszy model wskazywała nagroda z~losowego ruchu, zależna głównie od jego natężenia.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------------------------------------------------------
+\section{Etap 2: nowa funkcja kary i automatyczny dobór parametrów}
+
+\textbf{Nowa kara.} Jedno auto czekające bardzo długo miało być ważniejsze niż wiele aut czekających krótko. Samą zmianą wag
+w~liniowym wzorze nie da się tego uzyskać, dlatego koszt auta rośnie teraz szybciej niż liniowo:
+\begin{equation}
+  c_i=1+\Big(\frac{\min(w_i,150)}{T}\Big)^{p},\qquad
+  r_t=-\frac{\kappa}{5}\sum_{\tau=t+1}^{t+\Delta t}\ \sum_{i\in\text{strefa}}c_i(\tau)\;-\;w_s\cdot\ind[\text{zmiana fazy}],
+  \label{eq:kara}
+\end{equation}
+gdzie $w_i$ to czas czekania auta~$i$ w~sekundach, $T$ próg czekania, $p$ wykładnik, $w_s$ kara za zmianę fazy, a~$\Delta t$ długość
+kroku. Skala~$\kappa$ jest wyliczana automatycznie tak, żeby koszt programu SUMO wynosił średnio ok.~1 na 5~s. Dla znalezionych wartości
+$T=10$~s i~$p=2$ jedno auto czekające 120~s kosztuje 145, czyli tyle co 116 aut czekających po 5~s (rys.~\ref{fig:kara}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\textwidth]{rys/kara.pdf}
+  \caption{Koszt jednego stojącego auta. Świeżo zatrzymane auto kosztuje zawsze 1, a~liczby przy punktach to koszt po 120~s.}
+  \label{fig:kara}
+\end{figure}
+
+\needspace{4\baselineskip}\textbf{Pozostałe zmiany:}
+\begin{itemize}
+  \item \textbf{Stan} (79 liczb) obejmuje auta do 150~m od skrzyżowania, najdłuższe czekanie na każdym wlocie i~zapełnienie wylotów.
+  \item \textbf{Decyzje} zapadają tylko wtedy, gdy można je wykonać: utrzymanie fazy trwa 5~s, a~zmiana 13~s (3~s żółtego i~10~s
+    minimalnego zielonego). Dyskonto zależy od długości kroku: $\gamma^{\Delta t/5}$.
+  \item \textbf{Wybór modelu} opiera się na ocenie~$J$ z~6~stałych scenariuszy. Steruje sieć o~wagach uśrednionych z~ok.~5 ostatnich epizodów.
+  \item \textbf{Reguła bezpieczeństwa.} W~jednym z~testów agent utknął na jednej fazie na 38~minut. Dlatego wlot, na którym auta stoją bez
+    zielonego ponad 90~s, dostaje pierwszeństwo. Tę samą regułę ma heurystyka.
+  \item \textbf{Szybkość.} Symulacja działa wewnątrz procesu Pythona (\texttt{libsumo}) ok.~4~razy szybciej niż przez TraCI, z~tymi samymi wynikami.
+    Karta graficzna nie pomogłaby, bo ok.~90\% czasu zajmowało SUMO, które liczy tylko na procesorze.
+\end{itemize}
+
+\textbf{Automatyczny dobór parametrów} objął 48~losowych zestawów po 60~epizodów. Osiem najlepszych uczyło się dalej do 150~epizodów, a~trzy
+finałowe zostały wyszkolone od zera po 5~razy (po 200 epizodów). Całość trwała 1,6~godziny przy 8~treningach naraz.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Etap 2: sprawdzone i wybrane wartości parametrów.}
+  \label{tab:strojenie}
+  \begin{tabular}{lll}
+    \toprule
+    Parametr & Sprawdzone wartości & Wybrana \\
+    \midrule
+    Próg czekania $T$ [s] & 10; 20; 40 & 10 \\
+    Wykładnik kary $p$ & 1; 1,5; 2; 3 & 2 \\
+    Kara za zmianę fazy $w_s$ & 0; 0,05; 0,1; 0,3 & 0,3 \\
+    Krok uczenia & 0,0002; 0,0005; 0,001 & 0,001 \\
+    Dyskonto $\gamma$ & 0,9; 0,95; 0,98 & 0,95 \\
+    Warstwy ukryte sieci & 64×64; 128×128; 256×256 & 256×256 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Najwyraźniejszy okazał się wpływ kształtu kary (rys.~\ref{fig:strojenie}): kara liniowa ($p=1$) dała medianę $J$ 0,75, a~$p=2$ i~$p=3$
+odpowiednio 0,71 i~0,70. Różnice między trzema finalistami były już bardzo małe (0,656--0,661).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{rys/strojenie.pdf}
+  \caption{Pierwsza runda szukania: każdy punkt to jeden zestaw parametrów, kreska to mediana. Jeden nieudany trening
+    ($J=9{,}3$) jest poza skalą.}
+  \label{fig:strojenie}
+\end{figure}
+
+\textbf{Wynik.} Przy normalnym ruchu średnie czekanie jest o~70\% krótsze niż przy sterowaniu losowym i~o~44\% krótsze niż przy programie SUMO.
+Przewaga nad heurystyką jest mała: 10\% przy normalnym ruchu i~4\% przy lekkim. Przy przeciążeniu agent dorównuje tylko programowi SUMO, bo korkuje się
+wtedy cała sieć, a~on steruje jednym z~12 świateł.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Etap 2: auta przed głównym skrzyżowaniem. Średnie i najdłuższe czekanie w~sekundach, średnia z~10~scenariuszy.}
+  \label{tab:etap2}
+  \begin{tabular}{l rrr @{\hspace{1.4em}} rrr @{\hspace{1.4em}} rrr}
+    \toprule
+    & \multicolumn{3}{c@{\hspace{1.4em}}}{lekki (2,5)} & \multicolumn{3}{c@{\hspace{1.4em}}}{normalny (1,5)} & \multicolumn{3}{c}{przeciążenie (1,0)} \\
+    \cmidrule(r{1.4em}){2-4}\cmidrule(r{1.4em}){5-7}\cmidrule{8-10}
+    Sterowanie & śr. & najdł. & $J$ & śr. & najdł. & $J$ & śr. & najdł. & $J$ \\
+    \midrule
+    \wiersze{etap2_test}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------------------------------------
+\section{Etap 3: wiele skrzyżowań}
+\label{sec:etap3}
+
+\textbf{Diagnoza.} Podgląd symulacji przy dużym ruchu pokazał, że korkuje się nie główne skrzyżowanie, lecz inne. Pomiary to potwierdziły: korek zaczynał
+się zawsze na północy, w~ciągu ulic prowadzącym do skrzyżowania w~północno-zachodnim rogu mapy. Dojeżdżało tam ok.~500~aut/h,
+a~program SUMO przepuszczał ok.~480. Kolejka rosła i~cofała się przez kolejne skrzyżowania.
+
+\textbf{Błąd mapy.} Na dwóch odcinkach krótszych od auta (jeden miał 20~cm) każdy pas prowadził gdzie indziej. Auta na złych pasach blokowały
+się tam na stałe w~ok.~3\% przebiegów, przy każdym sterowaniu. Mapa została poprawiona, a~wszystkie dalsze wyniki pochodzą z~poprawionej wersji.
+
+\begin{center}
+\fbox{\begin{minipage}{0.95\textwidth}
+\textbf{Heurystyka.} Każde auto przed skrzyżowaniem kosztuje $1+(w/40)^2$, gdzie $w$ to czas czekania w~sekundach (liczony do 150~s). Przy każdej decyzji:
+\begin{enumerate}[itemsep=0pt]
+  \item dla każdej fazy sumuje się koszty aut, które dostałyby zielone, z~pominięciem tych, których ulica wyjazdowa jest zapełniona
+    w~co najmniej 70\%,
+  \item zielone dostaje faza z~największą sumą, ale zmiana następuje tylko przy ponad półtora raza większym koszcie niż w~obecnej fazie.
+\end{enumerate}
+W~testach samego głównego skrzyżowania (etapy~2 i~4) działa prostsza wersja: $1+(w/20)^2$, próg zmiany 1,2 i~bez sprawdzania wyjazdów.
+\end{minipage}}
+\end{center}
+
+\textbf{Ile można zyskać?} Przed długim szkoleniem heurystyka sprawdziła, czy sterowanie całą siecią ma sens. Samo główne skrzyżowanie
+prawie nic nie zmienia, a~11~skrzyżowań skraca czekanie kilkukrotnie (tab.~\ref{tab:heurystyka}).
+
+\begin{table}[H]
+  \centering\small
+  \caption{Etap 3: średnie czekanie auta podczas całej podróży [s], 12~scenariuszy na poziom ruchu.}
+  \label{tab:heurystyka}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Sterowanie & \texttt{period} 2,5 & 1,5 & 1,2 & 1,0 \\
+    \midrule
+    \wiersze{etap3_heurystyka}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Zespół agentów.} Każde z~11~skrzyżowań ma własną sieć Double DQN (dwie warstwy po 128~neuronów) i~własną pamięć doświadczeń. Nagroda ma postać
+\eqref{eq:kara} i~dotyczy tylko własnego skrzyżowania. Powstały dwie wersje:
+\begin{itemize}
+  \item \textbf{niezależni}: agent widzi auta, czekanie i~fazę na swoim skrzyżowaniu oraz zapełnienie wylotów,
+  \item \textbf{widzący sąsiadów}: dodatkowo widzi auta nadjeżdżające z~dalszej odległości oraz fazy, kolejki i~koszty sąsiednich skrzyżowań.
+\end{itemize}
+
+\textbf{Pilotaż.} Szesnaście krótkich treningów (po 60 epizodów, razem ok.~godziny) sprawdziło ustawienia. Karanie agenta za korki u~sąsiadów zawsze
+pogarszało wynik, tym bardziej, im większy był jego udział (tab.~\ref{tab:pilotaz}). Prawdopodobna przyczyna: nagroda zależy wtedy głównie od
+zdarzeń, na które agent prawie nie ma wpływu. Dlatego w~głównej wersji agenci tylko widzą sąsiadów.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Etap 3: wybrane wyniki pilotażu, ocena $J$ na scenariuszach walidacyjnych. Heurystyka ma na nich $J\approx0{,}25$.}
+  \label{tab:pilotaz}
+  \begin{tabular}{lr@{\hspace{2.5em}}lr}
+    \toprule
+    Udział kosztu sąsiadów w~nagrodzie & $J$ & Inne ustawienia (udział 0\%) & $J$ \\
+    \midrule
+    0\%, bez widzenia sąsiadów & 0,255 & krok uczenia 0,001 zamiast 0,0005 & 0,260 \\
+    0\%, agent widzi sąsiadów & \textbf{0,248} & sieć 256×256 & 0,268 \\
+    5\% & 0,290 & dyskonto 0,90 zamiast 0,95 & 0,279 \\
+    10\% & 0,341 & próg czekania 40~s zamiast 10~s & 0,280 \\
+    30\% (cztery warianty) & 0,32--0,38 & próg czekania 20~s & 0,331 \\
+    100\% & 0,437 & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Szkolenie.} Po 4~zespoły każdej wersji trenowały od zera po 200~epizodów. Osiem treningów naraz zajęło 1~h~38~min. Wyniki na nowych
+scenariuszach pokazuje tab.~\ref{tab:etap3}.
+
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4.2pt}
+  \caption{Etap 3: cała sieć, równy ruch z~każdej ulicy. Czekanie w~sekundach podczas całej podróży, „zatrz.” to liczba zatrzymań na auto.}
+  \label{tab:etap3}
+  \begin{tabular}{l rrrr @{\hspace{1.2em}} rrrr @{\hspace{1.2em}} rrrr}
+    \toprule
+    & \multicolumn{4}{c@{\hspace{1.2em}}}{lekki (2,5)} & \multicolumn{4}{c@{\hspace{1.2em}}}{normalny (1,5)} & \multicolumn{4}{c}{przeciążenie (1,0)} \\
+    \cmidrule(r{1.2em}){2-5}\cmidrule(r{1.2em}){6-9}\cmidrule{10-13}
+    Sterowanie & śr. & najdł. & zatrz. & $J$ & śr. & najdł. & zatrz. & $J$ & śr. & najdł. & zatrz. & $J$ \\
+    \midrule
+    \wiersze{etap3_siec}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}\textbf{Wnioski z etapu 3:}
+\begin{itemize}
+  \item Sterowanie całą siecią usuwa większość korków, których jedno skrzyżowanie usunąć nie mogło.
+  \item Agenci i~heurystyka są podobnie dobrzy. Tab.~\ref{tab:etap3} pokazuje po jednym zespole każdej wersji, wybranym na scenariuszach
+    walidacyjnych. Metodę lepiej ocenia średnia z~czterech zespołów, bo przy przeciążeniu mocno się one różnią: niezależni czekają średnio 76~s
+    (od 60 do 100~s), widzący sąsiadów 80~s (od 58 do 119~s), a~heurystyka daje 82~s. Przy lekkim ruchu heurystyka jest lepsza o~ok.~2~s.
+  \item Widzenie sąsiadów nie dało poprawy. Liczba zatrzymań jest taka sama jak u~niezależnych, więc „zielona fala” nie powstała.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------------
+\section{Etap 4: wagi ulic i parametry generowania aut}
+
+\textbf{Problem.} Do tej pory strefa zamieszkania dawała tyle samo aut co dwupasmowa ulica główna, a~co dziesiąte auto startowało w~środku mapy.
+
+\textbf{Zmiana.} Auta wjeżdżają teraz tylko z~brzegu mapy. Szansa, że auto wjedzie daną ulicą lub nią wyjedzie, zależy od jej klasy i~liczby pasów:
+\begin{equation}
+  P(u)=\frac{w_u\,n_u}{\sum_{v} w_v\,n_v},
+\end{equation}
+gdzie $w_u$ to waga klasy ulicy~$u$, $n_u$ liczba jej pasów, a~suma obejmuje wszystkie ulice na brzegu mapy.
+Wagi klas są parametrami w~\plik{config.py}, obok natężenia (\texttt{period}) i~ziarna losowości. Są założeniem, a~nie pomiarem, bo nie udało się
+znaleźć publicznych danych o~liczbie aut na godzinę na tych ulicach.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Etap 4: liczba aut wjeżdżających w~ciągu godziny jedną ulicą na brzegu mapy przy \texttt{period}~=~1,0 (średnia z~8 scenariuszy).}
+  \label{tab:wjazdy}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Klasa ulicy & Waga klasy & Liczba ulic & Wcześniej [aut/h] & Teraz [aut/h] \\
+    \midrule
+    \wiersze{etap4_wjazdy}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}\textbf{Skutki dla treningu i testów:}
+\begin{itemize}
+  \item Najtrudniejszy poziom to teraz \texttt{period}~=~1,2. Przy 1,0 jednopasmowa ulica z~zachodu dostaje ponad 1000~aut/h, a~przepuszcza ok.~650, więc
+    korkuje się przy każdym sterowaniu.
+  \item Domyślny program SUMO nie wie, które ulice są główne, i~stał się zbyt łatwym rywalem. Stąd \textbf{program dostrojony} metodą
+    Webstera do ruchu o~tym samym natężeniu, ale z~innym ziarnem niż w~testach.
+  \item Najlepszy zespół wskazuje ocena liczona względem heurystyki, bo przy porównaniu z~programem SUMO wszystkie dobre zespoły wypadały prawie tak samo.
+  \item Wszystkie sieci zostały wyszkolone od zera. Nagroda i~parametry uczenia się nie zmieniły.
+\end{itemize}
+
+\textbf{Jedno skrzyżowanie.} Trening trwał 46~min. Główne ulice spotykają się właśnie tutaj, więc dobre sterowanie daje teraz więcej niż w~etapie~2: przy
+normalnym ruchu agent skraca średnie czekanie o~58\% wobec programu SUMO i~o~32\% wobec heurystyki (tab.~\ref{tab:etap4a}).
+
+\begin{table}[H]
+  \centering\small
+  \caption{Etap 4: auta przed głównym skrzyżowaniem, ruch z~wagami ulic. Czekanie w~sekundach, średnia z~10~scenariuszy.}
+  \label{tab:etap4a}
+  \begin{tabular}{l rrr @{\hspace{1.4em}} rrr @{\hspace{1.4em}} rrr}
+    \toprule
+    & \multicolumn{3}{c@{\hspace{1.4em}}}{lekki (2,5)} & \multicolumn{3}{c@{\hspace{1.4em}}}{normalny (1,5)} & \multicolumn{3}{c}{przeciążenie (1,2)} \\
+    \cmidrule(r{1.4em}){2-4}\cmidrule(r{1.4em}){5-7}\cmidrule{8-10}
+    Sterowanie & śr. & najdł. & $J$ & śr. & najdł. & $J$ & śr. & najdł. & $J$ \\
+    \midrule
+    \wiersze{etap4_test}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Cała sieć.} Osiem zespołów trenowało równolegle przez 1~h~56~min. Wyniki pokazują tab.~\ref{tab:etap4b} i~rys.~\ref{fig:porownanie}.
+
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4.2pt}
+  \caption{Etap 4: cała sieć, ruch z~wagami ulic. Czekanie w~sekundach podczas całej podróży, średnia z~10~scenariuszy.}
+  \label{tab:etap4b}
+  \begin{tabular}{l rrrr @{\hspace{1.2em}} rrrr @{\hspace{1.2em}} rrrr}
+    \toprule
+    & \multicolumn{4}{c@{\hspace{1.2em}}}{lekki (2,5)} & \multicolumn{4}{c@{\hspace{1.2em}}}{normalny (1,5)} & \multicolumn{4}{c}{przeciążenie (1,2)} \\
+    \cmidrule(r{1.2em}){2-5}\cmidrule(r{1.2em}){6-9}\cmidrule{10-13}
+    Sterowanie & śr. & najdł. & zatrz. & $J$ & śr. & najdł. & zatrz. & $J$ & śr. & najdł. & zatrz. & $J$ \\
+    \midrule
+    \wiersze{etap4_siec}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{rys/porownanie.pdf}
+  \caption{Etap 4, cała sieć, normalny ruch (\texttt{period}~=~1,5): dane z~tab.~\ref{tab:etap4b}.}
+  \label{fig:porownanie}
+\end{figure}
+
+\textbf{Czy to zasługa metody, czy jednego udanego treningu?} Tab.~\ref{tab:etap4b} pokazuje najlepsze zespoły, dlatego ten sam test przeszły wszystkie
+(tab.~\ref{tab:zespoly}). Doszły do nich dwa zespoły z~karą za 10\% kosztu sąsiadów i~dwa zespoły z~etapu~3 (po jednym z~każdej wersji), których nie uczono na nowym ruchu.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Etap 4: średnie wyniki wszystkich zespołów, czekanie w~sekundach. Zespoły z~etapu~3 działają bez douczania.}
+  \label{tab:zespoly}
+  \begin{tabular}{l rr @{\hspace{1.4em}} rr @{\hspace{1.4em}} rr}
+    \toprule
+    & \multicolumn{2}{c@{\hspace{1.4em}}}{lekki (2,5)} & \multicolumn{2}{c@{\hspace{1.4em}}}{normalny (1,5)} & \multicolumn{2}{c}{przeciążenie (1,2)} \\
+    \cmidrule(r{1.4em}){2-3}\cmidrule(r{1.4em}){4-5}\cmidrule{6-7}
+    Sterowanie & śr. & najdł. & śr. & najdł. & śr. & najdł. \\
+    \midrule
+    \wiersze{etap4_zespoly}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}\textbf{Wnioski z etapu 4:}
+\begin{itemize}
+  \item Niezależni agenci są średnio lepsi od heurystyki przy większym ruchu: o~7\% (normalny) i~5\% (przeciążenie) w~średnim czekaniu oraz
+    o~17\% i~23\% w~najdłuższym.
+  \item Przy lekkim ruchu lepsza jest heurystyka: 26~s wobec 33~s.
+  \item Widzenie sąsiadów znów nie pomogło, a~wspólna kara znów pogorszyła wynik.
+  \item Zespół niezależny z~etapu~3 radzi sobie na nowym ruchu bez douczania mniej więcej tak dobrze jak nowe. Zespół widzący sąsiadów
+    już nie: przy przeciążeniu auta czekają 192~s, dłużej niż przy heurystyce (157~s). To po jednym zespole, więc nie można z~tego wnioskować
+    o~odporności całej metody na zmianę ruchu.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------------
+\section{Zestawienie zmian między etapami}
+
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Parametry i założenia w~kolejnych etapach. Etap~4 obejmuje jednego agenta i~zespoły: ich parametry są takie jak odpowiednio w~etapach 2 i~3.}
+  \label{tab:zmiany}
+  \begin{tabularx}{\textwidth}{@{}l YYYY@{}}
+    \toprule
+    & \textbf{Etap 1} & \textbf{Etap 2} & \textbf{Etap 3} & \textbf{Etap 4} \\
+    \midrule
+    Sterowane światła & 1 & 1 & 11 & 1 oraz 11 \\
+    Skąd jadą auta & równo z~każdej ulicy & równo z~każdej ulicy & równo z~każdej ulicy & według klasy ulicy i~liczby pasów \\
+    \texttt{period} w~treningu & 1,0--1,5 & 1,4--2,5 & 1,0--2,5 & 1,4--2,5 (jeden), 1,2--2,5 (zespół) \\
+    Test & 1 scenariusz & 3 poziomy × 10 & 3 poziomy × 10 & 3 poziomy × 10 \\
+    \midrule
+    Kara za czekanie & liniowa & $1+(w/T)^p$ & $1+(w/T)^p$ & $1+(w/T)^p$ \\
+    $T$ / $p$ & --- & 10~s / 2 & 10~s / 2 & 10~s / 2 \\
+    Kara za zmianę $w_s$ & 5,0 (inna skala) & 0,3 & 0,1 & 0,3 oraz 0,1 \\
+    Reguła 90~s & nie & tak & tak & tak \\
+    \midrule
+    Wejścia sieci & 72 & 79 & 35--135, z~sąsiadami 74--201 & jak w~etapach 2 i~3 \\
+    Wyjścia (fazy) & 5 & 5 & 2--6 & jak w~etapach 2 i~3 \\
+    Warstwy ukryte & 128×128 & 256×256 & 128×128 na agenta & jak w~etapach 2 i~3 \\
+    Krok uczenia & 0,0005 & 0,001 & 0,0005 & jak w~etapach 2 i~3 \\
+    Dyskonto $\gamma$ & 0,95 & 0,95 & 0,95 & 0,95 \\
+    Pamięć doświadczeń & 50 tys. & 50 tys. & 20 tys. na agenta & jak w~etapach 2 i~3 \\
+    Zanik $\varepsilon$ na decyzję & 0,99996 & 0,9997 & 0,9997 & 0,9997 \\
+    Wybór modelu & nagroda z~5~epizodów & $J$ wobec programu SUMO & $J$ wobec programu SUMO & $J$ wobec SUMO (jeden) lub heurystyki (zespół) \\
+    \midrule
+    Symulator & TraCI & \texttt{libsumo} & \texttt{libsumo} & \texttt{libsumo} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Bez zmian pozostały: Double DQN, porcja 64~próbek na krok uczenia, sieć docelowa kopiowana co 500~kroków, $\varepsilon$ malejące od 1 do 0,05 i~200~epizodów
+pełnego treningu.
+
+% ---------------------------------------------------------------------------------------------------------------------------
+\section{Koszt szkolenia na tle heurystyki}
+
+Czasy w~tab.~\ref{tab:czasy} to czas zegarowy na procesorze Ryzen~7 5700X3D (8~rdzeni). Od etapu~2 działało zwykle 8~treningów naraz. Razem symulator
+odtworzył ok.~11,5~tys. godzin ruchu.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Czas szkolenia poszczególnych wersji.}
+  \label{tab:czasy}
+  \begin{tabular}{llrr}
+    \toprule
+    Etap & Co było szkolone & Epizody & Czas \\
+    \midrule
+    1 & jeden agent & 200 & 1~h~14~min \\
+    2 & dobór parametrów: 48 zestawów, potem 8 i~3×5 & 6600 & 1~h~36~min \\
+    & \quad w~tym jeden pełny trening & 200 & 20~min \\
+    3 & pilotaż: 16 krótkich treningów zespołów & 960 & ok.~1~h \\
+    & 8 zespołów po 11 agentów & 1600 & 1~h~38~min \\
+    4 & jeden agent (równolegle z~zespołami) & 200 & 46~min \\
+    & 8 zespołów po 11 agentów & 1600 & 1~h~56~min \\
+    & 2 zespoły ze wspólną karą (równolegle) & 400 & 1~h~55~min \\
+    \midrule
+    --- & \textbf{heurystyka} & 0 & \textbf{bez szkolenia} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Co daje szkolenie: średnie czekanie agentów RL i~heurystyki [s]. Dla głównego skrzyżowania liczone są tylko auta przed nim, a~dla
+    całej sieci cała podróż i~średnia z~4~zespołów niezależnych.}
+  \label{tab:zysk}
+  \begin{tabular}{l rrr @{\hspace{1.6em}} rrr}
+    \toprule
+    & \multicolumn{3}{c@{\hspace{1.6em}}}{lekki ruch (2,5)} & \multicolumn{3}{c}{normalny ruch (1,5)} \\
+    \cmidrule(r{1.6em}){2-4}\cmidrule{5-7}
+    Wersja & RL & heurystyka & różnica & RL & heurystyka & różnica \\
+    \midrule
+    \wiersze{zysk}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.74\textwidth]{rys/uczenie.pdf}
+  \caption{Etap 4: ocena zespołów w~trakcie treningu na scenariuszach walidacyjnych (mniej = lepiej). Przeciętny zespół dogania heurystykę dopiero
+    pod koniec. Do testów trafia najlepszy moment każdego treningu, a~nie ostatni.}
+  \label{fig:uczenie}
+\end{figure}
+
+\textbf{Heurystyka też miała dwa parametry do ustawienia} (40~s i~1,5). Wybór spośród sześciu wariantów zajął ok.~5~minut symulacji, a~warianty różniły się
+przy normalnym ruchu tylko o~2--3~s, więc działałaby dobrze także bez tego. Nie potrzebuje też nowego szkolenia po zmianie ruchu ani mapy.
+
+\textbf{Za szkoleniem przemawia} duży zysk na głównym skrzyżowaniu przy ruchu z~wagami ulic oraz krótsze najdłuższe czekanie w~całej sieci przy większym
+ruchu. Przy lekkim ruchu koszt szkolenia się nie zwraca.
+
+% ---------------------------------------------------------------------------------------------------------------------------
+\section{Podsumowanie i dalsze prace}
+
+\textbf{Co wiadomo po czterech etapach:}
+\begin{enumerate}
+  \item Największy skok dało sterowanie wszystkimi skrzyżowaniami. W~etapie~3 przy normalnym ruchu średnie czekanie spadło z~86~s (jeden agent) do 28~s.
+  \item Nowa kara i~szerszy zasięg widzenia skróciły najdłuższe czekanie na głównym skrzyżowaniu o~39\% wobec agenta z~etapu~1.
+  \item Agenci niezależni skracają średnie czekanie w~etapie~4 od ok.~2,6 do 5,2~razy wobec programu SUMO i~od ok.~1,6 do 3,4~razy
+    wobec programu dostrojonego, zależnie od natężenia ruchu.
+  \item Przewaga sieci neuronowych nad heurystyką istnieje, ale w~skali całej sieci jest mała i~nie występuje przy lekkim ruchu.
+  \item Widzenie sąsiadów nie pomogło, a~kara za ich korki szkodziła.
+\end{enumerate}
+
+\needspace{4\baselineskip}\textbf{Ograniczenia:}
+\begin{itemize}
+  \item Wagi ulic są założeniem, a~auta jadą z~góry ustaloną trasą i~nie omijają korków.
+  \item Nie ma pieszych, tramwajów, autobusów ani pojazdów uprzywilejowanych.
+  \item Programy stałoczasowe nie są prawdziwymi programami z~Wrocławia, więc zysków wobec nich nie można przenieść wprost na rzeczywistość.
+  \item Parametry uczenia dobrano na starym, równym ruchu i~nie były strojone ponownie.
+  \item Symulacja nie jest w~pełni powtarzalna. Test z~etapu~2 (150 symulacji) uruchomiony drugi raz bez żadnych zmian dał w~8~symulacjach nieco inne
+    wyniki, np. inny średni czas czekania. Jedna z~nich działała na programie SUMO, więc różnice nie wynikają z~decyzji agenta. Wnioski się nie zmieniły.
+\end{itemize}
+
+\textbf{Planowane rozszerzenia:} pojazdy uprzywilejowane, komunikacja publiczna i~piesi.
+
+\begin{thebibliography}{9}\small
+  \bibitem{sumo} P.\,A.~Lopez i~in., \emph{Microscopic Traffic Simulation using SUMO}, IEEE ITSC, 2018.
+  \bibitem{ddqn} H.~van Hasselt, A.~Guez, D.~Silver, \emph{Deep Reinforcement Learning with Double Q-learning}, AAAI, 2016.
+  \bibitem{webster} F.\,V.~Webster, \emph{Traffic Signal Settings}, Road Research Technical Paper No.~39, 1958.
+\end{thebibliography}
+
+\vfill
+{\footnotesize\color{gray} Zastosowanie AI: przy implementacji, obliczeniach i~przygotowaniu raportu wykorzystano narzędzie AI (Claude).}
+
+\end{document}

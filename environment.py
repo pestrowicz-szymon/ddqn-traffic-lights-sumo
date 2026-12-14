@@ -156,7 +156,8 @@ class TrafficLightEnv(gym.Env):
         if self.route_file is not None:
             cmd += ["-r", str(self.route_file)]
         if self.tripinfo_path is not None:
-            cmd += ["--tripinfo-output", str(self.tripinfo_path), "--tripinfo-output.write-unfinished", "true"]
+            cmd += ["--tripinfo-output", str(self.tripinfo_path), "--tripinfo-output.write-unfinished", "true",
+                    "--tripinfo-output.write-undeparted", "true"]
         if self.use_gui:
             cmd += ["--start", "true", "--quit-on-end", "true", *self.gui_args]
         return cmd

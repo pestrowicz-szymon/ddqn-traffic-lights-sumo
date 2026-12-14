@@ -20,6 +20,7 @@ import config  # noqa: E402
 from agent import DQNAgent  # noqa: E402
 from environment import TrafficLightEnv  # noqa: E402
 from evaluate import SCORE_METRICS, baseline_policy, run_episode, score  # noqa: E402
+from progress import Progress  # noqa: E402
 from traffic_generator import scenario, train_scenario  # noqa: E402
 
 
@@ -72,6 +73,8 @@ def train(run: TrainingRun, until_episode: int, model_path: Path, log_path: Path
     """Prowadzi trening do epizodu ``until_episode``; najlepszy model zapisuje w ``model_path``."""
     agent = run.agent
     env = TrafficLightEnv(run.params)
+    first = run.episode
+    progress = Progress(until_episode - first, name) if verbose else None
     try:
         while run.episode < until_episode:
             t0 = time.time()
@@ -111,6 +114,8 @@ def train(run: TrainingRun, until_episode: int, model_path: Path, log_path: Path
             row["time_s"] = time.time() - t0
             run.log.append(row)
             pd.DataFrame(run.log).to_csv(log_path, index=False)
+            if progress is not None:
+                progress.update(run.episode - first)
             if verbose or marker:
                 print(f"[{name}] Epizod {run.episode:>4}/{until_episode} | nagroda {total:8.1f} | "
                       f"czekanie śr. {m['mean_wait']:6.1f} s, najdł. {m['max_wait']:5.0f} s | "

@@ -102,7 +102,7 @@ def network_loss(tripinfo: Path) -> float:
     """Średnia strata czasu na auto w całej sieci (z opóźnieniem wjazdu i autami, które nie dojechały)."""
     losses = []
     for _, el in ET.iterparse(tripinfo, events=("end",)):
-        if el.tag == "tripinfo":
+        if el.tag == "tripinfo" and float(el.get("depart", 0.0)) >= 0:
             losses.append(float(el.get("timeLoss", 0.0)) + max(0.0, float(el.get("departDelay", 0.0))))
             el.clear()
     return float(np.mean(losses)) if losses else 0.0

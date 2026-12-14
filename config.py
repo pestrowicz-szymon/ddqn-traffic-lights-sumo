@@ -34,6 +34,11 @@ TRAINING_LOG_PATH: Path = RESULTS_DIR / "training_log.csv"
 TRAINING_CURVE_PATH: Path = RESULTS_DIR / "training_curve.png"
 EVAL_PLOT_PATH: Path = RESULTS_DIR / "evaluation_comparison.png"
 EVAL_TABLE_PATH: Path = RESULTS_DIR / "evaluation.csv"
+NET_MODEL_PATHS: dict[str, Path] = {"independent": MODELS_DIR / "siec_niezalezni.pt",
+                                    "cooperative": MODELS_DIR / "siec_wspolpraca.pt"}
+NET_TUNING_DIR: Path = RESULTS_DIR / "strojenie_sieci"
+NET_EVAL_TABLE_PATH: Path = RESULTS_DIR / "siec_porownanie.csv"
+NET_EVAL_PLOT_PATH: Path = RESULTS_DIR / "siec_porownanie.png"
 
 # ---------------------------------------------------------------------------
 # Geometria obszaru (Plac Grunwaldzki, Wrocław)
@@ -43,6 +48,9 @@ CENTER_LON: float = 17.0602
 RADIUS_M: float = 750.0
 
 _M_PER_DEG_LAT: float = 111_320.0
+
+# Odcinki krótsze od auta, na których pasy prowadzą w różne strony (naprawia je prepare_map.fix_lane_traps).
+LANE_TRAP_EDGES: tuple[str, ...] = ("2254879200#2", "30202686300#0")
 
 
 def compute_bbox(lat: float = CENTER_LAT, lon: float = CENTER_LON,
@@ -73,16 +81,35 @@ STOP_SPEED_MPS: float = 0.1        # poniżej tej prędkości auto uznajemy za s
 QUEUE_NORM: float = 40.0           # normalizacja liczby aut na jednym wlocie (w całej strefie)
 WAIT_CAP_S: float = 150.0          # limit czasu czekania jednego auta w koszcie (zator nie zalewa pamięci ogromnymi karami)
 
+# Sterowanie wszystkimi skrzyżowaniami (network_env.py)
+NEIGHBOUR_RANGE_M: float = 600.0   # z tej odległości skrzyżowania widzą nadjeżdżające auta i sąsiadów
+MAX_PHASES: int = 6                # największa liczba faz na jednym skrzyżowaniu w wycinku
+EXIT_FULL: float = 0.7             # heurystyka nie wpuszcza aut na odcinek zapełniony powyżej tego poziomu
+NET_TRAIN_PERIOD_RANGE: tuple[float, float] = (1.2, 2.5)
+NET_BUFFER_SIZE: int = 20_000      # na jednego agenta
+NET_COST_FLOOR: float = 20.0       # dolna granica skali nagrody: chroni agentów na prawie pustych skrzyżowaniach
+NET_VALIDATION_SCENARIOS: tuple[tuple[int, float], ...] = ((7201, 1.2), (7202, 1.2), (7203, 1.35),
+                                                           (7204, 1.5), (7205, 1.5), (7206, 2.2))
+NET_TEST_SEEDS: tuple[int, ...] = tuple(range(9301, 9311))  # nieużywane w treningu ani przy doborze ustawień
+NET_TEST_PERIODS: tuple[float, ...] = (1.5, 2.5, 1.2)
+
+# Ile aut wjeżdża i wyjeżdża ulicą na brzegu mapy, w przeliczeniu na jeden pas (ulica główna = 1). To założenie, a nie
+# pomiar: miasto nie publikuje liczby aut na godzinę dla tych ulic. Zmiana wag tworzy nowe pliki ruchu.
+STREET_WEIGHTS: dict[str, float] = {"secondary": 1.0, "tertiary": 0.4}
+SIDE_STREET_WEIGHT: float = 0.05   # ulice osiedlowe, dojazdowe, strefa zamieszkania i wyjazdy z parkingów
+TUNED_PROGRAM_SEED: int = 7401     # ruch, do którego dostrajany jest program stałoczasowy w evaluate_network.py
+
 # Scenariusze ruchu. "period" = co ile sekund pojawia się nowe auto (mniejsza wartość = większy ruch).
-# Przy period=1.0 korkuje się cała sieć, więc główne skrzyżowanie prawie nie wpływa na wynik.
+# Przy period=1.0 jednopasmowa ulica z zachodu dostaje ponad 1000 aut/h, a przepuszcza ok. 650, więc korek powstaje przy
+# każdym sterowaniu. Dlatego najtrudniejszy poziom w treningu i testach to 1.2.
 TRAIN_PERIOD_RANGE: tuple[float, float] = (1.4, 2.5)
 TRAIN_BASE_SEED: int = 1000
 # Walidacja pomija period < 1.5: na granicy zakorkowania ten sam agent na tym samym ruchu dostaje wyniki różniące
 # się nawet 7 razy, więc taki sprawdzian mierzyłby szczęście, a nie jakość sterowania.
 VALIDATION_SCENARIOS: tuple[tuple[int, float], ...] = ((7002, 1.5), (7003, 1.5), (7006, 1.5),
                                                        (7005, 1.75), (7007, 1.75), (7004, 2.0))
-TEST_SEEDS: tuple[int, ...] = tuple(range(9101, 9111))        # nieużywane w treningu, szukaniu wag ani doborze MAX_RED_S
-TEST_PERIODS: tuple[float, ...] = (1.5, 2.5, 1.0)             # główny, lekki, przeciążenie
+TEST_SEEDS: tuple[int, ...] = tuple(range(9401, 9411))        # nieużywane w treningu, szukaniu wag ani doborze MAX_RED_S
+TEST_PERIODS: tuple[float, ...] = (1.5, 2.5, 1.2)             # główny, lekki, przeciążenie
 TEST_SEED: int = 9999              # scenariusz pokazowy w GUI
 TEST_PERIOD: float = 1.5
 

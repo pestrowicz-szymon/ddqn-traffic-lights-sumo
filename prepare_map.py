@@ -115,6 +115,32 @@ def run_netconvert(osm_path: Path, net_path: Path) -> None:
     subprocess.run(cmd, check=True)
 
 
+def fix_lane_traps(net_path: Path = config.NET_PATH, edges: tuple[str, ...] = config.LANE_TRAP_EDGES) -> None:
+    """Usuwa pułapki: odcinki krótsze od auta, na których każdy pas prowadzi gdzie indziej.
+
+    Nie ma na nich miejsca na zmianę pasa, więc dwa auta na "złych" pasach blokowały się nawzajem na stałe i
+    korkowały okolicę (w ok. 3% przebiegów, przy każdym sterowaniu). Po poprawce każdy pas prowadzi wszędzie.
+    """
+    import sumolib
+
+    net = sumolib.net.readNet(str(net_path))
+    rows = []
+    for edge_id in edges:
+        edge = net.getEdge(edge_id)
+        for out in edge.getOutgoing():
+            last = out.getLaneNumber() - 1
+            rows += [f'    <connection from="{edge_id}" to="{out.getID()}" fromLane="{i}" toLane="{min(i, last)}"/>'
+                     for i in range(edge.getLaneNumber())]
+    patch = net_path.with_name("poprawki.con.xml")
+    patch.write_text("<connections>\n" + "\n".join(rows) + "\n</connections>\n", encoding="utf-8")
+    target = net_path.with_name("poprawiona.net.xml")
+    subprocess.run([config.sumo_tool("netconvert"), "--sumo-net-file", str(net_path), "--connection-files", str(patch),
+                    "--output-file", str(target), "--no-warnings"], check=True)
+    target.replace(net_path)
+    patch.unlink()
+    print(f"[prepare_map] Poprawiono pasy na {len(edges)} odcinkach.")
+
+
 def list_tls(net_path: Path = config.NET_PATH) -> list[dict[str, object]]:
     """Zwraca listę sygnalizacji z siecią: id, pozycja (x, y), liczba kontrolowanych połączeń i odległość od centrum."""
     import sumolib
@@ -162,6 +188,7 @@ def main() -> None:
     print(f"[prepare_map] Obszar (min_lon, min_lat, max_lon, max_lat): {config.BBOX}")
     extract_region(source, config.OSM_EXTRACT_PATH, config.BBOX)
     run_netconvert(config.OSM_EXTRACT_PATH, config.NET_PATH)
+    fix_lane_traps()
     tls_id = find_main_tls(config.NET_PATH)
     config.MAIN_TLS_PATH.write_text(json.dumps({"tls_id": tls_id}, ensure_ascii=False), encoding="utf-8")
     print(f"[prepare_map] Gotowe w {time.time() - t0:.1f} s. Zapisano {config.NET_PATH.name} i {config.MAIN_TLS_PATH.name}.")

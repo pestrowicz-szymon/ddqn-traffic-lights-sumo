@@ -1,3 +1,5 @@
 # Pula scenariuszy ruchu i robocze wyniki szukania wag (odtwarzalne, duże)
 data/routes/pula/
 results/strojenie/*/
+results/strojenie_sieci/*/
+archiwum/*/results/strojenie_sieci/*/

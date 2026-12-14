@@ -1,0 +1,48 @@
+[postęp] 09:12:39 | przygotowanie ruchu: start (0%)
+[postęp] 09:12:45 | przygotowanie ruchu: 29% | minęło 6 s, zostało ok. 15 s (koniec ok. 09:13)
+[postęp] 09:12:47 | przygotowanie ruchu: 33% | minęło 8 s, zostało ok. 16 s (koniec ok. 09:13)
+[postęp] 09:12:53 | przygotowanie ruchu: 40% | minęło 14 s, zostało ok. 21 s (koniec ok. 09:13)
+[postęp] 09:13:01 | przygotowanie ruchu: 52% | minęło 22 s, zostało ok. 20 s (koniec ok. 09:13)
+[postęp] 09:13:07 | przygotowanie ruchu: 60% | minęło 28 s, zostało ok. 18 s (koniec ok. 09:13)
+[postęp] 09:13:15 | przygotowanie ruchu: 71% | minęło 36 s, zostało ok. 15 s (koniec ok. 09:13)
+[postęp] 09:13:21 | przygotowanie ruchu: 80% | minęło 42 s, zostało ok. 10 s (koniec ok. 09:13)
+[postęp] 09:13:29 | przygotowanie ruchu: 90% | minęło 50 s, zostało ok. 5 s (koniec ok. 09:13)
+[postęp] 09:13:33 | przygotowanie ruchu: 100% | minęło 55 s, gotowe
+[postęp] 09:13:34 | program SUMO: start (0%)
+[postęp] 09:13:46 | program SUMO: 16% | minęło 12 s, zostało ok. 61 s (koniec ok. 09:14)
+[postęp] 09:13:48 | program SUMO: 33% | minęło 14 s, zostało ok. 28 s (koniec ok. 09:14)
+[postęp] 09:13:50 | program SUMO: 50% | minęło 16 s, zostało ok. 16 s (koniec ok. 09:14)
+[postęp] 09:13:54 | program SUMO: 66% | minęło 20 s, zostało ok. 10 s (koniec ok. 09:14)
+[postęp] 09:14:01 | program SUMO: 100% | minęło 27 s, gotowe
+[postęp] 09:14:02 | heurystyka: start (0%)
+[postęp] 09:14:14 | heurystyka: 16% | minęło 12 s, zostało ok. 60 s (koniec ok. 09:15)
+[postęp] 09:14:16 | heurystyka: 66% | minęło 14 s, zostało ok. 7 s (koniec ok. 09:14)
+[postęp] 09:14:19 | heurystyka: 100% | minęło 18 s, gotowe
+[postęp] 09:14:20 | skala nagród: start (0%)
+[postęp] 09:14:32 | skala nagród: 16% | minęło 12 s, zostało ok. 61 s (koniec ok. 09:15)
+[postęp] 09:14:34 | skala nagród: 66% | minęło 14 s, zostało ok. 7 s (koniec ok. 09:14)
+[postęp] 09:14:38 | skala nagród: 83% | minęło 18 s, zostało ok. 4 s (koniec ok. 09:14)
+[postęp] 09:14:39 | skala nagród: 100% | minęło 19 s, gotowe
+[postęp] 09:14:40 | trening agentów: start (0%)
+[postęp] 09:22:51 | trening agentów: 10% | minęło 8 min, zostało ok. 73 min (koniec ok. 10:36)
+[postęp] 09:32:59 | trening agentów: 20% | minęło 18 min, zostało ok. 73 min (koniec ok. 10:46)
+[postęp] 09:43:03 | trening agentów: 30% | minęło 28 min, zostało ok. 66 min (koniec ok. 10:49)
+[postęp] 09:52:51 | trening agentów: 40% | minęło 38 min, zostało ok. 57 min (koniec ok. 10:50)
+[postęp] 10:02:26 | trening agentów: 50% | minęło 48 min, zostało ok. 48 min (koniec ok. 10:50)
+[postęp] 10:12:10 | trening agentów: 60% | minęło 58 min, zostało ok. 38 min (koniec ok. 10:50)
+[postęp] 10:22:12 | trening agentów: 70% | minęło 68 min, zostało ok. 29 min (koniec ok. 10:51)
+[postęp] 10:31:55 | trening agentów: 80% | minęło 77 min, zostało ok. 19 min (koniec ok. 10:51)
+[postęp] 10:41:37 | trening agentów: 90% | minęło 87 min, zostało ok. 10 min (koniec ok. 10:51)
+[postęp] 10:53:01 | trening agentów: 100% | minęło 1 h 38 min, gotowe
+
+[trening] Ocena J na walidacji (mniej = lepiej). Heurystyka dla porównania: 0.249
+          name  rank  best_J  mean_wait  max_wait
+independent_s1 0.229   0.226     36.206   219.717
+independent_s3 0.229   0.227     36.435   209.817
+cooperative_s4 0.232   0.230     38.289   221.517
+cooperative_s2 0.233   0.230     38.334   217.583
+cooperative_s3 0.233   0.232     37.558   240.450
+cooperative_s1 0.237   0.235     39.062   238.600
+independent_s4 0.246   0.240     40.677   259.117
+independent_s2 0.262   0.256     41.196   312.250
+[trening] Gotowe. Porównanie wszystkich metod: python evaluate_network.py
