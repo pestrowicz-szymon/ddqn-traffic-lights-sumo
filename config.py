@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import math
 import os
@@ -181,9 +182,20 @@ def ensure_dirs() -> None:
         d.mkdir(parents=True, exist_ok=True)
 
 
+def _pip_sumo_home() -> Path | None:
+    """Katalog SUMO zainstalowanego przez ``pip install eclipse-sumo`` (lub ``None``)."""
+    spec = importlib.util.find_spec("sumo")
+    home = Path(spec.origin).parent if spec is not None and spec.origin else None
+    return home if home is not None and (home / "tools" / "randomTrips.py").exists() else None
+
+
 def find_sumo_home() -> Path:
-    """Zwraca poprawny katalog SUMO (zmienna ``SUMO_HOME`` lub typowe lokalizacje Windows)."""
-    candidates: list[Path] = []
+    """Zwraca poprawny katalog SUMO: pakiet ``eclipse-sumo``, zmienna ``SUMO_HOME`` lub typowe lokalizacje Windows.
+
+    Pakiet z pip ma pierwszeństwo, bo jego wersja jest zgodna z resztą środowiska.
+    """
+    pip_home = _pip_sumo_home()
+    candidates: list[Path] = [pip_home] if pip_home else []
     env = os.environ.get("SUMO_HOME")
     if env:
         candidates.append(Path(env))
@@ -204,7 +216,7 @@ def sumo_binary(gui: bool = False) -> str:
     """Zwraca ścieżkę do ``sumo`` lub ``sumo-gui``."""
     name = "sumo-gui" if gui else "sumo"
     path = shutil.which(name)
-    if path:
+    if path and _pip_sumo_home() is None:
         return path
     exe = find_sumo_home() / "bin" / f"{name}.exe"
     if exe.exists():

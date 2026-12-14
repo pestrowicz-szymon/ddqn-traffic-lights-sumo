@@ -97,13 +97,13 @@ def team_policy(team: NetworkAgents) -> NetworkPolicy:
 
 
 def run_policy(name: str, seed: int, period: float, use_gui: bool = False,
-               gui_args: list[str] | None = None) -> dict[str, float]:
-    """Uruchamia politykę o podanej nazwie (klucz ``LABELS``)."""
+               gui_args: list[str] | None = None, model: Path | None = None) -> dict[str, float]:
+    """Uruchamia politykę o podanej nazwie (klucz ``LABELS``). ``model`` to inny plik zespołu niż domyślny."""
     torch.set_num_threads(1)
     if name == "single":
         return _run_single(seed, period, use_gui, gui_args)
     if name in config.NET_MODEL_PATHS:
-        team = NetworkAgents.load(config.NET_MODEL_PATHS[name])
+        team = NetworkAgents.load(model or config.NET_MODEL_PATHS[name])
         return run_network_episode(team_policy(team), team.params, seed, period, team.cooperative, use_gui, gui_args)
     rng = np.random.default_rng(seed)
     policy: dict[str, NetworkPolicy | None] = {
@@ -187,6 +187,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Porównanie sterowania całą siecią świateł")
     parser.add_argument("--gui", action="store_true", help="pokaż jedną politykę (--policy) w sumo-gui")
     parser.add_argument("--policy", choices=list(LABELS), default="independent")
+    parser.add_argument("--model", type=Path, default=None,
+                        help="inny plik zespołu dla independent/cooperative w trybie GUI, np. z archiwum")
     parser.add_argument("--compare-gui", nargs="*", metavar="POLITYKA", choices=list(LABELS), default=None,
                         help="dwa okna obok siebie na tym samym ruchu (domyślnie: baseline independent)")
     parser.add_argument("--period", type=float, default=config.NET_TEST_PERIODS[0], help="natężenie ruchu w GUI (co ile sekund nowe auto)")
@@ -198,14 +200,18 @@ def main() -> None:
     if args.length:
         config.EPISODE_LENGTH_S = args.length
     config.ensure_dirs()
+    names = (args.compare_gui or ["baseline", "independent"]) if args.compare_gui is not None else [args.policy]
+    if args.model and ((not args.gui and args.compare_gui is None) or sum(n in config.NET_MODEL_PATHS for n in names) != 1):
+        parser.error("--model działa z --gui lub --compare-gui i dokładnie jedną polityką independent/cooperative")
 
     if args.compare_gui is not None:
-        names = args.compare_gui or ["baseline", "independent"]
         scenario(config.TEST_SEED, args.period)
         print(f"[siec] Dwa okna na tym samym ruchu: {' (lewe), '.join(LABELS[n] for n in names)} (prawe)")
         common = [sys.executable, str(Path(__file__).resolve()), "--gui", "--period", str(args.period),
                   "--delay", str(args.delay)] + (["--length", str(args.length)] if args.length else [])
-        procs = [subprocess.Popen([*common, "--policy", n, "--window", str(i)]) for i, n in enumerate(names)]
+        model = ["--model", str(args.model)] if args.model else []
+        procs = [subprocess.Popen([*common, "--policy", n, "--window", str(i),
+                                   *(model if n in config.NET_MODEL_PATHS else [])]) for i, n in enumerate(names)]
         for p in procs:
             p.wait()
         return
@@ -214,7 +220,8 @@ def main() -> None:
         gui_args = ["--delay", str(args.delay)]
         if args.window is not None:
             gui_args += ["--window-size", "950,950", "--window-pos", f"{args.window * 955},20"]
-        m = run_policy(args.policy, config.TEST_SEED, args.period, use_gui=True, gui_args=gui_args)
+        m = run_policy(args.policy, config.TEST_SEED, args.period, use_gui=True, gui_args=gui_args,
+                       model=args.model)
         print(f"[siec] {LABELS[args.policy]}: średnie czekanie {m['mean_wait']:.1f} s, najdłuższe {m['max_wait']:.0f} s")
         return
 

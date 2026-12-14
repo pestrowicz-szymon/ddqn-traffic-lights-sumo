@@ -100,12 +100,11 @@ dają `libsumo` (ok. 4 razy szybsze od TraCI, identyczne wyniki) i równoległe 
 
 ## Instalacja i uruchomienie (PowerShell)
 ```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+py -3.12 -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
-Wymagany jest zainstalowany SUMO (skrypty same wykrywają katalog, nawet gdy `SUMO_HOME` jest błędne). Wersje `libsumo`
-i zainstalowanego SUMO powinny być takie same.
+Potrzebny jest tylko Python 3.12 (64-bit). SUMO instaluje się razem z resztą przez pip (`eclipse-sumo`), bez Dockera
+i bez osobnego instalatora. W poleceniach poniżej `python` to `.\venv\Scripts\python.exe`.
 
 ```powershell
 python prepare_map.py                      # 1. wycięcie mapy, net.xml, wybór głównego tls_id
@@ -127,6 +126,54 @@ już wynik w `results/strojenie_sieci/`, więc trening od zera wymaga usunięcia
 Po zmianie wag ulic ruch i treningi zespołów powstają od nowa automatycznie.
 
 `train.py` nadpisuje `models/best_model.pt`. Nowe szukanie od zera wymaga usunięcia `results/strojenie/`.
+
+## Instrukcja odpalania wizualizacji
+Polecenia uruchamia się w PowerShellu, w katalogu projektu. Każde otwiera okno `sumo-gui`. Wszystkie modele jeżdżą na
+tym samym ruchu z wagami ulic (etap 4).
+
+**Jedno sterowane skrzyżowanie** (widok ustawiony na główne skrzyżowanie):
+```powershell
+# etap 1: jeden agent, kara liniowa
+.\venv\Scripts\python.exe evaluate.py --gui --policy rl_v1
+# etap 2: jeden agent, nowa kara
+.\venv\Scripts\python.exe evaluate.py --gui --policy rl --model archiwum/v2_jeden_agent/models/best_model.pt
+# etap 4: jeden agent uczony na ruchu z wagami ulic
+.\venv\Scripts\python.exe evaluate.py --gui --policy rl
+```
+
+**11 sterowanych skrzyżowań** (widok całej mapy):
+```powershell
+# etap 3: agenci niezależni
+.\venv\Scripts\python.exe evaluate_network.py --gui --policy independent --model archiwum/v3_rowny_ruch/models/siec_niezalezni.pt
+# etap 3: agenci widzący sąsiadów
+.\venv\Scripts\python.exe evaluate_network.py --gui --policy cooperative --model archiwum/v3_rowny_ruch/models/siec_wspolpraca.pt
+# etap 4: agenci niezależni
+.\venv\Scripts\python.exe evaluate_network.py --gui --policy independent
+# etap 4: agenci widzący sąsiadów
+.\venv\Scripts\python.exe evaluate_network.py --gui --policy cooperative
+```
+
+**Bez sieci neuronowej** (cała mapa):
+```powershell
+.\venv\Scripts\python.exe evaluate_network.py --gui --policy baseline    # domyślny program SUMO
+.\venv\Scripts\python.exe evaluate_network.py --gui --policy tuned       # program dostrojony metodą Webstera
+.\venv\Scripts\python.exe evaluate_network.py --gui --policy heuristic   # heurystyka
+.\venv\Scripts\python.exe evaluate_network.py --gui --policy random      # losowe fazy
+```
+
+**Dwa okna obok siebie na tym samym ruchu** (pierwsza nazwa po lewej):
+```powershell
+.\venv\Scripts\python.exe evaluate.py --compare-gui rl_v1 rl                      # etap 1 i etap 4, jedno skrzyżowanie
+.\venv\Scripts\python.exe evaluate_network.py --compare-gui baseline independent  # program SUMO i 11 agentów
+```
+
+Do każdego polecenia można dodać:
+- `--period 2.5` (lekki ruch), `--period 1.5` (normalny, domyślny) albo `--period 1.2` (przeciążenie),
+- `--delay 20` (szybciej) albo `--delay 200` (wolniej), domyślnie 50 ms na sekundę symulacji.
+
+Średnie i najdłuższe czekanie wypisuje się w PowerShellu po końcu symulacji. Zamknięcie okna wcześniej przerywa ją
+z komunikatem błędu i bez wyniku. `evaluate.py` liczy czekanie przed głównym skrzyżowaniem, a `evaluate_network.py` w czasie
+całej podróży, więc tych liczb nie należy porównywać ze sobą.
 
 ## Pliki wynikowe
 - `models/best_model.pt`, `models/best_params.json` – najlepszy agent i jego wagi nagrody,

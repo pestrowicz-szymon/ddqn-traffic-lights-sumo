@@ -1,10 +1,13 @@
-torch
-numpy
-gymnasium
-traci
-libsumo
-sumolib
-osmium
-matplotlib
-pandas
-pyproj
+# Python 3.12 (64-bit). eclipse-sumo zawiera cały program SUMO (także sumo-gui), więc nie trzeba go instalować osobno.
+eclipse-sumo==1.28.0
+libsumo==1.28.0
+traci==1.28.0
+sumolib==1.28.0
+torch==2.15.0
+numpy==2.5.5
+pandas==3.1.1
+matplotlib==3.11.2
+gymnasium==1.4.0
+# tylko do budowy mapy (prepare_map.py)
+osmium==4.3.2
+pyproj==3.8.0
