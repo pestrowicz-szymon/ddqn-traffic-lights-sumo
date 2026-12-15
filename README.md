@@ -7,6 +7,11 @@ od zera w PyTorch, steruje w czasie rzeczywistym główną sygnalizacją świetl
 Projekt ma dwie części: **jeden agent** na głównym skrzyżowaniu oraz **zespół 11 agentów**, z których każdy steruje
 innym skrzyżowaniem w wycinku mapy (rozdział „Wiele agentów”).
 
+> **In English:** a Double DQN agent written from scratch in PyTorch controls traffic lights at Plac Grunwaldzki in
+> Wrocław, Poland, in the Eclipse SUMO simulator. It covers one controlled junction and a team of 11 agents controlling
+> the whole area, compared with fixed-time programs, a Webster-tuned program and a hand-written heuristic. The full
+> report (in Polish) is in `raport/raport.pdf`.
+
 ## Ograniczenia projektu
 - Mapa przetwarzana wyłącznie lokalnie z `data/dolnoslaskie-261115.osm.pbf` (bez Overpass API i internetu).
 - Brak bibliotek RL wysokiego poziomu (SB3, Ray, Tianshou) – Double DQN, sieć docelowa i bufor doświadczeń w czystym PyTorch.
@@ -315,3 +320,9 @@ wszystkie zespoły (średnie / najdłuższe czekanie):
 **Ograniczenia.** Wagi ulic są założeniem. Każde auto jedzie najkrótszą czasowo trasą i nie omija korków. Nie ma tramwajów ani
 pieszych. Programy SUMO wygenerował `netconvert`, nie są to programy używane we Wrocławiu, więc zyski wobec nich nie przenoszą
 się wprost na prawdziwe skrzyżowania.
+
+## Licencja i źródła danych
+- Kod: licencja MIT (plik `LICENSE`).
+- Mapa: dane © OpenStreetMap contributors, licencja [ODbL 1.0](https://opendatacommons.org/licenses/odbl/). Wycinek pochodzi
+  z pliku `dolnoslaskie-261115.osm.pbf` (wersja z 15.11.2026). Pliku nie ma w repozytorium, bo ma 174 MB, a jest potrzebny
+  tylko do ponownego wycięcia mapy (`prepare_map.py`).

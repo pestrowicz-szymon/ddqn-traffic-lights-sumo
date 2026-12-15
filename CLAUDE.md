@@ -16,9 +16,13 @@ Użytkownik pracuje na zmianę na **PC** i **laptopie**, a projekt synchronizuje
 - **Na początku sesji:** `git pull`, potem `git log --oneline -5` i sekcja „Stan prac” niżej. Jeśli w gicie są zmiany nowsze
   niż wpis w „Stanie prac”, zapytaj użytkownika, co się zmieniło.
 - **Na końcu większego kawałka pracy:** zaktualizuj „Stan prac” i dopisz wpis do „Dziennika” (data, komputer, co zrobiono,
-  co zostało). Commit i push tylko wtedy, gdy użytkownik o to poprosi (czasem robi je sam).
-- Repozytorium git obejmuje cały katalog `2_stopien` (remote `pestrowicz-szymon/Studia`, gałąź `main`), a projekt leży w
-  `Semestr 9/SI`. Claude Code należy otwierać w `Semestr 9/SI`, żeby ten plik wczytał się od razu.
+  co zostało).
+- Duże pliki spoza gita (mapa `.pbf`, ewentualnie archiwa wyników) użytkownik przenosi przez osobny folder na Dysku Google.
+  Folderu projektu nie trzymać na Dysku Google (psuje `.git` i `venv`).
+- Projekt ma własne repozytorium (gałąź `main`). W grudniu 2026 został wydzielony razem z historią z repozytorium
+  studiów `pestrowicz-szymon/Studia`, gdzie leżał w `Semestr 9/SI`. Claude Code otwiera się w głównym folderze repozytorium.
+- Operacje git (commit, push, pull, klonowanie) wykonuje użytkownik sam. Claude podaje polecenia, a sam wykonuje je tylko
+  na wyraźną prośbę.
 - Nie zapisuj tu haseł, tokenów ani danych osobowych.
 
 | | PC (stacjonarny) | Laptop |
@@ -140,6 +144,9 @@ Polecenia do pokazu w GUI dla każdego etapu są w README, sekcja „Instrukcja 
 - Na laptopie nic jeszcze nie zostało uruchomione.
 
 ## Dziennik
+- **2026-12-15, PC:** przygotowanie do wydzielenia osobnego repozytorium: `LICENSE` (MIT + informacja o ODbL dla mapy),
+  sekcja licencji i krótki opis po angielsku w README, reguły z `.gitignore` repozytorium `Studia` przeniesione do
+  `.gitignore` projektu (`venv/`, `__pycache__/`, `data/*.osm.pbf`). Wydzielenie wykonuje użytkownik.
 - **2026-12-15, PC:** ten plik przepisany pod pracę na dwóch komputerach.
 - **2026-12-14, PC:** commit `e7bd994b`: SUMO przez pip, `requirements.txt` z wersjami, instrukcja wizualizacji w README,
   opcja `--model` w `evaluate_network.py`. Wcześniej poprawki raportu (kolejność poziomów ruchu, wiersz zespołu
