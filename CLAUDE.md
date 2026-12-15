@@ -7,7 +7,7 @@ Projekt z przedmiotu Systemy Inteligentne (Politechnika Wrocławska). Celem jest
 1. **Offline Map Processing:** Zakaz używania Overpass API i pobierania map z internetu. Siatkę drogową należy wyciąć lokalnie z pliku `data/dolnoslaskie-261115.osm.pbf`.
 2. **Czysty PyTorch:** Zakaz używania wysokopoziomowych bibliotek RL (`stable-baselines3`, `ray`, `tianshou`). Architektura Double DQN, Target Network oraz Replay Buffer muszą być napisane od zera w `PyTorch`.
 3. **Izolacja kontekstu:** Nigdy nie otwieraj ani nie czytaj zawartości plików `.osm`, `.xml`, `.pbf` ani folderu `venv/`.
-4. **Język:** Dokumentacja (`README.md`), komentarze w kodzie, docstringi oraz logi konsolowe muszą być w języku polskim.
+4. **Język:** Dokumentacja (`README.pl.md`, raport), komentarze w kodzie, docstringi oraz logi konsolowe muszą być w języku polskim. Wyjątek na prośbę użytkownika (grudzień 2026): `README.md` jest angielskim tłumaczeniem `README.pl.md` dla GitHuba. Każdą zmianę wprowadzaj w obu plikach.
 
 ## Praca na dwóch komputerach (przeczytaj na początku każdej sesji)
 Użytkownik pracuje na zmianę na **PC** i **laptopie**, a projekt synchronizuje gitem. Historia rozmów i pamięć Claude Code
@@ -19,7 +19,8 @@ Użytkownik pracuje na zmianę na **PC** i **laptopie**, a projekt synchronizuje
   co zostało).
 - Duże pliki spoza gita (mapa `.pbf`, ewentualnie archiwa wyników) użytkownik przenosi przez osobny folder na Dysku Google.
   Folderu projektu nie trzymać na Dysku Google (psuje `.git` i `venv`).
-- Projekt ma własne repozytorium (gałąź `main`). W grudniu 2026 został wydzielony razem z historią z repozytorium
+- Projekt ma własne repozytorium `pestrowicz-szymon/ddqn-traffic-lights-sumo` (gałąź `main`), na PC w
+  `C:\Users\szymo\Documents\Projekty\ddqn-traffic-lights-sumo`. W grudniu 2026 został wydzielony razem z historią z repozytorium
   studiów `pestrowicz-szymon/Studia`, gdzie leżał w `Semestr 9/SI`. Claude Code otwiera się w głównym folderze repozytorium.
 - Operacje git (commit, push, pull, klonowanie) wykonuje użytkownik sam. Claude podaje polecenia, a sam wykonuje je tylko
   na wyraźną prośbę.
@@ -94,7 +95,8 @@ powtórzyć testu wszystkich zespołów (tabele „wszystkie zespoły” w READM
 | 3 | 11 agentów (niezależni / widzący sąsiadów), poprawka mapy, heurystyka, program Webstera | `archiwum/v3_rowny_ruch/` |
 | 4 | wagi ulic (waga klasy × liczba pasów), ponowny trening jednego agenta i 8 zespołów | `models/`, `results/` (obecny stan) |
 
-Polecenia do pokazu w GUI dla każdego etapu są w README, sekcja „Instrukcja odpalania wizualizacji”.
+Polecenia do pokazu w GUI dla każdego etapu są w `README.pl.md`, sekcja „Instrukcja odpalania wizualizacji”
+(w `README.md`: „Running the visualisations”).
 
 ## Metryki (żeby nie mylić przy pytaniach)
 - `period` = co ile sekund nowe auto: 2,5 lekki, 1,5 normalny, 1,2 przeciążenie (w etapach 1–3 przeciążenie to 1,0).
@@ -144,6 +146,10 @@ Polecenia do pokazu w GUI dla każdego etapu są w README, sekcja „Instrukcja 
 - Na laptopie nic jeszcze nie zostało uruchomione.
 
 ## Dziennik
+- **2026-12-15, PC:** projekt wydzielony do własnego repozytorium (zrobił to użytkownik). Do nowego folderu doskopiowane
+  ignorowane wyniki (`results/strojenie/`, `archiwum/v3_rowny_ruch/results/strojenie_sieci/`), więc na PC nic nie
+  zostało w starym folderze. `README.md` przetłumaczony na angielski, polska wersja w `README.pl.md`. W repozytorium
+  `Studia` główne README ma link do nowego repozytorium.
 - **2026-12-15, PC:** przygotowanie do wydzielenia osobnego repozytorium: `LICENSE` (MIT + informacja o ODbL dla mapy),
   sekcja licencji i krótki opis po angielsku w README, reguły z `.gitignore` repozytorium `Studia` przeniesione do
   `.gitignore` projektu (`venv/`, `__pycache__/`, `data/*.osm.pbf`). Wydzielenie wykonuje użytkownik.
